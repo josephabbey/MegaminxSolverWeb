@@ -1,9 +1,10 @@
-import { Brand } from "~/types/Utils"
+import { Rebrand } from "~/types/Utils"
 
-export const Mode = {
-  SOLVE: 0 as Brand<0, "Mode">,
-  PAINT: 1 as Brand<1, "Mode">,
-  SCAN: 2 as Brand<2, "Mode">,
+const Mode_ = {
+  SOLVE: 0,
+  PAINT: 1,
+  SCAN: 2,
 } as const
+export const Mode = Mode_ as Rebrand<typeof Mode_, "Mode">
 
 export type Mode = (typeof Mode)[keyof typeof Mode] & {}

@@ -506,7 +506,7 @@ export const turnRef = (ref: RefObject<Group>, turn: Turn) =>
         },
         500,
       )
-      .easing(Easing.Cubic.InOut)
+      .easing(Easing.Sinusoidal.InOut)
       .onComplete(() => resolve())
       .start()
   })
