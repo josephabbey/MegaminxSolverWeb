@@ -2051,9 +2051,21 @@ export class Puzzle {
 
 export class PuzzleFace<Color = PuzzleColor> {
   constructor(
-    public color: Color,
-    public edges: [Color, Color, Color, Color, Color],
-    public corners: [Color, Color, Color, Color, Color],
+    public color: NoInfer<Color>,
+    public edges: [
+      NoInfer<Color>,
+      NoInfer<Color>,
+      NoInfer<Color>,
+      NoInfer<Color>,
+      NoInfer<Color>,
+    ],
+    public corners: [
+      NoInfer<Color>,
+      NoInfer<Color>,
+      NoInfer<Color>,
+      NoInfer<Color>,
+      NoInfer<Color>,
+    ],
   ) {}
 
   getEdgeCorners(index: number): [Color, Color, Color] {
