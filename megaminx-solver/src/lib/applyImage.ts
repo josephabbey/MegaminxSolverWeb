@@ -1,6 +1,7 @@
 import Color from "colorjs.io"
 import { CameraCalibration } from "~/types/CameraCalibration"
 import {
+  approximateColor,
   approximateTriangleColors,
   Puzzle,
   PuzzleColor,
@@ -16,18 +17,21 @@ export function applyImage(
   puzzle: Puzzle,
 ) {
   const faces = [
+    PuzzleFace.FilledFace<Color | null>(null),
+    PuzzleFace.FilledFace<Color | null>(null),
+    PuzzleFace.FilledFace<Color | null>(null),
+  ] as const
+  const approximatedFaces = [
     PuzzleFace.UnknownFace(),
     PuzzleFace.UnknownFace(),
     PuzzleFace.UnknownFace(),
-  ]
+  ] as const
 
   const R = Math.min(img.width, img.height) / 2
   const cx = img.width / 2
   const cy = img.height / 2
   const dr = R / 400
 
-  const centers: [Color, Color, Color] = [null!, null!, null!]
-  const corner0s: [Color, Color, Color] = [null!, null!, null!]
   for (let i = 0; i < 3; i++) {
     const t = ((-i * 2 - 4) * Math.PI) / 3
     const dx = Math.sin(t)
@@ -63,35 +67,57 @@ export function applyImage(
     }
     console.log(colors)
     if (colors.length < 2) throw ""
-    centers[i] = colors[1]
-    corner0s[i] = colors[0]
+    faces[i].corners[0] = colors[0]
+    faces[i].color = colors[1]
+    if (colors.length < 3) continue
+    faces[i].corners[2] = colors[2]
   }
 
   const centers_a =
-    approximateTriangleColors(calibration, centers)! ??
-    except("No match for sensors")
+    approximateTriangleColors(
+      calibration,
+      faces.map((f) => f.color!) as [Color, Color, Color],
+    )! ?? except("No match")
   console.log(centers_a.map((c) => PuzzleColorToString[c]))
-  faces[0].color = centers_a[0]
-  faces[1].color = centers_a[1]
-  faces[2].color = centers_a[2]
+  approximatedFaces[0].color = centers_a[0]
+  approximatedFaces[1].color = centers_a[1]
+  approximatedFaces[2].color = centers_a[2]
 
   const corner0s_a =
-    approximateTriangleColors(calibration, corner0s)! ??
-    except("No match for sensors")
-  faces[0].corners[0] = corner0s_a[0]
-  faces[1].corners[0] = corner0s_a[1]
-  faces[2].corners[0] = corner0s_a[2]
+    approximateTriangleColors(
+      calibration,
+      faces.map((f) => f.corners[0]!) as [Color, Color, Color],
+    )! ?? except("No match")
+  approximatedFaces[0].corners[0] = corner0s_a[0]
+  approximatedFaces[1].corners[0] = corner0s_a[1]
+  approximatedFaces[2].corners[0] = corner0s_a[2]
+
+  if (faces[0].corners[2])
+    approximatedFaces[0].corners[2] =
+      approximateColor(calibration, faces[0].corners[2]) ?? PuzzleColor.UNKNOWN
+  if (faces[1].corners[2])
+    approximatedFaces[1].corners[2] =
+      approximateColor(calibration, faces[1].corners[2]) ?? PuzzleColor.UNKNOWN
+  if (faces[2].corners[2])
+    approximatedFaces[2].corners[2] =
+      approximateColor(calibration, faces[2].corners[2]) ?? PuzzleColor.UNKNOWN
 
   // Apply faces to puzzle
 
   const rotations = [
-    AdjacentEdges[faces[0].color].findIndex(([f]) => f === faces[1].color),
-    AdjacentEdges[faces[1].color].findIndex(([f]) => f === faces[2].color),
-    AdjacentEdges[faces[2].color].findIndex(([f]) => f === faces[0].color),
+    AdjacentEdges[approximatedFaces[0].color].findIndex(
+      ([f]) => f === approximatedFaces[1].color,
+    ),
+    AdjacentEdges[approximatedFaces[1].color].findIndex(
+      ([f]) => f === approximatedFaces[2].color,
+    ),
+    AdjacentEdges[approximatedFaces[2].color].findIndex(
+      ([f]) => f === approximatedFaces[0].color,
+    ),
   ]
 
   for (let i = 0; i < 3; i++) {
-    const face = faces[i]
+    const face = approximatedFaces[i]
     const rotation = rotations[i]
     const puzzleFace = puzzle.faces[face.color]
 

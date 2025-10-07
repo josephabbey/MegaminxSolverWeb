@@ -4,6 +4,7 @@ import { ComponentProps, useEffect, useRef, useState } from "react"
 import { cn } from "~/lib/utils"
 import { Button } from "~/components/ui/button"
 import { CameraIcon, FlipHorizontal2Icon } from "lucide-react"
+import { useLocalStorage } from "usehooks-ts"
 // import { save } from "~/app/save"
 
 const videoConstraints: MediaTrackConstraints = {
@@ -104,7 +105,7 @@ export default function Camera({
     }
   }, [videoRef])
 
-  const [flipCamera, setFlipCamera] = useState(frontCamera)
+  const [flipCamera, setFlipCamera] = useLocalStorage("flip-camera", false)
 
   return (
     <div {...props} className={cn("relative", props.className)}>

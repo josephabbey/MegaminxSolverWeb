@@ -2049,26 +2049,14 @@ export class Puzzle {
   }
 }
 
-export class PuzzleFace {
+export class PuzzleFace<Color = PuzzleColor> {
   constructor(
-    public color: PuzzleColor,
-    public edges: [
-      PuzzleColor,
-      PuzzleColor,
-      PuzzleColor,
-      PuzzleColor,
-      PuzzleColor,
-    ],
-    public corners: [
-      PuzzleColor,
-      PuzzleColor,
-      PuzzleColor,
-      PuzzleColor,
-      PuzzleColor,
-    ],
+    public color: Color,
+    public edges: [Color, Color, Color, Color, Color],
+    public corners: [Color, Color, Color, Color, Color],
   ) {}
 
-  getEdgeCorners(index: number): [PuzzleColor, PuzzleColor, PuzzleColor] {
+  getEdgeCorners(index: number): [Color, Color, Color] {
     assert(index >= 0 && index < this.edges.length, "Index out of bounds")
     return [
       this.corners[index],
@@ -2077,10 +2065,7 @@ export class PuzzleFace {
     ]
   }
 
-  setEdgeCorners(
-    index: number,
-    colors: [PuzzleColor, PuzzleColor, PuzzleColor],
-  ): this {
+  setEdgeCorners(index: number, colors: [Color, Color, Color]): this {
     assert(index >= 0 && index < this.edges.length, "Index out of bounds")
     this.corners[index] = colors[0]
     this.edges[index] = colors[1]
@@ -2100,24 +2085,16 @@ export class PuzzleFace {
     return this
   }
 
-  static UnknownFace(): PuzzleFace {
+  static FilledFace<Color>(color: Color): PuzzleFace<Color> {
     return new PuzzleFace(
-      PuzzleColor.UNKNOWN,
-      [
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-      ],
-      [
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-        PuzzleColor.UNKNOWN,
-      ],
+      color,
+      [color, color, color, color, color],
+      [color, color, color, color, color],
     )
+  }
+
+  static UnknownFace(): PuzzleFace {
+    return this.FilledFace<PuzzleColor>(PuzzleColor.UNKNOWN)
   }
 }
 

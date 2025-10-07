@@ -329,26 +329,6 @@ export default function Home() {
                 <RotateCwIcon />
               </Button>
             </Camera>
-            {/* draw a pentagon over the camera in the middle */}
-            {/* <svg
-            className="absolute inset-8 m-auto"
-            viewBox="-1.5 -1.5 3 3"
-            vectorEffect="non-scaling-stroke"
-          >
-            <polygon
-              points={[0, 1, 2, 3, 4]
-                .map((i) => {
-                  const angle1 = ((2 * Math.PI) / 5) * i - Math.PI / 2
-                  return `${Math.cos(angle1)},${Math.sin(angle1)}`
-                })
-                .join(" ")}
-              fill="none"
-              stroke="black"
-              strokeLinecap="square"
-              strokeWidth={0.02}
-            />
-          </svg> */}
-            {/* draw 3 lines from centre, with 120deg angles */}
             <svg
               className="pointer-events-none absolute inset-8 m-auto select-none"
               viewBox="-1.5 -1.5 3 3"
@@ -377,6 +357,34 @@ export default function Home() {
                 y2={-Math.cos((4 * Math.PI) / 3)}
                 stroke="black"
                 strokeWidth={0.02}
+              />
+
+              <line
+                x1={0}
+                y1={0}
+                x2={0}
+                y2={1}
+                stroke="black"
+                strokeWidth={0.02}
+                strokeDasharray="5%"
+              />
+              <line
+                x1={0}
+                y1={0}
+                x2={-Math.sin((2 * Math.PI) / 3)}
+                y2={Math.cos((2 * Math.PI) / 3)}
+                stroke="black"
+                strokeWidth={0.02}
+                strokeDasharray="5%"
+              />
+              <line
+                x1={0}
+                y1={0}
+                x2={-Math.sin((4 * Math.PI) / 3)}
+                y2={Math.cos((4 * Math.PI) / 3)}
+                stroke="black"
+                strokeWidth={0.02}
+                strokeDasharray="5%"
               />
             </svg>
           </div>
@@ -486,7 +494,7 @@ export default function Home() {
       <CameraCalibrationDialog
         open={cameraCalibrationDialogOpen}
         onOpenChange={(isOpen) => {
-          console.log("test")
+          setCameraCalibrationDialogOpen(isOpen)
           if (!isOpen) {
             applyImage(
               cameraCalibration,
@@ -495,7 +503,6 @@ export default function Home() {
             )
             puzzle.redraw()
           }
-          setCameraCalibrationDialogOpen(isOpen)
         }}
         cameraCalibrationImage={cameraCalibrationImage[1]}
         cameraCalibration={cameraCalibration}
