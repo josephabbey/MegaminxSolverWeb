@@ -1,7 +1,7 @@
 "use client"
 
 import { ImageColorPicker } from "react-image-color-picker"
-import { Dialog, DialogContent, DialogTitle } from "../ui/dialog"
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog"
 import Color from "colorjs.io"
 import { PuzzleColorPicker } from "./PuzzleColorPicker"
 import { CameraCalibration } from "~/types/CameraCalibration"
@@ -10,6 +10,7 @@ import { useState } from "react"
 import { useMediaQuery } from "usehooks-ts"
 import { Drawer, DrawerContent, DrawerTitle } from "../ui/drawer"
 import { X } from "lucide-react"
+import { Button } from "../ui/button"
 
 export default function CameraCalibrationDialog({
   open,
@@ -70,6 +71,9 @@ export default function CameraCalibrationDialog({
               ))}
             </div>
           </div>
+          <DialogClose asChild>
+            <Button>Done</Button>
+          </DialogClose>
         </DialogContent>
       </Dialog>
     )
@@ -78,8 +82,8 @@ export default function CameraCalibrationDialog({
   return (
     <Drawer modal open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="m-2">
-        <DrawerTitle className="text-center">Calibrate Camera</DrawerTitle>
-        <div className="m-2 w-full overflow-hidden rounded">
+        <DrawerTitle className="mt-2 text-center">Calibrate Camera</DrawerTitle>
+        <div className="my-2 w-full overflow-hidden rounded">
           <ImageColorPicker
             imgSrc={cameraCalibrationImage}
             onColorPick={(color) => {
