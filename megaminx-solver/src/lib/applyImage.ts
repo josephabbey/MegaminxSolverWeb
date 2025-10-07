@@ -70,7 +70,7 @@ export function applyImage(
     faces[i].corners[0] = colors[0]
     faces[i].color = colors[1]
     if (colors.length < 3) continue
-    faces[i].corners[2] = colors[2]
+    faces[i].edges[2] = colors[2]
   }
 
   const centers_a =
@@ -92,15 +92,15 @@ export function applyImage(
   approximatedFaces[1].corners[0] = corner0s_a[1]
   approximatedFaces[2].corners[0] = corner0s_a[2]
 
-  if (faces[0].corners[2])
-    approximatedFaces[0].corners[2] =
-      approximateColor(calibration, faces[0].corners[2]) ?? PuzzleColor.UNKNOWN
-  if (faces[1].corners[2])
-    approximatedFaces[1].corners[2] =
-      approximateColor(calibration, faces[1].corners[2]) ?? PuzzleColor.UNKNOWN
-  if (faces[2].corners[2])
-    approximatedFaces[2].corners[2] =
-      approximateColor(calibration, faces[2].corners[2]) ?? PuzzleColor.UNKNOWN
+  if (faces[0].edges[2])
+    approximatedFaces[0].edges[2] =
+      approximateColor(calibration, faces[0].edges[2]) ?? PuzzleColor.UNKNOWN
+  if (faces[1].edges[2])
+    approximatedFaces[1].edges[2] =
+      approximateColor(calibration, faces[1].edges[2]) ?? PuzzleColor.UNKNOWN
+  if (faces[2].edges[2])
+    approximatedFaces[2].edges[2] =
+      approximateColor(calibration, faces[2].edges[2]) ?? PuzzleColor.UNKNOWN
 
   // Apply faces to puzzle
 
