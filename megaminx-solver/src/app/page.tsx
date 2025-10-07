@@ -7,16 +7,17 @@ import {
   CLOCKWISE,
   Puzzle,
   PuzzleColor,
-  PuzzleColors,
+  KnownPuzzleColors,
   PuzzleColorToHex,
   PuzzleColorToString,
   PuzzleEdgedFace,
   reverse,
   Turn,
+  KnownPuzzleColor,
 } from "~/types/Puzzle"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { cn } from "~/lib/utils"
-import { useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import usePuzzle from "~/hooks/usePuzzle"
 import {
   DEBUG,
@@ -37,21 +38,33 @@ import {
   ChevronRight,
   Paintbrush,
   Pentagon,
-  PentagonIcon,
   RotateCcw,
   RotateCw,
+  RotateCwIcon,
   X,
 } from "lucide-react"
 import { Mode } from "~/types/Layouts"
 import Camera from "~/components/utils/Camera"
-import { scan } from "~/app/scan"
+import { applyImage } from "~/lib/applyImage"
+import { PuzzleColorPicker } from "~/components/utils/PuzzleColorPicker"
+import { useCameraCalibration } from "~/hooks/useCameraCalibration"
+import CameraCalibrationDialog from "~/components/utils/CameraCalibrationDialog"
+import { CameraCalibration } from "~/types/CameraCalibration"
 
 export default function Home() {
   const puzzle = usePuzzle(Puzzle.SolvedPuzzle())
 
   const [mode, setMode] = useState<Mode>(Mode.SOLVE)
-  const [paintColor, setPaintColor] = useState<PuzzleColor>(PuzzleColor.WHITE)
+  const [paintColor, setPaintColor] = useState<KnownPuzzleColor>(
+    PuzzleColor.WHITE,
+  )
   const [isInvalid, setIsInvalid] = useState(false)
+
+  const [cameraCalibration, setCameraCalibration, setColorCameraCalibration] =
+    useCameraCalibration()
+  const [cameraCalibrationImage, setCameraCalibrationImage] = useState<
+    [ImageData, string]
+  >([null!, ""])
 
   const [currentStep, setCurrentStep] = useState(-1)
   const [steps, setSteps] = useState<Turn[]>([])
@@ -110,7 +123,7 @@ export default function Home() {
     backward()
   })
 
-  const solve = () => {
+  const solve = useCallback(() => {
     const p = puzzle.state.copy().getTrackingPuzzle()
     try {
       p.solve()
@@ -121,10 +134,10 @@ export default function Home() {
       setIsInvalid(true)
       return
     }
-    // setSteps(p.turns)
-    setSteps(p.getOptimisedTurns())
+    setSteps(p.turns)
+    // setSteps(p.getOptimisedTurns())
     setCurrentStep(-1)
-  }
+  }, [puzzle.state])
 
   const scramble = async () => {
     const p = Puzzle.SolvedPuzzle().scramble()
@@ -143,6 +156,35 @@ export default function Home() {
     //   await doTurn(randomTurn())
     // }
   }
+
+  const [cameraCalibrationDialogOpen, setCameraCalibrationDialogOpen] =
+    useState(false)
+
+  function scan(image: ImageData, url: string) {
+    if (cameraCalibration.includes(null)) {
+      setCameraCalibrationImage([image, url])
+      setCameraCalibrationDialogOpen(true)
+    } else {
+      applyImage(cameraCalibration, image, puzzle.state)
+      puzzle.redraw()
+    }
+  }
+
+  useEffect(() => {
+    //@ts-expect-error dev code
+    window.setPuzzle = (x) => {
+      puzzle.setState(Puzzle.fromObject(x))
+      setSteps([])
+      setCurrentStep(-1)
+      setIsInvalid(false)
+      solve()
+      invalidate()
+    }
+    //@ts-expect-error dev code
+    window.getPuzzle = () => {
+      return puzzle.state.toObject()
+    }
+  }, [puzzle, solve])
 
   return (
     <div className="flex h-dvh">
@@ -267,45 +309,28 @@ export default function Home() {
         <div className="mt-auto ml-0 h-1/2 w-full p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
           <div
             role="radiogroup"
-            className="grid grid-cols-4 items-center justify-items-center gap-2 md:w-max md:grid-cols-3"
+            className="grid grid-cols-4 items-center justify-items-center gap-2 md:w-max md:grid-cols-3 *:md:h-12 *:md:w-12"
           >
-            {PuzzleColors.map((c) => (
-              <div
-                key={c}
-                role="radio"
-                aria-checked={paintColor === c}
-                className={cn(
-                  "flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-black hover:opacity-80 md:h-12 md:w-12",
-                  {
-                    "border-4 border-black": paintColor === c,
-                  },
-                )}
-                style={{ backgroundColor: PuzzleColorToHex[c] }}
-                onClick={() => setPaintColor(c)}
-              >
-                {paintColor === c && <Check />}
-              </div>
-            ))}
+            <PuzzleColorPicker selected={paintColor} onSelect={setPaintColor} />
           </div>
         </div>
       )}
 
       {/* Camera (Right/bottom) */}
       {mode === Mode.SCAN && (
-        <div className="relative mt-auto ml-0 h-1/2 w-full p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
-          <Camera
-            onCapture={async (image) => {
-              const data = new FormData()
-              data.append("image", image)
-
-              puzzle.setState(
-                Puzzle.fromString(await scan(puzzle.state.toString(), data)),
-              )
-            }}
-            className="h-full w-full"
-          />
-          {/* draw a pentagon over the camera in the middle */}
-          {/* <svg
+        <div className="mt-auto ml-0 h-1/2 w-full p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
+          <div className="relative h-full w-full">
+            <Camera onCapture={scan} className="h-full w-full rounded">
+              <Button
+                size="icon"
+                className="absolute right-1/2 bottom-4 mr-2 -translate-x-1/2"
+                onClick={() => setCameraCalibration(new CameraCalibration())}
+              >
+                <RotateCwIcon />
+              </Button>
+            </Camera>
+            {/* draw a pentagon over the camera in the middle */}
+            {/* <svg
             className="absolute inset-8 m-auto"
             viewBox="-1.5 -1.5 3 3"
             vectorEffect="non-scaling-stroke"
@@ -323,140 +348,159 @@ export default function Home() {
               strokeWidth={0.02}
             />
           </svg> */}
-          {/* draw 3 lines from centre, with 120deg angles */}
-          <svg
-            className="pointer-events-none absolute inset-8 m-auto select-none"
-            viewBox="-1.5 -1.5 3 3"
-            vectorEffect="non-scaling-stroke"
-          >
-            <line
-              x1={0}
-              y1={0}
-              x2={0}
-              y2={-1}
-              stroke="black"
-              strokeWidth={0.02}
-            />
-            <line
-              x1={0}
-              y1={0}
-              x2={-Math.sin((2 * Math.PI) / 3)}
-              y2={-Math.cos((2 * Math.PI) / 3)}
-              stroke="black"
-              strokeWidth={0.02}
-            />
-            <line
-              x1={0}
-              y1={0}
-              x2={-Math.sin((4 * Math.PI) / 3)}
-              y2={-Math.cos((4 * Math.PI) / 3)}
-              stroke="black"
-              strokeWidth={0.02}
-            />
-          </svg>
+            {/* draw 3 lines from centre, with 120deg angles */}
+            <svg
+              className="pointer-events-none absolute inset-8 m-auto select-none"
+              viewBox="-1.5 -1.5 3 3"
+              vectorEffect="non-scaling-stroke"
+            >
+              <line
+                x1={0}
+                y1={0}
+                x2={0}
+                y2={-1}
+                stroke="black"
+                strokeWidth={0.02}
+              />
+              <line
+                x1={0}
+                y1={0}
+                x2={-Math.sin((2 * Math.PI) / 3)}
+                y2={-Math.cos((2 * Math.PI) / 3)}
+                stroke="black"
+                strokeWidth={0.02}
+              />
+              <line
+                x1={0}
+                y1={0}
+                x2={-Math.sin((4 * Math.PI) / 3)}
+                y2={-Math.cos((4 * Math.PI) / 3)}
+                stroke="black"
+                strokeWidth={0.02}
+              />
+            </svg>
+          </div>
         </div>
       )}
 
       {/* Steps Section (Right/bottom) */}
       {mode === Mode.SOLVE && (
-        <div
-          role="radiogroup"
-          className="mt-auto ml-0 flex h-1/2 w-full flex-col gap-4 overflow-y-scroll p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl"
-        >
-          <Button
-            variant="outline"
-            className="cursor-pointer"
-            onMouseDown={() => scramble()}
-          >
-            Scramble
-          </Button>
-          <Button
-            variant="outline"
-            className="cursor-pointer"
-            onMouseDown={() => solve()}
-          >
-            Solve
-          </Button>
-          {steps.length > 0 && (
+        <div className="mt-auto ml-0 h-1/2 w-full overflow-y-scroll p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
+          <div role="radiogroup" className="flex flex-col gap-4">
             <Button
               variant="outline"
-              disabled={currentStep === -1 || turn != null}
-              onMouseDown={() => animateToStep(-1)}
-              className={cn("cursor-not-allowed select-none", {
-                "cursor-pointer": currentStep !== -1 && turn == null,
-              })}
+              className="cursor-pointer"
+              onMouseDown={() => scramble()}
             >
-              Reset
+              Scramble
             </Button>
-          )}
-          {steps.map((step, index) => (
-            <Card
-              onMouseDown={() => animateToStep(index)}
-              key={index}
-              aria-disabled={turn !== null}
-              aria-checked={currentStep === index}
-              role="radio"
-              className={cn(
-                "cursor-not-allowed transition-all duration-300 ease-in-out select-none",
-                {
-                  "ring-2 ring-blue-500": currentStep === index,
-                  "opacity-50 ring-amber-500": turn !== null,
-                  "hover:bg-accent cursor-pointer hover:shadow-lg":
-                    currentStep !== index && turn == null,
-                },
-              )}
+            <Button
+              variant="outline"
+              className="cursor-pointer"
+              onMouseDown={() => solve()}
             >
-              <CardHeader>
-                <CardTitle>
-                  {index + 1}. Turn {PuzzleColorToString[step.face]} face{" "}
-                  {step.direction == ANTICLOCKWISE
-                    ? "ANTICLOCKWISE"
-                    : "CLOCKWISE"}{" "}
-                  {step.times === 2 ? "TWICE" : ""}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {/* draw a regular pentagon of the color */}
-                <div className="flex flex-row items-center justify-center gap-10">
-                  <div
-                    className={cn(
-                      "relative flex items-center justify-center text-black",
-                    )}
-                  >
-                    <Pentagon
-                      className="h-16 w-16"
-                      fill={PuzzleColorToHex[PuzzleColors[step.face]]}
-                      strokeWidth={1}
-                    ></Pentagon>
-                    {step.direction === CLOCKWISE ? (
-                      <RotateCw className="absolute h-8 w-8" />
-                    ) : (
-                      <RotateCcw className="absolute h-8 w-8" />
+              Solve
+            </Button>
+            {steps.length > 0 && (
+              <Button
+                variant="outline"
+                disabled={currentStep === -1 || turn != null}
+                onMouseDown={() => animateToStep(-1)}
+                className={cn("cursor-not-allowed select-none", {
+                  "cursor-pointer": currentStep !== -1 && turn == null,
+                })}
+              >
+                Reset
+              </Button>
+            )}
+            {steps.map((step, index) => (
+              <Card
+                onMouseDown={() => animateToStep(index)}
+                key={index}
+                aria-disabled={turn !== null}
+                aria-checked={currentStep === index}
+                role="radio"
+                className={cn(
+                  "cursor-not-allowed transition-all duration-300 ease-in-out select-none",
+                  {
+                    "ring-2 ring-blue-500": currentStep === index,
+                    "opacity-50 ring-amber-500": turn !== null,
+                    "hover:bg-accent cursor-pointer hover:shadow-lg":
+                      currentStep !== index && turn == null,
+                  },
+                )}
+              >
+                <CardHeader>
+                  <CardTitle>
+                    {index + 1}. Turn {PuzzleColorToString[step.face]} face{" "}
+                    {step.direction == ANTICLOCKWISE
+                      ? "ANTICLOCKWISE"
+                      : "CLOCKWISE"}{" "}
+                    {step.times === 2 ? "TWICE" : ""}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {/* draw a regular pentagon of the color */}
+                  <div className="flex flex-row items-center justify-center gap-10">
+                    <div
+                      className={cn(
+                        "relative flex items-center justify-center text-black",
+                      )}
+                    >
+                      <Pentagon
+                        className="h-16 w-16"
+                        fill={PuzzleColorToHex[KnownPuzzleColors[step.face]]}
+                        strokeWidth={1}
+                      ></Pentagon>
+                      {step.direction === CLOCKWISE ? (
+                        <RotateCw className="absolute h-8 w-8" />
+                      ) : (
+                        <RotateCcw className="absolute h-8 w-8" />
+                      )}
+                    </div>
+                    {step.times === 2 && (
+                      <>
+                        <X />
+                        <div className="w-16 text-center text-5xl">2</div>
+                      </>
                     )}
                   </div>
-                  {step.times === 2 && (
-                    <>
-                      <X />
-                      <div className="w-16 text-center text-5xl">2</div>
-                    </>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-          {isInvalid && (
-            <Card className="bg-destructive/30 flex-1">
-              <CardHeader>
-                <CardTitle>Invalid Puzzle</CardTitle>
-              </CardHeader>
-              <CardContent>
-                The current puzzle state is invalid. Please check the colors and
-                try again.
-              </CardContent>
-            </Card>
-          )}
+                </CardContent>
+              </Card>
+            ))}
+            {isInvalid && (
+              <Card className="bg-destructive/30 flex-1">
+                <CardHeader>
+                  <CardTitle>Invalid Puzzle</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  The current puzzle state is invalid. Please check the colors
+                  and try again.
+                </CardContent>
+              </Card>
+            )}
+          </div>
         </div>
       )}
+
+      <CameraCalibrationDialog
+        open={cameraCalibrationDialogOpen}
+        onOpenChange={(isOpen) => {
+          console.log("test")
+          if (!isOpen) {
+            applyImage(
+              cameraCalibration,
+              cameraCalibrationImage[0],
+              puzzle.state,
+            )
+            puzzle.redraw()
+          }
+          setCameraCalibrationDialogOpen(isOpen)
+        }}
+        cameraCalibrationImage={cameraCalibrationImage[1]}
+        cameraCalibration={cameraCalibration}
+        setColorCameraCalibration={setColorCameraCalibration}
+      />
     </div>
   )
 }

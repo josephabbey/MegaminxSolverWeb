@@ -2,10 +2,12 @@
 
 import { Puzzle, PuzzleColor, Turn } from "~/types/Puzzle"
 import { useState } from "react"
+import { invalidate } from "@react-three/fiber"
 
 interface PuzzleHook {
   state: Puzzle
   setState: (puzzle: Puzzle) => void
+  redraw: () => void
   turn: (t: Turn) => void
   setPieceColor: (
     color: PuzzleColor,
@@ -18,8 +20,14 @@ interface PuzzleHook {
 export default function usePuzzle(puzzle: Puzzle): PuzzleHook {
   const [state, setState] = useState(puzzle)
 
+  const redraw = () => {
+    setState(state.copy())
+    invalidate()
+  }
+
   const turn = (t: Turn) => {
-    setState(state.turn(t))
+    state.turn(t)
+    redraw()
   }
 
   const setPieceColor = (
@@ -28,14 +36,14 @@ export default function usePuzzle(puzzle: Puzzle): PuzzleHook {
     edge: number,
     isCorner?: boolean,
   ) => {
-    const newState = state.copy()
     if (isCorner) {
-      newState.faces[face].corners[edge] = color
+      // eslint-disable-next-line react-compiler/react-compiler
+      state.faces[face].corners[edge] = color
     } else {
-      newState.faces[face].edges[edge] = color
+      state.faces[face].edges[edge] = color
     }
-    setState(newState)
+    redraw()
   }
 
-  return { state, setState, turn, setPieceColor }
+  return { state, setState, redraw, turn, setPieceColor }
 }
