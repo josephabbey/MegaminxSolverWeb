@@ -1,7 +1,7 @@
 import { test, expect, describe } from "@jest/globals"
 import { Puzzle, PuzzleColor } from "~/types/Puzzle"
 
-function testLayer0(puzzle: Puzzle) {
+function testGroup0(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.WHITE].edges[0]).toBe(PuzzleColor.WHITE)
   expect(puzzle.faces[PuzzleColor.WHITE].edges[1]).toBe(PuzzleColor.WHITE)
   expect(puzzle.faces[PuzzleColor.WHITE].edges[2]).toBe(PuzzleColor.WHITE)
@@ -15,8 +15,8 @@ function testLayer0(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.GREEN].edges[0]).toBe(PuzzleColor.GREEN)
 }
 
-function testLayer1(puzzle: Puzzle) {
-  testLayer0(puzzle)
+function testGroup1(puzzle: Puzzle) {
+  testGroup0(puzzle)
 
   expect(puzzle.faces[PuzzleColor.WHITE].corners[0]).toBe(PuzzleColor.WHITE)
   expect(puzzle.faces[PuzzleColor.WHITE].corners[1]).toBe(PuzzleColor.WHITE)
@@ -31,8 +31,8 @@ function testLayer1(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.GREEN].corners[0]).toBe(PuzzleColor.GREEN)
 }
 
-function testLayer2(puzzle: Puzzle) {
-  testLayer1(puzzle)
+function testGroup2(puzzle: Puzzle) {
+  testGroup1(puzzle)
 
   expect(puzzle.faces[PuzzleColor.RED].edges[1]).toBe(PuzzleColor.RED)
   expect(puzzle.faces[PuzzleColor.BLUE].edges[1]).toBe(PuzzleColor.BLUE)
@@ -47,28 +47,28 @@ function testLayer2(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.GREEN].edges[4]).toBe(PuzzleColor.GREEN)
 }
 
-function testLayer3(puzzle: Puzzle) {
-  testLayer2(puzzle)
+function testGroup3(puzzle: Puzzle) {
+  testGroup2(puzzle)
 }
 
-function testLayer4(puzzle: Puzzle) {
-  testLayer3(puzzle)
+function testGroup4(puzzle: Puzzle) {
+  testGroup3(puzzle)
 }
 
-function testLayer5(puzzle: Puzzle) {
-  testLayer4(puzzle)
+function testGroup5(puzzle: Puzzle) {
+  testGroup4(puzzle)
 }
 
-function testLayer6(puzzle: Puzzle) {
-  testLayer5(puzzle)
+function testGroup6(puzzle: Puzzle) {
+  testGroup5(puzzle)
 }
 
-function testLayer7(puzzle: Puzzle) {
-  testLayer6(puzzle)
+function testGroup7(puzzle: Puzzle) {
+  testGroup6(puzzle)
 }
 
-function testLayer8(puzzle: Puzzle) {
-  testLayer7(puzzle)
+function testGroup8(puzzle: Puzzle) {
+  testGroup7(puzzle)
 }
 
 describe("Puzzle", () => {
@@ -78,49 +78,49 @@ describe("Puzzle", () => {
   })
 
   test.each(puzzles)("level0 %# %s", (puzzle) => {
-    puzzle.layer0()
-    testLayer0(puzzle)
+    puzzle.group0()
+    testGroup0(puzzle)
     // if (Math.random() < 0.5) expect(0).toBe(1)
   })
 
   test.each(puzzles)("level1 %# %s", (puzzle) => {
-    puzzle.layer1()
-    testLayer1(puzzle)
+    puzzle.group1()
+    testGroup1(puzzle)
   })
 
   test.skip.each(puzzles)("level2 %# %s", (puzzle) => {
-    puzzle.layer2()
-    testLayer2(puzzle)
+    puzzle.group2()
+    testGroup2(puzzle)
   })
 
   test.skip.each(puzzles)("level3 %# %s", (puzzle) => {
-    puzzle.layer3()
-    testLayer3(puzzle)
+    puzzle.group3()
+    testGroup3(puzzle)
   })
 
   test.skip.each(puzzles)("level4 %# %s", (puzzle) => {
-    puzzle.layer4()
-    testLayer4(puzzle)
+    puzzle.group4()
+    testGroup4(puzzle)
   })
 
   test.skip.each(puzzles)("level5 %# %s", (puzzle) => {
-    puzzle.layer5()
-    testLayer5(puzzle)
+    puzzle.group5()
+    testGroup5(puzzle)
   })
 
   test.skip.each(puzzles)("level6 %# %s", (puzzle) => {
-    puzzle.layer6()
-    testLayer6(puzzle)
+    puzzle.group6()
+    testGroup6(puzzle)
   })
 
   test.skip.each(puzzles)("level7 %# %s", (puzzle) => {
-    puzzle.layer7()
-    testLayer7(puzzle)
+    puzzle.group7()
+    testGroup7(puzzle)
   })
 
   test.skip.each(puzzles)("level8 %# %s", (puzzle) => {
-    puzzle.layer8()
-    testLayer8(puzzle)
+    puzzle.group8()
+    testGroup8(puzzle)
   })
 })
 
