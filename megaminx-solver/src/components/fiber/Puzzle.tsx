@@ -19,7 +19,7 @@ import {
   Anticlockwise,
 } from "~/types/Puzzle"
 
-export const DEBUG = true
+export const DEBUG = false
 
 function TriangleShape() {
   const shape = new Shape()
