@@ -1,12 +1,11 @@
 "use client"
 
+import { Preload } from "@react-three/drei"
+import { Canvas } from "@react-three/fiber"
+import * as THREE from "three"
 import tunnel from "tunnel-rat"
 
 export const r3f = tunnel()
-
-import { Canvas } from "@react-three/fiber"
-import { Preload } from "@react-three/drei"
-import * as THREE from "three"
 
 export default function Scene({
   ...props

@@ -1,6 +1,5 @@
 import type { Config } from "jest"
 import nextJest from "next/jest.js"
-
 import { createDefaultEsmPreset } from "ts-jest"
 
 const createJestConfig = nextJest({

@@ -1,7 +1,48 @@
 "use client"
 
+import { OrbitControls, PerspectiveCamera } from "@react-three/drei"
+import { invalidate } from "@react-three/fiber"
+import { Easing, Tween } from "@tweenjs/tween.js"
+import {
+  CameraIcon,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Paintbrush,
+  Pentagon,
+  RotateCcw,
+  RotateCw,
+  RotateCwIcon,
+  X,
+} from "lucide-react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { Group } from "three"
+import { PerspectiveCamera as PerspectiveCameraImpl } from "three"
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import Scene, { AddToScene } from "~/components/dom/Scene"
 import Common from "~/components/fiber/Common"
+import {
+  CornerRotations,
+  DEBUG,
+  EdgedFace,
+  RotateFace,
+  StaticPuzzle,
+  Turning,
+  turnRef,
+} from "~/components/fiber/Puzzle"
+import { group } from "~/components/fiber/TweenGroup"
+import { Button } from "~/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
+import Camera from "~/components/utils/Camera"
+import CameraCalibrationDialog from "~/components/utils/CameraCalibrationDialog"
+import { PuzzleColorPicker } from "~/components/utils/PuzzleColorPicker"
+import { useCameraCalibration } from "~/hooks/useCameraCalibration"
+import { useKeyPress } from "~/hooks/useKeyPress"
+import usePuzzle from "~/hooks/usePuzzle"
+import { applyImage } from "~/lib/applyImage"
+import { cn } from "~/lib/utils"
+import { CameraCalibration } from "~/types/CameraCalibration"
+import { Mode } from "~/types/Layouts"
 import {
   ANTICLOCKWISE,
   CLOCKWISE,
@@ -15,43 +56,65 @@ import {
   Turn,
   KnownPuzzleColor,
 } from "~/types/Puzzle"
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
-import { cn } from "~/lib/utils"
-import { useCallback, useEffect, useRef, useState } from "react"
-import usePuzzle from "~/hooks/usePuzzle"
-import {
-  DEBUG,
-  EdgedFace,
-  RotateFace,
-  StaticPuzzle,
-  Turning,
-  turnRef,
-} from "~/components/fiber/Puzzle"
-import { Group } from "three"
-import { invalidate } from "@react-three/fiber"
-import { Button } from "~/components/ui/button"
-import { useKeyPress } from "~/hooks/useKeyPress"
-import {
-  CameraIcon,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Paintbrush,
-  Pentagon,
-  RotateCcw,
-  RotateCw,
-  RotateCwIcon,
-  X,
-} from "lucide-react"
-import { Mode } from "~/types/Layouts"
-import Camera from "~/components/utils/Camera"
-import { applyImage } from "~/lib/applyImage"
-import { PuzzleColorPicker } from "~/components/utils/PuzzleColorPicker"
-import { useCameraCalibration } from "~/hooks/useCameraCalibration"
-import CameraCalibrationDialog from "~/components/utils/CameraCalibrationDialog"
-import { CameraCalibration } from "~/types/CameraCalibration"
+
+/** This object is a work around to get TweenJS to set the rotation, not the position */
+class OrbitPosition {
+  constructor(
+    public radius: number,
+    public camera: PerspectiveCameraImpl,
+  ) {}
+
+  theta: number = 0
+  _phi: number = 0
+
+  get phi() {
+    return this._phi
+  }
+  set phi(value) {
+    this._phi = value
+
+    // convert spherical coords to Cartesian
+    const x = this.radius * Math.sin(this._phi) * Math.cos(this.theta)
+    const y = this.radius * Math.cos(this._phi)
+    const z = this.radius * Math.sin(this._phi) * Math.sin(this.theta)
+
+    this.camera.position.set(x, y, z)
+    this.camera.lookAt(0, 0, 0)
+  }
+}
 
 export default function Home() {
+  const controls = useRef<OrbitControlsImpl>(null!)
+  const camera = useRef<PerspectiveCameraImpl>(null!)
+
+  const radius = 24
+  const orbitPosition = useRef(new OrbitPosition(radius, camera.current))
+
+  const animateFocusCorner = async (focusCorner: [number, number]) => {
+    orbitPosition.current.camera = camera.current
+    orbitPosition.current.theta = Math.atan2(
+      camera.current.position.z,
+      camera.current.position.x,
+    )
+    orbitPosition.current._phi = Math.acos(camera.current.position.y / radius)
+    console.log(
+      JSON.stringify({
+        theta: orbitPosition.current.theta,
+        phi: orbitPosition.current.phi,
+      }),
+    )
+    const end = CornerRotations[focusCorner[0]][focusCorner[1]]
+    controls.current.enabled = false
+    await new Promise<void>((resolve) => {
+      new Tween(orbitPosition.current, group)
+        .to(end, 500)
+        .easing(Easing.Sinusoidal.InOut)
+        .onComplete(() => resolve())
+        .start()
+    })
+    controls.current.enabled = true
+  }
+
   const puzzle = usePuzzle(Puzzle.SolvedPuzzle())
 
   const [mode, setMode] = useState<Mode>(Mode.SOLVE)
@@ -165,8 +228,9 @@ export default function Home() {
       setCameraCalibrationImage([image, url])
       setCameraCalibrationDialogOpen(true)
     } else {
-      applyImage(cameraCalibration, image, puzzle.state)
+      const focusCorner = applyImage(cameraCalibration, image, puzzle.state)
       puzzle.redraw()
+      animateFocusCorner(focusCorner)
     }
   }
 
@@ -184,6 +248,8 @@ export default function Home() {
     window.getPuzzle = () => {
       return puzzle.state.toObject()
     }
+    //@ts-expect-error dev code
+    window.animateFocusCorner = animateFocusCorner
   }, [puzzle, solve])
 
   return (
@@ -280,6 +346,15 @@ export default function Home() {
 
       {/* 3D */}
       <AddToScene>
+        <OrbitControls
+          ref={controls}
+          // enableDamping={true}
+          enableZoom={false}
+          enablePan={false}
+          minDistance={radius}
+          makeDefault
+        />
+        <PerspectiveCamera ref={camera} makeDefault />
         <Common />
         <StaticPuzzle
           onPointerDown={(face, edge, isCorner) => {
@@ -496,12 +571,13 @@ export default function Home() {
         onOpenChange={(isOpen) => {
           setCameraCalibrationDialogOpen(isOpen)
           if (!isOpen) {
-            applyImage(
+            const focusCorner = applyImage(
               cameraCalibration,
               cameraCalibrationImage[0],
               puzzle.state,
             )
             puzzle.redraw()
+            animateFocusCorner(focusCorner)
           }
         }}
         cameraCalibrationImage={cameraCalibrationImage[1]}
