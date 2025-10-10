@@ -264,10 +264,17 @@ export function applyImage(
     const puzzleFace = puzzle.faces[face.color]
 
     for (let j = 0; j < 5; j++) {
-      if (face.corners[j] !== PuzzleColor.UNKNOWN)
-        puzzleFace.corners[(j + rotation) % 5] = face.corners[j]
-      if (face.edges[j] !== PuzzleColor.UNKNOWN)
-        puzzleFace.edges[(j + rotation) % 5] = face.edges[j]
+      const x = (j + rotation) % 5
+      if (
+        face.corners[j] !== PuzzleColor.UNKNOWN &&
+        (j == 0 || puzzleFace.corners[x] === PuzzleColor.UNKNOWN)
+      )
+        puzzleFace.corners[x] = face.corners[j]
+      if (
+        face.edges[j] !== PuzzleColor.UNKNOWN &&
+        (j == 0 || j == 4 || puzzleFace.corners[x] === PuzzleColor.UNKNOWN)
+      )
+        puzzleFace.edges[x] = face.edges[j]
     }
   }
 
