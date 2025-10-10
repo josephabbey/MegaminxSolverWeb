@@ -97,12 +97,6 @@ export default function Home() {
       camera.current.position.x,
     )
     orbitPosition.current._phi = Math.acos(camera.current.position.y / radius)
-    console.log(
-      JSON.stringify({
-        theta: orbitPosition.current.theta,
-        phi: orbitPosition.current.phi,
-      }),
-    )
     const end = CornerRotations[focusCorner[0]][focusCorner[1]]
     controls.current.enabled = false
     await new Promise<void>((resolve) => {
@@ -122,6 +116,7 @@ export default function Home() {
     PuzzleColor.WHITE,
   )
   const [isInvalid, setIsInvalid] = useState(false)
+  const [isPuzzleEdited, setIsPuzzleEdited] = useState(false)
 
   const [cameraCalibration, setCameraCalibration, setColorCameraCalibration] =
     useCameraCalibration()
@@ -268,6 +263,7 @@ export default function Home() {
               if (mode === Mode.PAINT) {
                 setMode(Mode.SOLVE)
                 setIsInvalid(false)
+                setIsPuzzleEdited(true)
                 solve() // Recalculate steps when exiting paint mode
               } else {
                 setMode(Mode.PAINT)
@@ -293,11 +289,14 @@ export default function Home() {
               if (mode === Mode.SCAN) {
                 setMode(Mode.SOLVE)
                 setIsInvalid(false)
+                setIsPuzzleEdited(true)
                 solve() // Recalculate steps when exiting scan mode
               } else {
                 setMode(Mode.SCAN)
-                puzzle.setState(Puzzle.UnknownPuzzle())
-                invalidate()
+                if (!isPuzzleEdited && currentStep === -1) {
+                  puzzle.setState(Puzzle.UnknownPuzzle())
+                  invalidate()
+                }
               }
             }}
             disabled={turn !== null}
