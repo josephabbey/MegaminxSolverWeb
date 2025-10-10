@@ -97,7 +97,7 @@ export function approximateColor(
 
 const triangles: (readonly [PuzzleColor, PuzzleColor, PuzzleColor])[] = []
 
-for (let i = 1; i < 7; i++) {
+for (let i = 1; i < 6; i++) {
   triangles.push([
     AdjacentEdges[i][1][0] as PuzzleColor,
     PuzzleColor.WHITE,
@@ -109,7 +109,7 @@ for (let i = 1; i < 7; i++) {
     i as PuzzleColor,
   ])
 }
-for (let i = 7; i < 11; i++) {
+for (let i = 6; i < 11; i++) {
   triangles.push([
     AdjacentEdges[i][1][0] as PuzzleColor,
     PuzzleColor.GREY,
