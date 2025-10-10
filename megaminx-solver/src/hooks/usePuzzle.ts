@@ -1,8 +1,8 @@
 "use client"
 
-import { Puzzle, PuzzleColor, Turn } from "~/types/Puzzle"
-import { useState } from "react"
 import { invalidate } from "@react-three/fiber"
+import { useState } from "react"
+import { Puzzle, PuzzleColor, Turn } from "~/types/Puzzle"
 
 interface PuzzleHook {
   state: Puzzle

@@ -1,6 +1,6 @@
-import { Rebrand } from "~/types/Utils"
 import Color from "colorjs.io"
 import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges"
+import { Rebrand } from "~/types/Utils"
 
 const PuzzleColor_ = {
   WHITE: 0,
@@ -75,6 +75,7 @@ export const KnownPuzzleColors = [
 //   new Color("srgb", [96, 113, 122]),
 // ]
 
+/** Approximate one color to the nearest calibrated color. */
 export function approximateColor(
   PuzzleColorToCameraColor: (Color | null)[],
   color: Color,
@@ -94,7 +95,7 @@ export function approximateColor(
   return minP!
 }
 
-const triangles: [PuzzleColor, PuzzleColor, PuzzleColor][] = []
+const triangles: (readonly [PuzzleColor, PuzzleColor, PuzzleColor])[] = []
 
 for (let i = 1; i < 7; i++) {
   triangles.push([
@@ -121,6 +122,7 @@ for (let i = 7; i < 11; i++) {
   ])
 }
 
+/** Approximate all three colors in a corner or for a triangle of centres. */
 export function approximateTriangleColors(
   PuzzleColorToCameraColor: (Color | null)[],
   colors: [Color, Color, Color],
@@ -176,6 +178,100 @@ export function approximateTriangleColors(
     console.log(d)
     if (d < minD) {
       min = [triangle[1], triangle[2], triangle[0]]
+      minD = d
+    }
+  }
+
+  return min
+}
+
+/** Approximate two of three colors in a corner or for a triangle of centres. */
+export function approximateTwoTriangleColors(
+  PuzzleColorToCameraColor: (Color | null)[],
+  colors: [Color, Color],
+) {
+  console.log(colors)
+  const colorsD = [
+    PuzzleColorToCameraColor.map((c) =>
+      c === null ? null : colors[0].deltaEOK(c),
+    ),
+    PuzzleColorToCameraColor.map((c) =>
+      c === null ? null : colors[1].deltaEOK(c),
+    ),
+  ]
+
+  console.log(colorsD)
+
+  let minD = Infinity
+  let min: [PuzzleColor, PuzzleColor, PuzzleColor] | null = null
+  for (const triangle of triangles) {
+    console.log(triangle.map((c) => PuzzleColorToString[c]))
+    if (
+      colorsD[0][triangle[0]] === null ||
+      colorsD[0][triangle[1]] === null ||
+      colorsD[0][triangle[2]] === null
+    )
+      continue
+    // now we can guarantee no nulls
+    let d = colorsD[0][triangle[0]]! * colorsD[1][triangle[1]]!
+    console.log(d)
+    if (d < minD) {
+      min = [triangle[0], triangle[1], triangle[2]]
+      minD = d
+    }
+    d = colorsD[0][triangle[2]]! * colorsD[1][triangle[0]]!
+    console.log(d)
+    if (d < minD) {
+      min = [triangle[2], triangle[0], triangle[1]]
+      minD = d
+    }
+    d = colorsD[0][triangle[1]]! * colorsD[1][triangle[2]]!
+    console.log(d)
+    if (d < minD) {
+      min = [triangle[1], triangle[2], triangle[0]]
+      minD = d
+    }
+  }
+
+  return min
+}
+
+const edges = AdjacentEdges.flatMap((x, i) =>
+  x.map((y) => [i as PuzzleColor, y[0] as PuzzleColor] as const),
+)
+
+/** Approximate both colors on an edge. */
+export function approximateEdgeColors(
+  PuzzleColorToCameraColor: (Color | null)[],
+  colors: [Color, Color],
+) {
+  const colorsD = [
+    PuzzleColorToCameraColor.map((c) =>
+      c === null ? null : colors[0].deltaEOK(c),
+    ),
+    PuzzleColorToCameraColor.map((c) =>
+      c === null ? null : colors[1].deltaEOK(c),
+    ),
+  ]
+
+  console.log(colorsD)
+
+  let minD = Infinity
+  let min: [PuzzleColor, PuzzleColor] | null = null
+  for (const edge of edges) {
+    console.log(edge.map((c) => PuzzleColorToString[c]))
+    if (colorsD[0][edge[0]] === null || colorsD[0][edge[1]] === null) continue
+    // now we can guarantee no nulls
+    let d = colorsD[0][edge[0]]! * colorsD[1][edge[1]]!
+    console.log(d)
+    if (d < minD) {
+      min = [edge[0], edge[1]]
+      minD = d
+    }
+    d = colorsD[0][edge[1]]! * colorsD[1][edge[0]]!
+    console.log(d)
+    if (d < minD) {
+      min = [edge[1], edge[0]]
       minD = d
     }
   }
