@@ -80,13 +80,17 @@ export function approximateColor(
   PuzzleColorToCameraColor: (Color | null)[],
   color: Color,
 ) {
-  // console.log(color.coords)
+  // console.log(
+  //   `%c${color.toString()} ${color.coords}`,
+  //   `color: ${color.toString()}`,
+  // )
   let minP: PuzzleColor = PuzzleColor.UNKNOWN
   let min = Infinity
   for (let p = 0; p < 12; p++) {
     const c = PuzzleColorToCameraColor[p]
     if (c === null) continue
     const d = color.deltaEOK(c)
+    // console.log(`%c${c.toString()} ${c.coords} ${d}`, `color: ${c.toString()}`)
     if (d < min) {
       minP = p as PuzzleColor
       min = d
@@ -127,7 +131,7 @@ export function approximateTriangleColors(
   PuzzleColorToCameraColor: (Color | null)[],
   colors: [Color, Color, Color],
 ) {
-  console.log(colors)
+  // console.log(colors)
   const colorsD = [
     PuzzleColorToCameraColor.map((c) =>
       c === null ? null : colors[0].deltaEOK(c),
@@ -140,12 +144,12 @@ export function approximateTriangleColors(
     ),
   ]
 
-  console.log(colorsD)
+  // console.log(colorsD)
 
   let minD = Infinity
   let min: [PuzzleColor, PuzzleColor, PuzzleColor] | null = null
   for (const triangle of triangles) {
-    console.log(triangle.map((c) => PuzzleColorToString[c]))
+    // console.log(triangle.map((c) => PuzzleColorToString[c]))
     if (
       colorsD[0][triangle[0]] === null ||
       colorsD[0][triangle[1]] === null ||
@@ -157,7 +161,7 @@ export function approximateTriangleColors(
       colorsD[0][triangle[0]]! *
       colorsD[1][triangle[1]]! *
       colorsD[2][triangle[2]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [triangle[0], triangle[1], triangle[2]]
       minD = d
@@ -166,7 +170,7 @@ export function approximateTriangleColors(
       colorsD[0][triangle[2]]! *
       colorsD[1][triangle[0]]! *
       colorsD[2][triangle[1]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [triangle[2], triangle[0], triangle[1]]
       minD = d
@@ -175,7 +179,7 @@ export function approximateTriangleColors(
       colorsD[0][triangle[1]]! *
       colorsD[1][triangle[2]]! *
       colorsD[2][triangle[0]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [triangle[1], triangle[2], triangle[0]]
       minD = d
@@ -190,7 +194,7 @@ export function approximateTwoTriangleColors(
   PuzzleColorToCameraColor: (Color | null)[],
   colors: [Color, Color],
 ) {
-  console.log(colors)
+  // console.log(colors)
   const colorsD = [
     PuzzleColorToCameraColor.map((c) =>
       c === null ? null : colors[0].deltaEOK(c),
@@ -200,12 +204,12 @@ export function approximateTwoTriangleColors(
     ),
   ]
 
-  console.log(colorsD)
+  // console.log(colorsD)
 
   let minD = Infinity
   let min: [PuzzleColor, PuzzleColor, PuzzleColor] | null = null
   for (const triangle of triangles) {
-    console.log(triangle.map((c) => PuzzleColorToString[c]))
+    // console.log(triangle.map((c) => PuzzleColorToString[c]))
     if (
       colorsD[0][triangle[0]] === null ||
       colorsD[0][triangle[1]] === null ||
@@ -214,19 +218,19 @@ export function approximateTwoTriangleColors(
       continue
     // now we can guarantee no nulls
     let d = colorsD[0][triangle[0]]! * colorsD[1][triangle[1]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [triangle[0], triangle[1], triangle[2]]
       minD = d
     }
     d = colorsD[0][triangle[2]]! * colorsD[1][triangle[0]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [triangle[2], triangle[0], triangle[1]]
       minD = d
     }
     d = colorsD[0][triangle[1]]! * colorsD[1][triangle[2]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [triangle[1], triangle[2], triangle[0]]
       minD = d
@@ -254,22 +258,22 @@ export function approximateEdgeColors(
     ),
   ]
 
-  console.log(colorsD)
+  // console.log(colorsD)
 
   let minD = Infinity
   let min: [PuzzleColor, PuzzleColor] | null = null
   for (const edge of edges) {
-    console.log(edge.map((c) => PuzzleColorToString[c]))
+    // console.log(edge.map((c) => PuzzleColorToString[c]))
     if (colorsD[0][edge[0]] === null || colorsD[0][edge[1]] === null) continue
     // now we can guarantee no nulls
     let d = colorsD[0][edge[0]]! * colorsD[1][edge[1]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [edge[0], edge[1]]
       minD = d
     }
     d = colorsD[0][edge[1]]! * colorsD[1][edge[0]]!
-    console.log(d)
+    // console.log(d)
     if (d < minD) {
       min = [edge[1], edge[0]]
       minD = d

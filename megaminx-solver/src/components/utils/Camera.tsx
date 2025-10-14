@@ -50,16 +50,16 @@ export default function Camera({
         setError(null)
         cameraStream = stream
         videoTracks = stream.getVideoTracks()
-        console.log("Got stream with constraints:", constraints)
-        console.log(`Using video device: ${videoTracks[0].label}`)
+        // console.log("Got stream with constraints:", constraints)
+        // console.log(`Using video device: ${videoTracks[0].label}`)
         videoTracks[0].applyConstraints(constraints.video)
         stream.onremovetrack = () => {
-          console.log("Stream ended")
+          // console.log("Stream ended")
         }
-        console.log("Video Tracks:", videoTracks)
-        console.log("Settings:", videoTracks[0].getSettings())
-        console.log("Stream:", stream)
-        console.log("Video:", videoRef.current)
+        // console.log("Video Tracks:", videoTracks)
+        // console.log("Settings:", videoTracks[0].getSettings())
+        // console.log("Stream:", stream)
+        // console.log("Video:", videoRef.current)
         setFrontCamera(videoTracks[0].getSettings().facingMode === "user")
         if (!videoRef.current) return
         videoRef.current.srcObject = stream
@@ -77,6 +77,9 @@ export default function Camera({
           setError(
             "You need to grant this page permission to access your camera and microphone.",
           )
+        } else if (error.name === "NotReadableError") {
+          console.error("Camera in use.")
+          setError("Camera in use.")
         } else if (error.name === "AbortError") {
           setError(null)
         } else {

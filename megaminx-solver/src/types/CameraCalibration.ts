@@ -47,7 +47,7 @@ export class CameraCalibration extends Array<Color | null> {
     if (d == null) return new CameraCalibration()
     const data = CameraCalibrationSchema(JSON.parse(d))
     if (data instanceof type.errors) {
-      console.log(data)
+      // console.log(data)
       return new CameraCalibration()
     }
     return new CameraCalibration(

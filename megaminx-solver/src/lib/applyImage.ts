@@ -8,7 +8,7 @@ import {
   approximateTwoTriangleColors,
   Puzzle,
   PuzzleColor,
-  PuzzleColorToString,
+  // PuzzleColorToString,
   PuzzleFace,
 } from "~/types/Puzzle"
 import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges"
@@ -58,7 +58,10 @@ export function applyImage(
       color.g = img.data[index + 1] / 255
       color.b = img.data[index + 2] / 255
 
-      if (color.distance(prev, "srgb") > 0.1) {
+      if (
+        color.distance(prev, "srgb") > 0.1 &&
+        (color.r + color.g + color.b) / 3 > 0.1
+      ) {
         size = 0
         start = r
         added = false
@@ -67,8 +70,18 @@ export function applyImage(
 
       if (size > R / 10 && !added) {
         added = true
-        colors.push(color.clone())
+        // colors.push(color.clone())
         centres.push(start + size / 2)
+
+        const i =
+          (Math.round(r * dy + cy) * img.width + Math.round(r * dx + cx)) * 4
+        colors.push(
+          new Color("srgb", [
+            img.data[i] / 255,
+            img.data[i + 1] / 255,
+            img.data[i + 2] / 255,
+          ]),
+        )
       }
 
       prev = color.clone()
@@ -76,7 +89,7 @@ export function applyImage(
 
     radius_corner0 += centres[0]
 
-    console.log(colors, centres)
+    // console.log(colors, centres)
     if (colors.length < 2) throw ""
     faces[i].corners[0] = colors[0]
     faces[i].color = colors[1]
@@ -166,7 +179,7 @@ export function applyImage(
       calibration,
       faces.map((f) => f.color!) as [Color, Color, Color],
     )! ?? except("No match")
-  console.log(centers_a.map((c) => PuzzleColorToString[c]))
+  // console.log(centers_a.map((c) => PuzzleColorToString[c]))
   approximatedFaces[0].color = centers_a[0]
   approximatedFaces[1].color = centers_a[1]
   approximatedFaces[2].color = centers_a[2]
