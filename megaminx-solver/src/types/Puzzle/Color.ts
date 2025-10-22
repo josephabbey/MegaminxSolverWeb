@@ -1,6 +1,8 @@
-import Color from "colorjs.io"
-import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges"
-import { Rebrand } from "~/types/Utils"
+import { CameraCalibration } from "../CameraCalibration";
+import Color from "colorjs.io";
+import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges";
+import { Rebrand } from "~/types/Utils";
+
 
 const PuzzleColor_ = {
   WHITE: 0,
@@ -43,41 +45,9 @@ export const KnownPuzzleColors = [
   PuzzleColor.GREY,
 ] as const
 
-// Need to be divided by 255
-
-// export const PuzzleColorToCameraColor = [
-//   new Color("srgb", [230, 241, 237]),
-//   new Color("srgb", [230, 37, 38]),
-//   new Color("srgb", [0, 142, 222]),
-//   new Color("srgb", [223, 220, 1]),
-//   new Color("srgb", [122, 84, 190]),
-//   new Color("srgb", [0, 177, 149]),
-//   new Color("srgb", [248, 159, 185]),
-//   new Color("srgb", [117, 204, 33]),
-//   new Color("srgb", [241, 121, 1]),
-//   new Color("srgb", [84, 208, 251]),
-//   new Color("srgb", [235, 232, 149]),
-//   new Color("srgb", [117, 204, 33]),
-// ]
-
-// export const PuzzleColorToCameraColor = [
-//   new Color("srgb", [199, 190, 181]),
-//   new Color("srgb", [80, 33, 33]),
-//   new Color("srgb", [1, 101, 177]),
-//   new Color("srgb", [216, 200, 102]),
-//   new Color("srgb", [38, 23, 56]),
-//   new Color("srgb", [45, 74, 62]),
-//   new Color("srgb", [224, 142, 163]),
-//   new Color("srgb", [128, 167, 100]),
-//   new Color("srgb", [189, 118, 89]),
-//   new Color("srgb", [15, 167, 222]),
-//   new Color("srgb", [200, 186, 125]),
-//   new Color("srgb", [96, 113, 122]),
-// ]
-
 /** Approximate one color to the nearest calibrated color. */
 export function approximateColor(
-  PuzzleColorToCameraColor: (Color | null)[],
+  cameraCalibration: CameraCalibration,
   color: Color,
 ) {
   // console.log(
@@ -87,16 +57,31 @@ export function approximateColor(
   let minP: PuzzleColor = PuzzleColor.UNKNOWN
   let min = Infinity
   for (let p = 0; p < 12; p++) {
-    const c = PuzzleColorToCameraColor[p]
-    if (c === null) continue
-    const d = color.deltaEOK(c)
-    // console.log(`%c${c.toString()} ${c.coords} ${d}`, `color: ${c.toString()}`)
-    if (d < min) {
-      minP = p as PuzzleColor
-      min = d
+    for (const c of cameraCalibration[p]) {
+      if (c === null) continue
+      const d = color.deltaEOK(c)
+      // console.log(`%c${c.toString()} ${c.coords} ${d}`, `color: ${c.toString()}`)
+      if (d < min) {
+        minP = p as PuzzleColor
+        min = d
+      }
     }
   }
   return minP!
+}
+
+function delta(
+  cameraCalibration: CameraCalibration,
+  color: Color,
+  puzzleColor: PuzzleColor,
+) {
+  if (cameraCalibration[puzzleColor].length === 0) return null
+  let sum = 0
+  for (const c of cameraCalibration[puzzleColor]) {
+    if (c === null) continue
+    sum += color.deltaEOK(c)
+  }
+  return sum / cameraCalibration[puzzleColor].length
 }
 
 const triangles: (readonly [PuzzleColor, PuzzleColor, PuzzleColor])[] = []
@@ -128,20 +113,14 @@ for (let i = 6; i < 11; i++) {
 
 /** Approximate all three colors in a corner or for a triangle of centres. */
 export function approximateTriangleColors(
-  PuzzleColorToCameraColor: (Color | null)[],
+  cameraCalibration: CameraCalibration,
   colors: [Color, Color, Color],
 ) {
   // console.log(colors)
   const colorsD = [
-    PuzzleColorToCameraColor.map((c) =>
-      c === null ? null : colors[0].deltaEOK(c),
-    ),
-    PuzzleColorToCameraColor.map((c) =>
-      c === null ? null : colors[1].deltaEOK(c),
-    ),
-    PuzzleColorToCameraColor.map((c) =>
-      c === null ? null : colors[2].deltaEOK(c),
-    ),
+    KnownPuzzleColors.map((c) => delta(cameraCalibration, colors[0], c)),
+    KnownPuzzleColors.map((c) => delta(cameraCalibration, colors[1], c)),
+    KnownPuzzleColors.map((c) => delta(cameraCalibration, colors[2], c)),
   ]
 
   // console.log(colorsD)
@@ -191,17 +170,13 @@ export function approximateTriangleColors(
 
 /** Approximate two of three colors in a corner or for a triangle of centres. */
 export function approximateTwoTriangleColors(
-  PuzzleColorToCameraColor: (Color | null)[],
+  cameraCalibration: CameraCalibration,
   colors: [Color, Color],
 ) {
   // console.log(colors)
   const colorsD = [
-    PuzzleColorToCameraColor.map((c) =>
-      c === null ? null : colors[0].deltaEOK(c),
-    ),
-    PuzzleColorToCameraColor.map((c) =>
-      c === null ? null : colors[1].deltaEOK(c),
-    ),
+    KnownPuzzleColors.map((c) => delta(cameraCalibration, colors[0], c)),
+    KnownPuzzleColors.map((c) => delta(cameraCalibration, colors[1], c)),
   ]
 
   // console.log(colorsD)
@@ -246,16 +221,12 @@ const edges = AdjacentEdges.flatMap((x, i) =>
 
 /** Approximate both colors on an edge. */
 export function approximateEdgeColors(
-  PuzzleColorToCameraColor: (Color | null)[],
+  cameraCalibration: CameraCalibration,
   colors: [Color, Color],
 ) {
   const colorsD = [
-    PuzzleColorToCameraColor.map((c) =>
-      c === null ? null : colors[0].deltaEOK(c),
-    ),
-    PuzzleColorToCameraColor.map((c) =>
-      c === null ? null : colors[1].deltaEOK(c),
-    ),
+    KnownPuzzleColors.map((c) => delta(cameraCalibration, colors[0], c)),
+    KnownPuzzleColors.map((c) => delta(cameraCalibration, colors[1], c)),
   ]
 
   // console.log(colorsD)
