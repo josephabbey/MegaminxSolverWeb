@@ -3,6 +3,7 @@
 import { OrbitControls, PerspectiveCamera } from "@react-three/drei"
 import { invalidate } from "@react-three/fiber"
 import { Easing, Tween } from "@tweenjs/tween.js"
+import Color from "colorjs.io"
 import {
   CameraIcon,
   Check,
@@ -35,6 +36,7 @@ import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import Camera from "~/components/utils/Camera"
 import CameraCalibrationDialog from "~/components/utils/CameraCalibrationDialog"
+import ContinuedCameraCalibrationDialog from "~/components/utils/ContinuedCameraCalibrationDialog"
 import { PuzzleColorPicker } from "~/components/utils/PuzzleColorPicker"
 import { useCameraCalibration } from "~/hooks/useCameraCalibration"
 import { useKeyPress } from "~/hooks/useKeyPress"
@@ -55,6 +57,7 @@ import {
   reverse,
   Turn,
   KnownPuzzleColor,
+  PuzzleFace,
 } from "~/types/Puzzle"
 
 /** This object is a work around to get TweenJS to set the rotation, not the position */
@@ -118,11 +121,28 @@ export default function Home() {
   const [isInvalid, setIsInvalid] = useState(false)
   const [isPuzzleEdited, setIsPuzzleEdited] = useState(false)
 
-  const [cameraCalibration, setCameraCalibration, setColorCameraCalibration] =
-    useCameraCalibration()
+  const [
+    cameraCalibration,
+    setCameraCalibration,
+    setColorCameraCalibration,
+    pushColorCameraCalibration,
+  ] = useCameraCalibration()
   const [cameraCalibrationImage, setCameraCalibrationImage] = useState<
     [ImageData, string]
   >([null!, ""])
+  const [cameraCalibrationDialogOpen, setCameraCalibrationDialogOpen] =
+    useState(false)
+  const [
+    continuedCameraCalibrationDialogOpen,
+    setContinuedCameraCalibrationDialogOpen,
+  ] = useState(false)
+  const [
+    continuedCameraCalibrationCoordinates,
+    setContinuedCameraCalibrationCoordinates,
+  ] = useState<[number, number, boolean] | null>(null)
+  const [rawPuzzle, setRawPuzzle] = useState<PuzzleFace<Color | null>[] | null>(
+    null,
+  )
 
   const [currentStep, setCurrentStep] = useState(-1)
   const [steps, setSteps] = useState<Turn[]>([])
@@ -215,15 +235,48 @@ export default function Home() {
     // }
   }
 
-  const [cameraCalibrationDialogOpen, setCameraCalibrationDialogOpen] =
-    useState(false)
+  function updateContinuedCalibration() {
+    if (rawPuzzle) {
+      for (let i = 0; i < 12; i++) {
+        if (rawPuzzle[i].color)
+          pushColorCameraCalibration(
+            puzzle.state.faces[i].color,
+            rawPuzzle[i].color!,
+          )
+        for (let j = 0; j < 5; j++) {
+          if (
+            rawPuzzle[i].corners[j] &&
+            puzzle.state.faces[i].corners[j] !== PuzzleColor.UNKNOWN
+          )
+            pushColorCameraCalibration(
+              puzzle.state.faces[i].corners[j],
+              rawPuzzle[i].corners[j]!,
+            )
+          if (
+            rawPuzzle[i].edges[j] &&
+            puzzle.state.faces[i].corners[j] !== PuzzleColor.UNKNOWN
+          )
+            pushColorCameraCalibration(
+              puzzle.state.faces[i].edges[j],
+              rawPuzzle[i].edges[j]!,
+            )
+        }
+      }
+    }
+  }
 
   function scan(image: ImageData, url: string) {
-    if (cameraCalibration.includes(null)) {
+    updateContinuedCalibration()
+    if (cameraCalibration.some((c) => c.length === 0)) {
       setCameraCalibrationImage([image, url])
       setCameraCalibrationDialogOpen(true)
     } else {
-      const focusCorner = applyImage(cameraCalibration, image, puzzle.state)
+      const [focusCorner, newRawPuzzle] = applyImage(
+        cameraCalibration,
+        image,
+        puzzle.state,
+      )
+      setRawPuzzle(newRawPuzzle)
       puzzle.redraw()
       animateFocusCorner(focusCorner)
     }
@@ -287,6 +340,7 @@ export default function Home() {
             role="link"
             onMouseDown={() => {
               if (mode === Mode.SCAN) {
+                updateContinuedCalibration()
                 setMode(Mode.SOLVE)
                 setIsInvalid(false)
                 setIsPuzzleEdited(true)
@@ -357,8 +411,26 @@ export default function Home() {
         <Common />
         <StaticPuzzle
           onPointerDown={(face, edge, isCorner) => {
-            if (mode === Mode.PAINT && edge !== null && edge !== undefined) {
-              puzzle.setPieceColor(paintColor, face, edge, isCorner)
+            if (edge !== null && edge !== undefined) {
+              switch (mode) {
+                case Mode.PAINT:
+                  puzzle.setPieceColor(paintColor, face, edge, isCorner)
+                  break
+                case Mode.SCAN:
+                  if (
+                    rawPuzzle &&
+                    ((isCorner && rawPuzzle[face].corners[edge] !== null) ||
+                      rawPuzzle[face].edges[edge] !== null)
+                  ) {
+                    setContinuedCameraCalibrationCoordinates([
+                      face,
+                      edge,
+                      !!isCorner,
+                    ])
+                    setContinuedCameraCalibrationDialogOpen(true)
+                  }
+                  break
+              }
             }
           }}
           puzzle={puzzle.state}
@@ -404,7 +476,7 @@ export default function Home() {
               </Button>
             </Camera>
             <svg
-              className="pointer-events-none absolute inset-8 m-auto select-none"
+              className="pointer-events-none absolute inset-0 w-full aspect-square m-auto select-none"
               viewBox="-1.5 -1.5 3 3"
               vectorEffect="non-scaling-stroke"
             >
@@ -570,18 +642,33 @@ export default function Home() {
         onOpenChange={(isOpen) => {
           setCameraCalibrationDialogOpen(isOpen)
           if (!isOpen) {
-            const focusCorner = applyImage(
+            // try {
+            const [focusCorner, newRawPuzzle] = applyImage(
               cameraCalibration,
               cameraCalibrationImage[0],
               puzzle.state,
             )
+            setRawPuzzle(newRawPuzzle)
             puzzle.redraw()
             animateFocusCorner(focusCorner)
+            // } catch (e) {
+            //   alert("Error applying image:" + e.toString())
+            // }
           }
         }}
         cameraCalibrationImage={cameraCalibrationImage[1]}
         cameraCalibration={cameraCalibration}
         setColorCameraCalibration={setColorCameraCalibration}
+      />
+
+      <ContinuedCameraCalibrationDialog
+        open={continuedCameraCalibrationDialogOpen}
+        onOpenChange={(isOpen) => {
+          setContinuedCameraCalibrationDialogOpen(isOpen)
+        }}
+        coordinates={continuedCameraCalibrationCoordinates}
+        rawPuzzle={rawPuzzle}
+        puzzle={puzzle}
       />
     </div>
   )

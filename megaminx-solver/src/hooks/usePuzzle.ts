@@ -4,7 +4,7 @@ import { invalidate } from "@react-three/fiber"
 import { useState } from "react"
 import { Puzzle, PuzzleColor, Turn } from "~/types/Puzzle"
 
-interface PuzzleHook {
+export interface PuzzleHook {
   state: Puzzle
   setState: (puzzle: Puzzle) => void
   redraw: () => void

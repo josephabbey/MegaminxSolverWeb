@@ -27,7 +27,7 @@ function rotateEdgeIndex(index: number, direction: Anticlockwise): number {
 
 const PuzzleSchema = type({
   faces: type({
-    color: "-1 <= number.integer < 12",
+    color: "-1 <= number.integer < 12" as type.cast<PuzzleColor>,
     edges: "(-1 <= number.integer < 12)[] == 5",
     corners: "(-1 <= number.integer < 12)[] == 5",
   })
@@ -2040,7 +2040,7 @@ export class Puzzle {
       data.faces.map(
         (face) =>
           new PuzzleFace(
-            face.color as PuzzleColor,
+            face.color,
             face.edges as ConstructorParameters<typeof PuzzleFace>[1],
             face.corners as ConstructorParameters<typeof PuzzleFace>[2],
           ),

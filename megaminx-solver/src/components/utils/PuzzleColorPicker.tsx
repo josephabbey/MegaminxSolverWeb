@@ -3,6 +3,7 @@ import { cn } from "~/lib/utils"
 import {
   KnownPuzzleColor,
   KnownPuzzleColors,
+  PuzzleColor,
   PuzzleColorToHex,
 } from "~/types/Puzzle"
 
@@ -10,7 +11,7 @@ export function PuzzleColorPicker({
   selected,
   onSelect,
 }: {
-  selected: KnownPuzzleColor
+  selected: PuzzleColor
   onSelect: (color: KnownPuzzleColor) => void
 }) {
   return KnownPuzzleColors.map((c) => (

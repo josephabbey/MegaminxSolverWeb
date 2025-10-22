@@ -6,28 +6,15 @@ const CameraCalibrationSchema = type({
   coords: ["number", "number", "number"],
   alpha: "number | undefined",
 })
-  .or(type.null)
+  .pipe((x) => new Color(x))
+  .array()
   .array()
   .exactlyLength(12)
 
-export class CameraCalibration extends Array<Color | null> {
-  constructor(...colors: Array<Color | null>) {
+export class CameraCalibration extends Array<Color[]> {
+  constructor(...colors: Array<Color[]>) {
     if (colors.length != 0) super(...colors)
-    else
-      super(
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-      )
+    else super([], [], [], [], [], [], [], [], [], [], [], [])
   }
 
   /** Only a shallow copy because colors should never be mutated */
@@ -38,7 +25,7 @@ export class CameraCalibration extends Array<Color | null> {
   store() {
     window.localStorage.setItem(
       "cameraCalibration",
-      JSON.stringify(this.map((x) => (x == null ? null : x.toJSON()))),
+      JSON.stringify(this.map((x) => x.map((y) => y.toJSON()))),
     )
   }
 
@@ -48,10 +35,9 @@ export class CameraCalibration extends Array<Color | null> {
     const data = CameraCalibrationSchema(JSON.parse(d))
     if (data instanceof type.errors) {
       // console.log(data)
+      console.error(data.summary)
       return new CameraCalibration()
     }
-    return new CameraCalibration(
-      ...data.map((x) => (x === null ? null : new Color(x))),
-    )
+    return new CameraCalibration(...data)
   }
 }

@@ -61,7 +61,7 @@ export default function CameraCalibrationDialog({
                 <div
                   key={i}
                   className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-black *:opacity-0 hover:*:opacity-100"
-                  style={{ backgroundColor: c?.toString() }}
+                  style={{ backgroundColor: c[0]?.toString() }}
                   onClick={() =>
                     setColorCameraCalibration(i as KnownPuzzleColor, null)
                   }
@@ -83,6 +83,9 @@ export default function CameraCalibrationDialog({
     <Drawer modal open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="m-2">
         <DrawerTitle className="mt-2 text-center">Calibrate Camera</DrawerTitle>
+        {/* <pre className="text-sm overflow-y-scroll max-h-40">
+          {JSON.stringify(cameraCalibration, null, 2)}
+        </pre> */}
         <div className="my-2 w-full overflow-hidden rounded">
           <ImageColorPicker
             imgSrc={cameraCalibrationImage}
@@ -109,7 +112,7 @@ export default function CameraCalibrationDialog({
               <div
                 key={i}
                 className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-black *:opacity-0 hover:*:opacity-100"
-                style={{ backgroundColor: c?.toString() }}
+                style={{ backgroundColor: c?.[0]?.toString() }}
                 onClick={() =>
                   setColorCameraCalibration(i as KnownPuzzleColor, null)
                 }
