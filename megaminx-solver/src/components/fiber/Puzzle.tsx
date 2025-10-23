@@ -6,8 +6,14 @@ import { useTheme } from "next-themes"
 import { ComponentProps, ReactNode, RefObject, useMemo } from "react"
 import { ExtrudeGeometry, Group, Plane, Shape, Vector3 } from "three"
 import { ShapeGeometry } from "three"
+import type { PerspectiveCamera as PerspectiveCameraImpl } from "three"
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import { Clip, ClippingStandardMaterial } from "~/components/fiber/Clipping"
 import { group } from "~/components/fiber/TweenGroup"
+import {
+  animateFocus,
+  CameraOrbitPosition,
+} from "~/components/fiber/TweenOrbitControls"
 import {
   PuzzleEdgedFace,
   Puzzle,
@@ -491,7 +497,7 @@ export function Turning({
   return <group ref={ref}>{children}</group>
 }
 
-export const turnRef = (ref: RefObject<Group>, turn: Turn) =>
+export const animateTurn = (ref: RefObject<Group>, turn: Turn) =>
   new Promise<void>((resolve) => {
     ref.current.rotation.set(0, 0, 0)
     new Tween(ref.current.rotation, group)
@@ -674,3 +680,43 @@ export const CornerRotations: { theta: number; phi: number }[][] = [
     { theta: -1.9996974446173132, phi: 1.0474759431047957 }, // 4
   ],
 ]
+
+export const animateFocusCorner = async (
+  camera: React.RefObject<PerspectiveCameraImpl>,
+  position: React.RefObject<CameraOrbitPosition>,
+  controls: React.RefObject<OrbitControlsImpl>,
+  radius: number,
+  corner: [number, number],
+) => {
+  await animateFocus(
+    camera,
+    position,
+    controls,
+    CornerRotations[corner[0]][corner[1]],
+  )
+}
+
+export const FaceRotations: { theta: number; phi: number }[] = [
+  { theta: Math.PI / 2, phi: Math.PI / 2 },
+  { theta: 0.5152079850122258, phi: 1.7869302992126344 },
+  { theta: 0.7062300953415541, phi: 0.7363892262075004 },
+  { theta: 2.4353652238983745, phi: 0.6810992066371103 },
+  { theta: 2.6384677805726895, phi: 1.772739370210756 },
+  { theta: 1.600951371377128, phi: 2.5508895665750098 },
+  { theta: -0.4850353445113429, phi: 1.245563380300545 },
+  { theta: -1.5758072016770062, phi: 0.4108823536618611 },
+  { theta: -2.666581562790407, phi: 1.255170536926447 },
+  { theta: -2.445338058869438, phi: 2.355847161700549 },
+  { theta: -0.7309869772052799, phi: 2.3302468858035112 },
+  { theta: Math.PI / 2, phi: -Math.PI / 2 },
+]
+
+export const animateFocusFace = async (
+  camera: React.RefObject<PerspectiveCameraImpl>,
+  position: React.RefObject<CameraOrbitPosition>,
+  controls: React.RefObject<OrbitControlsImpl>,
+  radius: number,
+  face: PuzzleColor,
+) => {
+  await animateFocus(camera, position, controls, FaceRotations[face])
+}

@@ -5,9 +5,11 @@ import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog"
 import { Drawer, DrawerContent, DrawerTitle } from "../ui/drawer"
 import { PuzzleColorPicker } from "./PuzzleColorPicker"
 import Color from "colorjs.io"
+import { Check } from "lucide-react"
 import { useMediaQuery } from "usehooks-ts"
 import { PuzzleHook } from "~/hooks/usePuzzle"
-import { PuzzleFace } from "~/types/Puzzle"
+import { cn } from "~/lib/utils"
+import { PuzzleColor, PuzzleFace } from "~/types/Puzzle"
 
 export default function ContinuedCameraCalibrationDialog({
   open,
@@ -26,6 +28,16 @@ export default function ContinuedCameraCalibrationDialog({
 
   if (!coordinates || !rawPuzzle) return null
 
+  const rawColor = coordinates[2]
+    ? rawPuzzle[coordinates[0]].corners[coordinates[1]]
+    : rawPuzzle[coordinates[0]].edges[coordinates[1]]
+
+  const puzzleColor = coordinates[2]
+    ? puzzle.state.faces[coordinates[0]].corners[coordinates[1]]
+    : puzzle.state.faces[coordinates[0]].edges[coordinates[1]]
+
+  const isUnknownSelected = puzzleColor === PuzzleColor.UNKNOWN
+
   if (isDesktop) {
     return (
       <Dialog modal open={open} onOpenChange={onOpenChange}>
@@ -34,22 +46,36 @@ export default function ContinuedCameraCalibrationDialog({
           <div
             className="m-2 rounded aspect-video"
             style={{
-              backgroundColor: (coordinates[2]
-                ? rawPuzzle[coordinates[0]].corners[coordinates[1]]
-                : rawPuzzle[coordinates[0]].edges[coordinates[1]]
-              )?.toString(),
+              backgroundColor: rawColor?.toString(),
             }}
           />
           <div
             role="radiogroup"
             className="grid grid-cols-4 items-center justify-items-center gap-2"
           >
-            <PuzzleColorPicker
-              selected={
-                coordinates[2]
-                  ? puzzle.state.faces[coordinates[0]].corners[coordinates[1]]
-                  : puzzle.state.faces[coordinates[0]].edges[coordinates[1]]
+            <div
+              role="radio"
+              aria-checked={isUnknownSelected}
+              className={cn(
+                "flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-white hover:opacity-80 col-span-4",
+                {
+                  "border-4 border-white": isUnknownSelected,
+                },
+              )}
+              style={{ backgroundColor: "black" }}
+              onClick={() =>
+                puzzle.setPieceColor(
+                  PuzzleColor.UNKNOWN,
+                  coordinates[0],
+                  coordinates[1],
+                  coordinates[2],
+                )
               }
+            >
+              {isUnknownSelected && <Check />}
+            </div>
+            <PuzzleColorPicker
+              selected={puzzleColor}
               onSelect={(color) => {
                 puzzle.setPieceColor(
                   color,
@@ -77,22 +103,36 @@ export default function ContinuedCameraCalibrationDialog({
         <div
           className="m-2 rounded aspect-video"
           style={{
-            backgroundColor: (coordinates[2]
-              ? rawPuzzle[coordinates[0]].corners[coordinates[1]]
-              : rawPuzzle[coordinates[0]].edges[coordinates[1]]
-            )?.toString(),
+            backgroundColor: rawColor?.toString(),
           }}
         />
         <div
           role="radiogroup"
           className="grid grid-cols-4 items-center justify-items-center gap-2"
         >
-          <PuzzleColorPicker
-            selected={
-              coordinates[2]
-                ? puzzle.state.faces[coordinates[0]].corners[coordinates[1]]
-                : puzzle.state.faces[coordinates[0]].edges[coordinates[1]]
+          <div
+            role="radio"
+            aria-checked={isUnknownSelected}
+            className={cn(
+              "flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-white hover:opacity-80 col-span-4",
+              {
+                "border-4 border-white": isUnknownSelected,
+              },
+            )}
+            style={{ backgroundColor: "black" }}
+            onClick={() =>
+              puzzle.setPieceColor(
+                PuzzleColor.UNKNOWN,
+                coordinates[0],
+                coordinates[1],
+                coordinates[2],
+              )
             }
+          >
+            {isUnknownSelected && <Check />}
+          </div>
+          <PuzzleColorPicker
+            selected={puzzleColor}
             onSelect={(color) => {
               puzzle.setPieceColor(
                 color,
