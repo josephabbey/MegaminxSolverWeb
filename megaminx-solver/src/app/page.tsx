@@ -34,6 +34,7 @@ import {
 import { CameraOrbitPosition } from "~/components/fiber/TweenOrbitControls"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
+import { Progress } from "~/components/ui/progress"
 import Camera from "~/components/utils/Camera"
 import CameraCalibrationDialog from "~/components/utils/CameraCalibrationDialog"
 import ContinuedCameraCalibrationDialog from "~/components/utils/ContinuedCameraCalibrationDialog"
@@ -264,6 +265,12 @@ export default function Home() {
     }
   }, [puzzle, solve])
 
+  useEffect(() => {
+    document.getElementById(`step-${currentStep}`)?.scrollIntoView({
+      block: "nearest",
+    })
+  }, [currentStep])
+
   return (
     <div className="flex h-dvh">
       {/* Canvas Section (Left/top) */}
@@ -329,7 +336,7 @@ export default function Home() {
         </div>
 
         {/* Solution Controls */}
-        <div className="absolute bottom-0 left-0 m-4">
+        <div className="absolute bottom-0 m-4 gap-4 flex w-[calc(100%-2rem)] items-center">
           <Button
             variant="outline"
             size="icon"
@@ -343,8 +350,11 @@ export default function Home() {
           >
             <ChevronLeft aria-label="Back" />
           </Button>
-        </div>
-        <div className="absolute right-0 bottom-0 m-4">
+          <Progress
+            value={currentStep}
+            max={steps.length - 1}
+            className="flex-grow"
+          />
           <Button
             variant="outline"
             size="icon"
@@ -514,7 +524,7 @@ export default function Home() {
 
       {/* Steps Section (Right/bottom) */}
       {mode === Mode.SOLVE && (
-        <div className="mt-auto ml-0 h-1/2 w-full overflow-y-scroll p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
+        <div className="mt-auto ml-0 h-1/2 w-full overflow-y-scroll scroll-smooth p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
           <div role="radiogroup" className="flex flex-col gap-4">
             <Button
               variant="outline"
@@ -532,10 +542,11 @@ export default function Home() {
             </Button>
             {steps.length > 0 && (
               <Button
+                id="step--1"
                 variant="outline"
                 disabled={currentStep === -1 || turn != null}
                 onMouseDown={() => animateToStep(-1)}
-                className={cn("cursor-not-allowed select-none", {
+                className={cn("cursor-not-allowed select-none scroll-m-2", {
                   "cursor-pointer": currentStep !== -1 && turn == null,
                 })}
               >
@@ -546,11 +557,12 @@ export default function Home() {
               <Card
                 onMouseDown={() => animateToStep(index)}
                 key={index}
+                id={`step-${index}`}
                 aria-disabled={turn !== null}
                 aria-checked={currentStep === index}
                 role="radio"
                 className={cn(
-                  "cursor-not-allowed transition-all duration-300 ease-in-out select-none",
+                  "cursor-not-allowed transition-all scroll-m-2 duration-300 ease-in-out select-none",
                   {
                     "ring-2 ring-blue-500": currentStep === index,
                     "opacity-50 ring-amber-500": turn !== null,
