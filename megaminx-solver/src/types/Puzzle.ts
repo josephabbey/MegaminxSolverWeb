@@ -27,9 +27,9 @@ function rotateEdgeIndex(index: number, direction: Anticlockwise): number {
 
 const PuzzleSchema = type({
   faces: type({
-    color: "-1 <= number.integer < 12" as type.cast<PuzzleColor>,
-    edges: "(-1 <= number.integer < 12)[] == 5",
-    corners: "(-1 <= number.integer < 12)[] == 5",
+    color: "0 <= number.integer <= 12" as type.cast<PuzzleColor>,
+    edges: "(0 <= number.integer <= 12)[] == 5" as type.cast<PuzzleColor[]>,
+    corners: "(0 <= number.integer <= 12)[] == 5" as type.cast<PuzzleColor[]>,
   })
     .array()
     .exactlyLength(12),
@@ -1080,7 +1080,7 @@ export class Puzzle {
     }
   }
 
-  rotateEdgeClockwiseOntoLayer2(primaryFaceIndex: number) {
+  protected rotateEdgeClockwiseOntoLayer2(primaryFaceIndex: number) {
     this.turn({
       face: primaryFaceIndex,
       direction: CLOCKWISE,
@@ -1131,7 +1131,7 @@ export class Puzzle {
     })
   }
 
-  rotateEdgeAnticlockwiseOntoLayer2(primaryFaceIndex: number) {
+  protected rotateEdgeAnticlockwiseOntoLayer2(primaryFaceIndex: number) {
     this.turn({
       face: primaryFaceIndex,
       direction: ANTICLOCKWISE,
@@ -1190,23 +1190,24 @@ export class Puzzle {
       desiredPrimaryFaceIndex <= 5;
       desiredPrimaryFaceIndex++
     ) {
+      // console.log("\n\n\n")
       const [desiredSecondaryFaceIndex, desiredSecondaryEdgeIndex] =
         AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryEdgeIndex]
-      const [
+      let [
         [primaryFaceIndex, primaryEdgeIndex],
         [secondaryFaceIndex, secondaryEdgeIndex],
       ] = this.findEdge(
         KnownPuzzleColors[desiredPrimaryFaceIndex],
         KnownPuzzleColors[desiredSecondaryFaceIndex],
       )!
-      console.log([
-        [primaryFaceIndex, primaryEdgeIndex],
-        [secondaryFaceIndex, secondaryEdgeIndex],
-      ])
-      console.log([
-        PuzzleColorToString[desiredPrimaryFaceIndex],
-        PuzzleColorToString[desiredSecondaryFaceIndex],
-      ])
+      // console.log([
+      //   [primaryFaceIndex, primaryEdgeIndex],
+      //   [secondaryFaceIndex, secondaryEdgeIndex],
+      // ])
+      // console.log([
+      //   PuzzleColorToString[desiredPrimaryFaceIndex],
+      //   PuzzleColorToString[desiredSecondaryFaceIndex],
+      // ])
 
       // Edge is in layer 2
       if (
@@ -1215,11 +1216,26 @@ export class Puzzle {
         0 < secondaryFaceIndex &&
         secondaryFaceIndex <= 5
       ) {
-        if (primaryFaceIndex === desiredPrimaryFaceIndex) {
+        if (
+          primaryFaceIndex === desiredPrimaryFaceIndex &&
+          secondaryFaceIndex === desiredSecondaryFaceIndex
+        ) {
           // Edge is already in place
           continue
         }
-        // TODO
+        if (primaryEdgeIndex === 4) {
+          this.rotateEdgeAnticlockwiseOntoLayer2(primaryFaceIndex)
+          secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][3][0]
+          secondaryEdgeIndex = 4
+          primaryFaceIndex = AdjacentEdges[primaryFaceIndex][2][0]
+          primaryEdgeIndex = 1
+        } else {
+          this.rotateEdgeClockwiseOntoLayer2(primaryFaceIndex)
+          primaryFaceIndex = AdjacentEdges[primaryFaceIndex][3][0]
+          primaryEdgeIndex = 4
+          secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][2][0]
+          secondaryEdgeIndex = 1
+        }
       }
 
       // Edge is in layer 4
@@ -1230,138 +1246,21 @@ export class Puzzle {
         secondaryFaceIndex <= 10
       ) {
         if (primaryEdgeIndex === 3) {
-          if (desiredPrimaryFaceIndex === primaryFaceIndex) {
-            this.rotateEdgeAnticlockwiseOntoLayer2(primaryFaceIndex)
-          } else {
-            // Decide which direction to move the edge
-            const movesClockwise =
-              (primaryFaceIndex + 5 - desiredPrimaryFaceIndex) % 5
-            const movesAnticlockwise =
-              (desiredPrimaryFaceIndex + 5 - primaryFaceIndex) % 5
-            // the maximum number of moves is 2
-            if (movesClockwise === 0) {
-              this.rotateEdgeAnticlockwiseOntoLayer2(primaryFaceIndex)
-              continue
-            }
-            if (movesClockwise < movesAnticlockwise) {
-              // Traverse clockwise
-              if (movesClockwise === 1) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(desiredPrimaryFaceIndex)
-                continue
-              } else if (movesClockwise === 2) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[secondaryFaceIndex][4][0],
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredSecondaryFaceIndex)
-                continue
-              }
-            } else {
-              // Traverse anticlockwise
-              if (movesAnticlockwise === 1) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredPrimaryFaceIndex)
-                continue
-              } else if (movesAnticlockwise === 2) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[secondaryFaceIndex][1][0],
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(
-                  desiredSecondaryFaceIndex,
-                )
-                continue
-              }
-            }
-          }
-        } /* if (primaryEdgeIndex === 2) */ else {
-          if (desiredPrimaryFaceIndex === primaryFaceIndex) {
-            this.rotateEdgeClockwiseOntoLayer2(primaryFaceIndex)
-            continue
-          } else {
-            // Decide which direction to move the edge
-            const movesClockwise =
-              (primaryFaceIndex + 5 - desiredPrimaryFaceIndex) % 5
-            const movesAnticlockwise =
-              (desiredPrimaryFaceIndex + 5 - primaryFaceIndex) % 5
-            // the maximum number of moves is 2
-            if (movesClockwise === 0) {
-              this.rotateEdgeAnticlockwiseOntoLayer2(primaryFaceIndex)
-              continue
-            }
-            if (movesClockwise < movesAnticlockwise) {
-              // Traverse clockwise
-              if (movesClockwise === 1) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredPrimaryFaceIndex)
-                continue
-              } else if (movesClockwise === 2) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[secondaryFaceIndex][1][0],
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(
-                  desiredSecondaryFaceIndex,
-                )
-                continue
-              }
-            } else {
-              // Traverse anticlockwise
-              if (movesAnticlockwise === 1) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(desiredPrimaryFaceIndex)
-                continue
-              } else if (movesAnticlockwise === 2) {
-                this.turn({
-                  face: secondaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[secondaryFaceIndex][4][0],
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredSecondaryFaceIndex)
-                continue
-              }
-            }
-          }
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          primaryFaceIndex = AdjacentEdges[primaryFaceIndex][2][0]
+          primaryEdgeIndex = 1
+          secondaryEdgeIndex = 4
+        } else {
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          primaryFaceIndex = AdjacentEdges[primaryFaceIndex][3][0]
+          primaryEdgeIndex = 4
+          secondaryEdgeIndex = 1
         }
       }
       if (
@@ -1371,154 +1270,179 @@ export class Puzzle {
         secondaryFaceIndex <= 5
       ) {
         if (secondaryEdgeIndex === 3) {
-          if (desiredSecondaryFaceIndex === secondaryFaceIndex) {
-            this.rotateEdgeAnticlockwiseOntoLayer2(secondaryFaceIndex)
-          } else {
-            // Decide which direction to move the edge
-            const movesClockwise =
-              (secondaryFaceIndex + 5 - desiredSecondaryFaceIndex) % 5
-            const movesAnticlockwise =
-              (desiredSecondaryFaceIndex + 5 - secondaryFaceIndex) % 5
-            // the maximum number of moves is 2
-            if (movesClockwise === 0) {
-              this.rotateEdgeAnticlockwiseOntoLayer2(secondaryFaceIndex)
-              continue
-            }
-            if (movesClockwise < movesAnticlockwise) {
-              // Traverse clockwise
-              if (movesClockwise === 1) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(
-                  desiredSecondaryFaceIndex,
-                )
-                continue
-              } else if (movesClockwise === 2) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[primaryFaceIndex][4][0],
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredPrimaryFaceIndex)
-                continue
-              }
-            } else {
-              // Traverse anticlockwise
-              if (movesAnticlockwise === 1) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredSecondaryFaceIndex)
-                continue
-              } else if (movesAnticlockwise === 2) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[primaryFaceIndex][1][0],
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(
-                  desiredSecondaryFaceIndex,
-                )
-                continue
-              }
-            }
-          }
-        } /* if (secondaryEdgeIndex === 2) */ else {
-          if (desiredSecondaryFaceIndex === secondaryFaceIndex) {
-            this.rotateEdgeClockwiseOntoLayer2(secondaryFaceIndex)
-            continue
-          } else {
-            // Decide which direction to move the edge
-            const movesClockwise =
-              (secondaryFaceIndex + 5 - desiredSecondaryFaceIndex) % 5
-            const movesAnticlockwise =
-              (desiredSecondaryFaceIndex + 5 - secondaryFaceIndex) % 5
-            // the maximum number of moves is 2
-            if (movesClockwise === 0) {
-              this.rotateEdgeAnticlockwiseOntoLayer2(secondaryFaceIndex)
-              continue
-            }
-            if (movesClockwise < movesAnticlockwise) {
-              // Traverse clockwise
-              if (movesClockwise === 1) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredSecondaryFaceIndex)
-                continue
-              } else if (movesClockwise === 2) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: CLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[primaryFaceIndex][1][0],
-                  direction: CLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(desiredPrimaryFaceIndex)
-                continue
-              }
-            } else {
-              // Traverse anticlockwise
-              if (movesAnticlockwise === 1) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeAnticlockwiseOntoLayer2(
-                  desiredSecondaryFaceIndex,
-                )
-                continue
-              } else if (movesAnticlockwise === 2) {
-                this.turn({
-                  face: primaryFaceIndex,
-                  direction: ANTICLOCKWISE,
-                  times: 2,
-                })
-                this.turn({
-                  face: AdjacentEdges[primaryFaceIndex][4][0],
-                  direction: ANTICLOCKWISE,
-                  times: 1,
-                })
-                this.rotateEdgeClockwiseOntoLayer2(desiredPrimaryFaceIndex)
-                continue
-              }
-            }
-          }
+          this.turn({
+            face: primaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          secondaryFaceIndex = AdjacentEdges[secondaryFaceIndex][2][0]
+          secondaryEdgeIndex = 1
+          primaryEdgeIndex = 4
+        } else {
+          this.turn({
+            face: primaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          secondaryFaceIndex = AdjacentEdges[secondaryFaceIndex][3][0]
+          secondaryEdgeIndex = 4
+          primaryEdgeIndex = 1
         }
       }
 
-      // Edge is in layer 6
-      if (
-        6 <= primaryFaceIndex &&
-        primaryFaceIndex <= 10 &&
-        6 < secondaryFaceIndex &&
-        secondaryFaceIndex <= 10
-      ) {
-        if (primaryEdgeIndex === 1) {
-        } /* if (primaryEdgeIndex === 4) */ else {
+      // Edge is in layer 8
+      if (primaryFaceIndex == 11) {
+        this.turn({
+          face: secondaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        secondaryEdgeIndex = 4
+        primaryFaceIndex = AdjacentEdges[secondaryFaceIndex][4][0]
+        primaryEdgeIndex = 1
+      } else if (secondaryFaceIndex == 11) {
+        this.turn({
+          face: primaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        primaryEdgeIndex = 4
+        secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][4][0]
+        secondaryEdgeIndex = 1
+      }
+
+      // console.log([
+      //   [primaryFaceIndex, primaryEdgeIndex],
+      //   [secondaryFaceIndex, secondaryEdgeIndex],
+      // ])
+
+      // Edge is in layer 6 (should be all)
+      // if (
+      //   6 <= primaryFaceIndex &&
+      //   primaryFaceIndex <= 10 &&
+      //   6 < secondaryFaceIndex &&
+      //   secondaryFaceIndex <= 10
+      // ) {
+      const intermediateFaceIndex = AdjacentEdges[desiredPrimaryFaceIndex][2][0]
+      // console.log("Intermediate:", intermediateFaceIndex)
+      if (primaryEdgeIndex === 1) {
+        let x = intermediateFaceIndex - 6 - (primaryFaceIndex - 6)
+        if (x < -3) x += 5
+        if (x > 3) x -= 5
+        // console.log("X:", x)
+
+        if (x === -2) {
+          this.turn({
+            face: primaryFaceIndex,
+            direction: CLOCKWISE,
+            times: 2,
+          })
+          secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][4][0]
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: CLOCKWISE,
+            times: 2,
+          })
+          primaryFaceIndex = AdjacentEdges[secondaryFaceIndex][4][0]
+        }
+        if (x === -1) {
+          this.turn({
+            face: primaryFaceIndex,
+            direction: CLOCKWISE,
+            times: 2,
+          })
+          secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][4][0]
+          secondaryEdgeIndex = 1
+          primaryEdgeIndex = 4
+        }
+        if (x === 2) {
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: ANTICLOCKWISE,
+            times: 2,
+          })
+          primaryFaceIndex = AdjacentEdges[secondaryFaceIndex][1][0]
+          primaryEdgeIndex = 4
+          secondaryEdgeIndex = 1
+        }
+      } else {
+        let x = intermediateFaceIndex - 6 - (secondaryFaceIndex - 6)
+        if (x < -3) x += 5
+        if (x > 3) x -= 5
+        // console.log("X:", x)
+
+        if (x === -2) {
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: CLOCKWISE,
+            times: 2,
+          })
+          primaryFaceIndex = AdjacentEdges[secondaryFaceIndex][4][0]
+          this.turn({
+            face: primaryFaceIndex,
+            direction: CLOCKWISE,
+            times: 2,
+          })
+          secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][4][0]
+        }
+        if (x === -1) {
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: CLOCKWISE,
+            times: 2,
+          })
+          primaryFaceIndex = AdjacentEdges[secondaryFaceIndex][4][0]
+          primaryEdgeIndex = 1
+          secondaryEdgeIndex = 4
+        }
+        if (x === 2) {
+          this.turn({
+            face: primaryFaceIndex,
+            direction: ANTICLOCKWISE,
+            times: 2,
+          })
+          secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][1][0]
+          secondaryEdgeIndex = 4
+          primaryEdgeIndex = 1
         }
       }
+
+      // console.log([
+      //   [primaryFaceIndex, primaryEdgeIndex],
+      //   [secondaryFaceIndex, secondaryEdgeIndex],
+      // ])
+
+      // Now the edge is on the intermediate face
+      if (primaryEdgeIndex === 1) {
+        if (primaryFaceIndex === intermediateFaceIndex) {
+          this.turn({
+            face: intermediateFaceIndex,
+            direction: ANTICLOCKWISE,
+            times: 2,
+          })
+          this.rotateEdgeAnticlockwiseOntoLayer2(desiredSecondaryFaceIndex)
+        } else {
+          this.turn({
+            face: intermediateFaceIndex,
+            direction: CLOCKWISE,
+            times: 2,
+          })
+          this.rotateEdgeClockwiseOntoLayer2(desiredPrimaryFaceIndex)
+        }
+      } else {
+        if (primaryFaceIndex === intermediateFaceIndex) {
+          this.turn({
+            face: intermediateFaceIndex,
+            direction: CLOCKWISE,
+            times: 1,
+          })
+          this.rotateEdgeAnticlockwiseOntoLayer2(desiredSecondaryFaceIndex)
+        } else {
+          this.turn({
+            face: intermediateFaceIndex,
+            direction: ANTICLOCKWISE,
+            times: 1,
+          })
+          this.rotateEdgeClockwiseOntoLayer2(desiredPrimaryFaceIndex)
+        }
+      }
+      // }
     }
   }
 

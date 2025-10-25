@@ -55,7 +55,7 @@ export const animateFocus = async (
   const dphi = end.phi - position.current.phi
   const dtheta = end.theta - position.current.theta
   const dist = Math.sqrt(dphi * dphi + dtheta * dtheta)
-  console.log(dist)
+  // console.log(dist)
   await new Promise<void>((resolve) => {
     new Tween(position.current, group)
       .to(end, dist * 250)

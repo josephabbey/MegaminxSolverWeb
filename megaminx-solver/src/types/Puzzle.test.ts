@@ -77,51 +77,50 @@ describe("Puzzle", () => {
     return [puzzle] as [Puzzle]
   })
 
-  test.each(puzzles)("level0 %# %s", (puzzle) => {
+  test.each(puzzles)("group0 %# %s", (puzzle) => {
     puzzle.group0()
     testGroup0(puzzle)
-    // if (Math.random() < 0.5) expect(0).toBe(1)
   })
 
-  test.each(puzzles)("level1 %# %s", (puzzle) => {
+  test.each(puzzles)("group1 %# %s", (puzzle) => {
     puzzle.group1()
     testGroup1(puzzle)
   })
 
-  test.skip.each(puzzles)("level2 %# %s", (puzzle) => {
+  test.each(puzzles)("group2 %# %s", (puzzle) => {
     puzzle.group2()
     testGroup2(puzzle)
   })
 
-  test.skip.each(puzzles)("level3 %# %s", (puzzle) => {
-    puzzle.group3()
-    testGroup3(puzzle)
-  })
+  // test.skip.each(puzzles)("group3 %# %s", (puzzle) => {
+  //   puzzle.group3()
+  //   testGroup3(puzzle)
+  // })
 
-  test.skip.each(puzzles)("level4 %# %s", (puzzle) => {
-    puzzle.group4()
-    testGroup4(puzzle)
-  })
+  // test.skip.each(puzzles)("group4 %# %s", (puzzle) => {
+  //   puzzle.group4()
+  //   testGroup4(puzzle)
+  // })
 
-  test.skip.each(puzzles)("level5 %# %s", (puzzle) => {
-    puzzle.group5()
-    testGroup5(puzzle)
-  })
+  // test.skip.each(puzzles)("group5 %# %s", (puzzle) => {
+  //   puzzle.group5()
+  //   testGroup5(puzzle)
+  // })
 
-  test.skip.each(puzzles)("level6 %# %s", (puzzle) => {
-    puzzle.group6()
-    testGroup6(puzzle)
-  })
+  // test.skip.each(puzzles)("group6 %# %s", (puzzle) => {
+  //   puzzle.group6()
+  //   testGroup6(puzzle)
+  // })
 
-  test.skip.each(puzzles)("level7 %# %s", (puzzle) => {
-    puzzle.group7()
-    testGroup7(puzzle)
-  })
+  // test.skip.each(puzzles)("group7 %# %s", (puzzle) => {
+  //   puzzle.group7()
+  //   testGroup7(puzzle)
+  // })
 
-  test.skip.each(puzzles)("level8 %# %s", (puzzle) => {
-    puzzle.group8()
-    testGroup8(puzzle)
-  })
+  // test.skip.each(puzzles)("group8 %# %s", (puzzle) => {
+  //   puzzle.group8()
+  //   testGroup8(puzzle)
+  // })
 })
 
 describe("TrackingPuzzle", () => {
