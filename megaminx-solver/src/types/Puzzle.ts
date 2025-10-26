@@ -1191,7 +1191,7 @@ export class Puzzle {
       desiredPrimaryFaceIndex++
     ) {
       // console.log("\n\n\n")
-      const [desiredSecondaryFaceIndex, desiredSecondaryEdgeIndex] =
+      const [desiredSecondaryFaceIndex /* desiredSecondaryEdgeIndex */] =
         AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryEdgeIndex]
       let [
         [primaryFaceIndex, primaryEdgeIndex],
@@ -1231,15 +1231,15 @@ export class Puzzle {
           primaryEdgeIndex = 1
         } else {
           this.rotateEdgeClockwiseOntoLayer2(primaryFaceIndex)
-          primaryFaceIndex = AdjacentEdges[primaryFaceIndex][3][0]
-          primaryEdgeIndex = 4
           secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][2][0]
           secondaryEdgeIndex = 1
+          primaryFaceIndex = AdjacentEdges[primaryFaceIndex][3][0]
+          primaryEdgeIndex = 4
         }
       }
 
       // Edge is in layer 4
-      if (
+      else if (
         0 < primaryFaceIndex &&
         primaryFaceIndex <= 5 &&
         6 <= secondaryFaceIndex &&
@@ -1262,11 +1262,10 @@ export class Puzzle {
           primaryEdgeIndex = 4
           secondaryEdgeIndex = 1
         }
-      }
-      if (
-        6 < primaryFaceIndex &&
+      } else if (
+        6 <= primaryFaceIndex &&
         primaryFaceIndex <= 10 &&
-        0 <= secondaryFaceIndex &&
+        0 < secondaryFaceIndex &&
         secondaryFaceIndex <= 5
       ) {
         if (secondaryEdgeIndex === 3) {
@@ -1289,7 +1288,7 @@ export class Puzzle {
       }
 
       // Edge is in layer 8
-      if (primaryFaceIndex == 11) {
+      else if (primaryFaceIndex == 11) {
         this.turn({
           face: secondaryFaceIndex,
           direction: CLOCKWISE,
@@ -1323,8 +1322,8 @@ export class Puzzle {
       // console.log("Intermediate:", intermediateFaceIndex)
       if (primaryEdgeIndex === 1) {
         let x = intermediateFaceIndex - 6 - (primaryFaceIndex - 6)
-        if (x < -3) x += 5
-        if (x > 3) x -= 5
+        if (x <= -3) x += 5
+        if (x >= 3) x -= 5
         // console.log("X:", x)
 
         if (x === -2) {
@@ -1363,8 +1362,8 @@ export class Puzzle {
         }
       } else {
         let x = intermediateFaceIndex - 6 - (secondaryFaceIndex - 6)
-        if (x < -3) x += 5
-        if (x > 3) x -= 5
+        if (x <= -3) x += 5
+        if (x >= 3) x -= 5
         // console.log("X:", x)
 
         if (x === -2) {

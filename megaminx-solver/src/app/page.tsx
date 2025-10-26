@@ -250,6 +250,12 @@ export default function Home() {
   }
 
   useEffect(() => {
+    document.getElementById(`step-${currentStep}`)?.scrollIntoView({
+      block: "nearest",
+    })
+  }, [currentStep])
+
+  useEffect(() => {
     //@ts-expect-error dev code
     window.setPuzzle = (x) => {
       puzzle.setState(Puzzle.fromObject(x))
@@ -264,12 +270,6 @@ export default function Home() {
       return puzzle.state.toObject()
     }
   }, [puzzle, solve])
-
-  useEffect(() => {
-    document.getElementById(`step-${currentStep}`)?.scrollIntoView({
-      block: "nearest",
-    })
-  }, [currentStep])
 
   return (
     <div className="flex h-dvh">
@@ -351,8 +351,8 @@ export default function Home() {
             <ChevronLeft aria-label="Back" />
           </Button>
           <Progress
-            value={currentStep}
-            max={steps.length - 1}
+            value={currentStep + 1}
+            max={steps.length == 0 ? 1 : steps.length}
             className="flex-grow"
           />
           <Button
@@ -544,7 +544,7 @@ export default function Home() {
               <Button
                 id="step--1"
                 variant="outline"
-                disabled={currentStep === -1 || turn != null}
+                disabled={currentStep === -1 || isAnimating}
                 onMouseDown={() => animateToStep(-1)}
                 className={cn("cursor-not-allowed select-none scroll-m-2", {
                   "cursor-pointer": currentStep !== -1 && turn == null,
@@ -558,14 +558,14 @@ export default function Home() {
                 onMouseDown={() => animateToStep(index)}
                 key={index}
                 id={`step-${index}`}
-                aria-disabled={turn !== null}
+                aria-disabled={isAnimating}
                 aria-checked={currentStep === index}
                 role="radio"
                 className={cn(
                   "cursor-not-allowed transition-all scroll-m-2 duration-300 ease-in-out select-none",
                   {
-                    "ring-2 ring-blue-500": currentStep === index,
-                    "opacity-50 ring-amber-500": turn !== null,
+                    "ring-2 ring-blue-500 opacity-100!": currentStep === index,
+                    "opacity-50 ring-amber-500": isAnimating,
                     "hover:bg-accent cursor-pointer hover:shadow-lg":
                       currentStep !== index && turn == null,
                   },
