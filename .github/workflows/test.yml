@@ -10,7 +10,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v4
 
-      - run: cd megaminx-solver
-
-      - run: bun install
-      - run: npm run test
+      - run: |
+          cd megaminx-solver
+          bun install
+      - run: |
+          cd megaminx-solver
+          npm run test
