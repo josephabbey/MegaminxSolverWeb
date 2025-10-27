@@ -51,7 +51,6 @@ import {
   CLOCKWISE,
   Puzzle,
   PuzzleColor,
-  KnownPuzzleColors,
   PuzzleColorToHex,
   PuzzleColorToString,
   PuzzleEdgedFace,
@@ -179,8 +178,8 @@ export default function Home() {
       setIsInvalid(true)
       return
     }
-    // setSteps(p.turns)
-    setSteps(p.getOptimisedTurns())
+    if (DEBUG) setSteps(p.turns)
+    else setSteps(p.getOptimisedTurns())
     setCurrentStep(-1)
   }, [puzzle.state])
 
@@ -351,8 +350,11 @@ export default function Home() {
             <ChevronLeft aria-label="Back" />
           </Button>
           <Progress
-            value={currentStep + 1}
-            max={steps.length == 0 ? 1 : steps.length}
+            // value={currentStep + 1}
+            // max={steps.length == 0 ? 1 : steps.length}
+            value={
+              ((currentStep + 1) / (steps.length == 0 ? 1 : steps.length)) * 100
+            }
             className="flex-grow"
           />
           <Button

@@ -1,7 +1,11 @@
 import { type } from "arktype"
 import assert from "assert"
 import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges"
-import { PuzzleColor, KnownPuzzleColor } from "~/types/Puzzle/Color"
+import {
+  PuzzleColor,
+  KnownPuzzleColor,
+  PuzzleColorToString,
+} from "~/types/Puzzle/Color"
 import { Brand } from "~/types/Utils"
 
 export * from "~/types/Puzzle/Color"
@@ -1618,7 +1622,7 @@ export class Puzzle {
           direction: ANTICLOCKWISE,
           times: 2,
         })
-      } else if (tertiaryFaceIndex === 11) {
+      } /* if (tertiaryFaceIndex === 11) */ else {
         const intermediateCornerIndex = rotateEdgeIndex(
           AdjacentEdges[desiredPrimaryFaceIndex][0][1],
           ANTICLOCKWISE,
@@ -1655,7 +1659,7 @@ export class Puzzle {
 
         // console.log([
         //   [desiredPrimaryFaceIndex, desiredPrimaryEdgeIndex],
-        //   [desiredSecondaryFaceIndex, /* desiredSecondaryEdgeIndex */ 2],
+        //   [desiredSecondaryFaceIndex, desiredSecondaryEdgeIndex],
         // ])
 
         // console.log([
@@ -1756,6 +1760,7 @@ export class Puzzle {
           secondaryFaceIndex = 11
           secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
         } else if (0 < secondaryFaceIndex && secondaryFaceIndex <= 5) {
+          if (secondaryFaceIndex === desiredSecondaryFaceIndex) continue
           if (primaryEdgeIndex === 2) {
             this.turn({
               face: primaryFaceIndex,
@@ -1815,44 +1820,44 @@ export class Puzzle {
 
         // Edge is in layer 6
         else if (
-          0 < primaryFaceIndex &&
-          primaryFaceIndex <= 5 &&
-          0 < secondaryFaceIndex &&
-          secondaryFaceIndex <= 5
+          6 <= primaryFaceIndex &&
+          primaryFaceIndex <= 10 &&
+          6 <= secondaryFaceIndex &&
+          secondaryFaceIndex <= 10
         ) {
           if (primaryEdgeIndex === 1) {
             this.turn({
               face: primaryFaceIndex,
-              direction: ANTICLOCKWISE,
+              direction: CLOCKWISE,
             })
             this.turn({
               face: 11,
-              direction: CLOCKWISE,
+              direction: ANTICLOCKWISE,
             })
             this.turn({
               face: primaryFaceIndex,
-              direction: CLOCKWISE,
+              direction: ANTICLOCKWISE,
             })
             this.turn({
               face: 11,
-              direction: ANTICLOCKWISE,
+              direction: CLOCKWISE,
             })
           } else {
             this.turn({
               face: primaryFaceIndex,
-              direction: CLOCKWISE,
+              direction: ANTICLOCKWISE,
             })
             this.turn({
               face: 11,
-              direction: ANTICLOCKWISE,
+              direction: CLOCKWISE,
             })
             this.turn({
               face: primaryFaceIndex,
-              direction: ANTICLOCKWISE,
+              direction: CLOCKWISE,
             })
             this.turn({
               face: 11,
-              direction: CLOCKWISE,
+              direction: ANTICLOCKWISE,
             })
           }
           primaryEdgeIndex = 0
@@ -1860,8 +1865,17 @@ export class Puzzle {
           secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
         }
 
+        // console.log([
+        //   [primaryFaceIndex, primaryEdgeIndex],
+        //   [secondaryFaceIndex, secondaryEdgeIndex],
+        // ])
+
         // Edge is in layer 8 (all)
         if (primaryFaceIndex === 11) {
+          const intermediateEdgeIndex =
+            AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+          // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
+          this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
           if (desiredPrimaryEdgeIndex === 2) {
             this.turn({
               face: 11,
@@ -1934,8 +1948,12 @@ export class Puzzle {
         } else {
           const intermediateEdgeIndex =
             AdjacentEdges[desiredPrimaryFaceIndex][0][1]
-          // Rotate face 11 so that primaryEdgeIndex is where intermediateEdgeIndex is
-          this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
+          // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
+          this.rotateFaceEdgeToEdge(
+            11,
+            secondaryEdgeIndex,
+            intermediateEdgeIndex,
+          )
           if (desiredPrimaryEdgeIndex === 2) {
             this.turn({
               face: 11,

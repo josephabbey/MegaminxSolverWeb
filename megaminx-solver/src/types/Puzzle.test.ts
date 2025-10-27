@@ -49,26 +49,133 @@ function testGroup2(puzzle: Puzzle) {
 
 function testGroup3(puzzle: Puzzle) {
   testGroup2(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.RED].corners[2]).toBe(PuzzleColor.RED)
+  expect(puzzle.faces[PuzzleColor.BLUE].corners[2]).toBe(PuzzleColor.BLUE)
+  expect(puzzle.faces[PuzzleColor.YELLOW].corners[2]).toBe(PuzzleColor.YELLOW)
+  expect(puzzle.faces[PuzzleColor.PURPLE].corners[2]).toBe(PuzzleColor.PURPLE)
+  expect(puzzle.faces[PuzzleColor.GREEN].corners[2]).toBe(PuzzleColor.GREEN)
+
+  expect(puzzle.faces[PuzzleColor.RED].corners[4]).toBe(PuzzleColor.RED)
+  expect(puzzle.faces[PuzzleColor.BLUE].corners[4]).toBe(PuzzleColor.BLUE)
+  expect(puzzle.faces[PuzzleColor.YELLOW].corners[4]).toBe(PuzzleColor.YELLOW)
+  expect(puzzle.faces[PuzzleColor.PURPLE].corners[4]).toBe(PuzzleColor.PURPLE)
+  expect(puzzle.faces[PuzzleColor.GREEN].corners[4]).toBe(PuzzleColor.GREEN)
 }
 
 function testGroup4(puzzle: Puzzle) {
   testGroup3(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.RED].edges[2]).toBe(PuzzleColor.RED)
+  expect(puzzle.faces[PuzzleColor.BLUE].edges[2]).toBe(PuzzleColor.BLUE)
+  expect(puzzle.faces[PuzzleColor.YELLOW].edges[2]).toBe(PuzzleColor.YELLOW)
+  expect(puzzle.faces[PuzzleColor.PURPLE].edges[2]).toBe(PuzzleColor.PURPLE)
+  expect(puzzle.faces[PuzzleColor.GREEN].edges[2]).toBe(PuzzleColor.GREEN)
+
+  expect(puzzle.faces[PuzzleColor.RED].edges[3]).toBe(PuzzleColor.RED)
+  expect(puzzle.faces[PuzzleColor.BLUE].edges[3]).toBe(PuzzleColor.BLUE)
+  expect(puzzle.faces[PuzzleColor.YELLOW].edges[3]).toBe(PuzzleColor.YELLOW)
+  expect(puzzle.faces[PuzzleColor.PURPLE].edges[3]).toBe(PuzzleColor.PURPLE)
+  expect(puzzle.faces[PuzzleColor.GREEN].edges[3]).toBe(PuzzleColor.GREEN)
+
+  expect(puzzle.faces[PuzzleColor.PINK].edges[2]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].edges[2]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].edges[2]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[2]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].edges[3]).toBe(PuzzleColor.BEIGE)
+  expect(puzzle.faces[PuzzleColor.PINK].edges[3]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].edges[3]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].edges[3]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[3]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].edges[3]).toBe(PuzzleColor.BEIGE)
 }
 
 function testGroup5(puzzle: Puzzle) {
   testGroup4(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.PINK].corners[2]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].corners[2]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].corners[2]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[2]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].corners[2]).toBe(PuzzleColor.BEIGE)
+
+  expect(puzzle.faces[PuzzleColor.PINK].corners[4]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].corners[4]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].corners[4]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[4]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].corners[4]).toBe(PuzzleColor.BEIGE)
 }
 
 function testGroup6(puzzle: Puzzle) {
   testGroup5(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.PINK].edges[1]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].edges[1]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].edges[1]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[1]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].edges[1]).toBe(PuzzleColor.BEIGE)
+
+  expect(puzzle.faces[PuzzleColor.PINK].edges[4]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].edges[4]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].edges[4]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[4]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].edges[4]).toBe(PuzzleColor.BEIGE)
 }
 
 function testGroup7(puzzle: Puzzle) {
   testGroup6(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.GREY].edges[0]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].edges[1]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].edges[2]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].edges[3]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].edges[4]).toBe(PuzzleColor.GREY)
 }
 
 function testGroup8(puzzle: Puzzle) {
   testGroup7(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.PINK].edges[0]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].edges[0]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].edges[0]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[0]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].edges[0]).toBe(PuzzleColor.BEIGE)
+}
+
+function testGroup9(puzzle: Puzzle) {
+  testGroup8(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.GREY].corners[0]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].corners[1]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].corners[2]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].corners[3]).toBe(PuzzleColor.GREY)
+  expect(puzzle.faces[PuzzleColor.GREY].corners[4]).toBe(PuzzleColor.GREY)
+}
+
+function testGroup10(puzzle: Puzzle) {
+  testGroup9(puzzle)
+
+  expect(puzzle.faces[PuzzleColor.PINK].corners[0]).toBe(PuzzleColor.PINK)
+  expect(puzzle.faces[PuzzleColor.ORANGE].corners[0]).toBe(PuzzleColor.ORANGE)
+  expect(puzzle.faces[PuzzleColor.LIME].corners[0]).toBe(PuzzleColor.LIME)
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[0]).toBe(
+    PuzzleColor.LIGHTBLUE,
+  )
+  expect(puzzle.faces[PuzzleColor.BEIGE].corners[0]).toBe(PuzzleColor.BEIGE)
 }
 
 describe("Puzzle", () => {
@@ -120,6 +227,16 @@ describe("Puzzle", () => {
   // test.skip.each(puzzles)("group8 %# %s", (puzzle) => {
   //   puzzle.group8()
   //   testGroup8(puzzle)
+  // })
+
+  // test.skip.each(puzzles)("group9 %# %s", (puzzle) => {
+  //   puzzle.group9()
+  //   testGroup9(puzzle)
+  // })
+
+  // test.skip.each(puzzles)("group10 %# %s", (puzzle) => {
+  //   puzzle.group10()
+  //   testGroup10(puzzle)
   // })
 })
 
