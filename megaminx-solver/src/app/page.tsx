@@ -590,7 +590,7 @@ export default function Home() {
                     >
                       <Pentagon
                         className="h-16 w-16"
-                        fill={PuzzleColorToHex[KnownPuzzleColors[step.face]]}
+                        fill={PuzzleColorToHex[step.face]}
                         strokeWidth={1}
                       ></Pentagon>
                       {step.direction === CLOCKWISE ? (
