@@ -1,11 +1,7 @@
 import { type } from "arktype"
 import assert from "assert"
 import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges"
-import {
-  PuzzleColor,
-  KnownPuzzleColor,
-  PuzzleColorToString,
-} from "~/types/Puzzle/Color"
+import { PuzzleColor, KnownPuzzleColor } from "~/types/Puzzle/Color"
 import { Brand } from "~/types/Utils"
 
 export * from "~/types/Puzzle/Color"
@@ -1496,7 +1492,7 @@ export class Puzzle {
       // ])
 
       // Move every corner into layer 7 (primary face != 11)
-      // Move it to the correct face
+      // Rotate it to the correct face
       // Rotate it into place
 
       // Corner is in layer 3
@@ -1643,7 +1639,362 @@ export class Puzzle {
   }
 
   /** EDGES */
-  group4() {}
+  group4() {
+    for (
+      let desiredPrimaryFaceIndex = 6;
+      desiredPrimaryFaceIndex <= 10;
+      desiredPrimaryFaceIndex++
+    ) {
+      for (
+        let desiredPrimaryEdgeIndex = 2;
+        desiredPrimaryEdgeIndex <= 3;
+        desiredPrimaryEdgeIndex++
+      ) {
+        const [desiredSecondaryFaceIndex /* desiredSecondaryEdgeIndex */] =
+          AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryEdgeIndex]
+
+        // console.log([
+        //   [desiredPrimaryFaceIndex, desiredPrimaryEdgeIndex],
+        //   [desiredSecondaryFaceIndex, /* desiredSecondaryEdgeIndex */ 2],
+        // ])
+
+        // console.log([
+        //   PuzzleColorToString[desiredPrimaryFaceIndex],
+        //   PuzzleColorToString[desiredSecondaryFaceIndex],
+        // ])
+
+        let [
+          [primaryFaceIndex, primaryEdgeIndex],
+          [secondaryFaceIndex, secondaryEdgeIndex],
+        ] = this.findEdge(
+          desiredPrimaryFaceIndex as KnownPuzzleColor,
+          desiredSecondaryFaceIndex as KnownPuzzleColor,
+        )!
+
+        // console.log([
+        //   [primaryFaceIndex, primaryEdgeIndex],
+        //   [secondaryFaceIndex, secondaryEdgeIndex],
+        // ])
+
+        // Move every edge onto layer 8 (primary face != 11)
+        // Rotate it to the correct face
+        // Insert it into place
+
+        // Edge is in layer 4
+        if (0 < primaryFaceIndex && primaryFaceIndex <= 5) {
+          if (secondaryEdgeIndex === 2) {
+            this.turn({
+              face: secondaryFaceIndex,
+              direction: CLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][1][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][1][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: secondaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][4][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: secondaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][4][0],
+              direction: CLOCKWISE,
+            })
+          } else {
+            this.turn({
+              face: secondaryFaceIndex,
+              direction: ANTICLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][4][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][4][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: secondaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][1][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: secondaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[secondaryFaceIndex][1][0],
+              direction: ANTICLOCKWISE,
+            })
+          }
+          primaryFaceIndex = secondaryFaceIndex
+          primaryEdgeIndex = 0
+          secondaryFaceIndex = 11
+          secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
+        } else if (0 < secondaryFaceIndex && secondaryFaceIndex <= 5) {
+          if (primaryEdgeIndex === 2) {
+            this.turn({
+              face: primaryFaceIndex,
+              direction: CLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: AdjacentEdges[primaryFaceIndex][1][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[primaryFaceIndex][1][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: primaryFaceIndex,
+              direction: ANTICLOCKWISE,
+              times: 2,
+            })
+            primaryFaceIndex = AdjacentEdges[primaryFaceIndex][4][0]
+            primaryEdgeIndex = 0
+            secondaryFaceIndex = 11
+            secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
+          } else {
+            this.turn({
+              face: primaryFaceIndex,
+              direction: ANTICLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: AdjacentEdges[primaryFaceIndex][4][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[primaryFaceIndex][4][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: primaryFaceIndex,
+              direction: CLOCKWISE,
+              times: 2,
+            })
+            primaryFaceIndex = AdjacentEdges[primaryFaceIndex][1][0]
+            primaryEdgeIndex = 0
+            secondaryFaceIndex = 11
+            secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
+          }
+        }
+
+        // Edge is in layer 6
+        else if (
+          0 < primaryFaceIndex &&
+          primaryFaceIndex <= 5 &&
+          0 < secondaryFaceIndex &&
+          secondaryFaceIndex <= 5
+        ) {
+          if (primaryEdgeIndex === 1) {
+            this.turn({
+              face: primaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: primaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+            })
+          } else {
+            this.turn({
+              face: primaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: primaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+            })
+          }
+          primaryEdgeIndex = 0
+          secondaryFaceIndex = 11
+          secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
+        }
+
+        // Edge is in layer 8 (all)
+        if (primaryFaceIndex === 11) {
+          if (desiredPrimaryEdgeIndex === 2) {
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+          } else {
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: CLOCKWISE,
+            })
+          }
+        } else {
+          const intermediateEdgeIndex =
+            AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+          // Rotate face 11 so that primaryEdgeIndex is where intermediateEdgeIndex is
+          this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
+          if (desiredPrimaryEdgeIndex === 2) {
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: CLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: ANTICLOCKWISE,
+              times: 2,
+            })
+          } else {
+            this.turn({
+              face: 11,
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: ANTICLOCKWISE,
+              times: 2,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: 11,
+              direction: ANTICLOCKWISE,
+            })
+            this.turn({
+              face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
+              direction: CLOCKWISE,
+            })
+            this.turn({
+              face: desiredPrimaryFaceIndex,
+              direction: CLOCKWISE,
+              times: 2,
+            })
+          }
+        }
+      }
+    }
+  }
 
   /** CORNERS */
   group5() {}

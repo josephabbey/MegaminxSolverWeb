@@ -97,10 +97,10 @@ describe("Puzzle", () => {
     testGroup3(puzzle)
   })
 
-  // test.skip.each(puzzles)("group4 %# %s", (puzzle) => {
-  //   puzzle.group4()
-  //   testGroup4(puzzle)
-  // })
+  test.each(puzzles)("group4 %# %s", (puzzle) => {
+    puzzle.group4()
+    testGroup4(puzzle)
+  })
 
   // test.skip.each(puzzles)("group5 %# %s", (puzzle) => {
   //   puzzle.group5()
