@@ -2057,7 +2057,204 @@ export class Puzzle {
   }
 
   /** CORNERS */
-  group5() {}
+  group5() {
+    const desiredPrimaryCornerIndex = 3
+    for (
+      let desiredPrimaryFaceIndex = 1;
+      desiredPrimaryFaceIndex <= 5;
+      desiredPrimaryFaceIndex++
+    ) {
+      const [desiredSecondaryFaceIndex] =
+        AdjacentEdges[desiredPrimaryFaceIndex][2]
+      const [desiredTertiaryFaceIndex] =
+        AdjacentEdges[desiredPrimaryFaceIndex][3]
+
+      // console.log([
+      //   [desiredPrimaryFaceIndex, desiredPrimaryCornerIndex],
+      //   [desiredSecondaryFaceIndex, desiredSecondaryCornerIndex],
+      //   [desiredTertiaryFaceIndex, desiredTertiaryCornerIndex],
+      // ])
+
+      // console.log([
+      //   PuzzleColorToString[desiredPrimaryFaceIndex],
+      //   PuzzleColorToString[desiredSecondaryFaceIndex],
+      //   PuzzleColorToString[desiredTertiaryFaceIndex],
+      // ])
+
+      let [
+        [primaryFaceIndex, primaryCornerIndex],
+        [secondaryFaceIndex, secondaryCornerIndex],
+        [tertiaryFaceIndex, tertiaryCornerIndex],
+      ] = this.findCorner(
+        desiredPrimaryFaceIndex as KnownPuzzleColor,
+        desiredSecondaryFaceIndex as KnownPuzzleColor,
+        desiredTertiaryFaceIndex as KnownPuzzleColor,
+      )!
+
+      // console.log([
+      //   [primaryFaceIndex, primaryCornerIndex],
+      //   [secondaryFaceIndex, secondaryCornerIndex],
+      //   [tertiaryFaceIndex, tertiaryCornerIndex],
+      // ])
+
+      // Move every corner into layer 7 (primary face != 11)
+      // Rotate it to the correct face
+      // Insert it into place
+
+      // Corner is in layer 5
+      if (0 < primaryFaceIndex && primaryFaceIndex <= 5) {
+        if (primaryFaceIndex === desiredPrimaryFaceIndex) continue
+        this.turn({
+          face: secondaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: secondaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        primaryFaceIndex = tertiaryFaceIndex
+        primaryCornerIndex = 0
+        secondaryCornerIndex = 1
+        tertiaryFaceIndex = 11
+        tertiaryCornerIndex = AdjacentEdges[secondaryFaceIndex][0][1]
+      } else if (0 < secondaryFaceIndex && secondaryFaceIndex <= 5) {
+        this.turn({
+          face: primaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: primaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        primaryCornerIndex = 0
+        secondaryFaceIndex = tertiaryFaceIndex
+        secondaryCornerIndex = 1
+        tertiaryFaceIndex = 11
+        tertiaryCornerIndex = AdjacentEdges[secondaryFaceIndex][0][1]
+      } else if (0 < tertiaryFaceIndex && tertiaryFaceIndex <= 5) {
+        this.turn({
+          face: primaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: primaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        primaryCornerIndex = 1
+        secondaryFaceIndex = 11
+        tertiaryFaceIndex = secondaryFaceIndex
+        tertiaryCornerIndex = 0
+        secondaryCornerIndex = AdjacentEdges[primaryFaceIndex][0][1]
+      }
+
+      // Corner is in layer 7 (all)
+      const intermediateCornerIndex =
+        AdjacentEdges[desiredSecondaryFaceIndex][0][1]
+      if (primaryFaceIndex === 11) {
+        // Rotate face 11 so that primaryCornerIndex is where intermediateCornerIndex is
+        this.rotateFaceEdgeToEdge(
+          11,
+          primaryCornerIndex,
+          intermediateCornerIndex,
+        )
+        this.turn({
+          face: desiredTertiaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredTertiaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+          times: 2,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+      } else if (secondaryFaceIndex === 11) {
+        // Rotate face 11 so that secondaryCornerIndex is where intermediateCornerIndex is
+        this.rotateFaceEdgeToEdge(
+          11,
+          secondaryCornerIndex,
+          intermediateCornerIndex,
+        )
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredTertiaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredTertiaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+      } /* if (tertiaryFaceIndex === 11) */ else {
+        // Rotate face 11 so that tertiaryCornerIndex is where intermediateCornerIndex is
+        this.rotateFaceEdgeToEdge(
+          11,
+          tertiaryCornerIndex,
+          intermediateCornerIndex,
+        )
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+      }
+    }
+  }
 
   /** EDGES */
   group6() {}
@@ -2730,7 +2927,7 @@ export class TrackingPuzzle extends Puzzle {
   turn(turn: Turn): this {
     super.turn(turn)
     this.turns.push(turn)
-    console.log(turn, new Error())
+    // console.log(turn, new Error())
     return this
   }
 
