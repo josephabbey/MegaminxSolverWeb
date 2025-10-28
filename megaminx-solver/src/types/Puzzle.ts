@@ -2473,8 +2473,34 @@ export class Puzzle {
     }
   }
 
+  protected group10_turns() {
+    this.turn({
+      face: 6,
+      direction: ANTICLOCKWISE,
+    })
+    this.turn({
+      face: 2,
+      direction: ANTICLOCKWISE,
+    })
+    this.turn({
+      face: 6,
+      direction: CLOCKWISE,
+    })
+    this.turn({
+      face: 2,
+      direction: CLOCKWISE,
+    })
+  }
+
   /** GREY CORNERS ORIENTATION */
-  group10() {}
+  group10() {
+    for (let i = 0; i < 5; i++) {
+      while (this.faces[11].corners[0] !== PuzzleColor.GREY) {
+        this.group10_turns()
+      }
+      this.turn({ face: 11, direction: CLOCKWISE })
+    }
+  }
 
   solve() {
     this.group0()
