@@ -3169,29 +3169,29 @@ export class TrackingPuzzle extends Puzzle {
 // }
 
 export function optimiseTurns(turns: Turn[]): Turn[] {
-  // Could go further, e.g. white clockwise, lime anticlockwise, white anticlockwise == lime anticlockwise
+  const turnsWithDone: (Turn & { done: boolean })[] = turns.map((turn) => ({
+    ...turn,
+    done: false,
+  }))
   const optimised: Turn[] = []
-  let currentTurn: Turn | null = null
-  for (const turn of turns) {
-    if (currentTurn) {
-      if (currentTurn.face === turn.face) {
-        if (currentTurn.direction !== turn.direction) {
-          currentTurn.times = (currentTurn.times ?? 1) - (turn.times ?? 1)
+  for (let i = 0; i < turnsWithDone.length; i++) {
+    let current = { ...turnsWithDone[i] }
+    if (current.done) continue
+    for (let j = i + 1; j < turnsWithDone.length; j++) {
+      const next = turnsWithDone[j]
+      if (next.done) continue
+      if (next.face === current.face) {
+        next.done = true
+        if (current.direction !== next.direction) {
+          current.times = (current.times ?? 1) - (next.times ?? 1)
         } else {
-          currentTurn.times = (currentTurn.times ?? 1) + (turn.times ?? 1)
+          current.times = (current.times ?? 1) + (next.times ?? 1)
         }
-      } else {
-        optimised.push(currentTurn)
-        currentTurn = { ...turn }
       }
-    } else {
-      currentTurn = { ...turn }
+      // if current.face and next.face are adjacent
+      if (AdjacentEdges[current.face].some((x) => x[0] === next.face)) break
     }
-  }
-  if (currentTurn) {
-    if ((currentTurn.times ?? 1) > 0) {
-      optimised.push(currentTurn)
-    }
+    optimised.push(current)
   }
   const reoptimised: Turn[] = []
   for (const turn of optimised) {
