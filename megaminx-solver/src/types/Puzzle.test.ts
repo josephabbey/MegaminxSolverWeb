@@ -219,7 +219,7 @@ describe("Puzzle", () => {
     testGroup6(puzzle)
   })
 
-  test.skip.each(puzzles)("group7 %# %s", (puzzle) => {
+  test.each(puzzles)("group7 %# %s", (puzzle) => {
     puzzle.group7()
     testGroup7(puzzle)
   })

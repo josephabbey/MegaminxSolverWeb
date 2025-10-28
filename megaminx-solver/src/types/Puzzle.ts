@@ -2468,8 +2468,64 @@ export class Puzzle {
     }
   }
 
+  protected group7_turns(edge: number) {
+    const frontFaceIndex = AdjacentEdges[11][edge][0]
+    this.turn({
+      face: frontFaceIndex,
+      direction: CLOCKWISE,
+    })
+    const sideFaceIndex = AdjacentEdges[frontFaceIndex][4][0]
+    this.turn({
+      face: sideFaceIndex,
+      direction: CLOCKWISE,
+    })
+    this.turn({
+      face: 11,
+      direction: CLOCKWISE,
+    })
+    this.turn({
+      face: sideFaceIndex,
+      direction: ANTICLOCKWISE,
+    })
+    this.turn({
+      face: 11,
+      direction: ANTICLOCKWISE,
+    })
+    this.turn({
+      face: frontFaceIndex,
+      direction: ANTICLOCKWISE,
+    })
+  }
+
   /** GREY STAR */
-  group7() {}
+  group7() {
+    const count = this.faces[11].edges.reduce(
+      (n, x) => n + (x === PuzzleColor.GREY ? 1 : 0),
+      0,
+    )
+    if (count === 5) return
+
+    if (count === 1)
+      this.group7_turns(
+        (this.faces[11].edges.indexOf(PuzzleColor.GREY) + 2) % 5,
+      )
+
+    // if (count === 3)
+    // Identify (going clockwise): not grey, grey, grey
+    for (let i = 0; i < 5; i++) {
+      if (
+        this.faces[11].edges[i] !== PuzzleColor.GREY &&
+        this.faces[11].edges[(i + 4) % 5] === PuzzleColor.GREY &&
+        this.faces[11].edges[(i + 3) % 5] === PuzzleColor.GREY
+      ) {
+        if (this.faces[11].edges[(i + 2) % 5] === PuzzleColor.GREY) {
+          this.group7_turns(i)
+        }
+        this.group7_turns(i)
+        return
+      }
+    }
+  }
 
   /** GREY EDGES */
   group8() {}
