@@ -22,7 +22,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import Scene, { AddToScene } from "~/components/dom/Scene"
 import Common from "~/components/fiber/Common"
 import {
-  DEBUG,
+  // DEBUG,
   EdgedFace,
   RotateFace,
   StaticPuzzle,
@@ -114,19 +114,20 @@ export default function Home() {
       times: 1,
     }
     setIsAnimating(true)
-    if (!DEBUG)
-      await animateFocusFace(
-        camera,
-        orbitPosition,
-        controls,
-        radius,
-        singleTurn.face as PuzzleColor,
-      )
+    // if (!DEBUG)
+    await animateFocusFace(
+      camera,
+      orbitPosition,
+      controls,
+      radius,
+      singleTurn.face as PuzzleColor,
+    )
     for (let i = 0; i < (turn.times ?? 1); i++) {
       setAnimateFace(puzzle.state.getEdgedFace(singleTurn.face))
       setTurn(singleTurn)
       invalidate()
-      if (!DEBUG) await animateTurn(turningRef, singleTurn)
+      // if (!DEBUG)
+      await animateTurn(turningRef, singleTurn)
       puzzle.turn(singleTurn)
       setTurn(null)
     }
@@ -178,28 +179,29 @@ export default function Home() {
       setIsInvalid(true)
       return
     }
-    if (DEBUG) setSteps(p.turns)
-    else setSteps(p.getOptimisedTurns())
+    // if (DEBUG)
+    setSteps(p.turns)
+    // else setSteps(p.getOptimisedTurns())
     setCurrentStep(-1)
   }, [puzzle.state])
 
-  const scramble = async () => {
-    const p = Puzzle.SolvedPuzzle().scramble()
-    // p.layer0()
-    // p.layer1()
-    setSteps([])
-    puzzle.setState(p)
-    setCurrentStep(-1)
+  // const scramble = async () => {
+  //   const p = Puzzle.SolvedPuzzle().scramble()
+  //   // p.layer0()
+  //   // p.layer1()
+  //   setSteps([])
+  //   puzzle.setState(p)
+  //   setCurrentStep(-1)
 
-    // const randomTurn = () => ({
-    //   face: Math.floor(Math.random() * 12),
-    //   direction: Math.random() < 0.5 ? ANTICLOCKWISE : CLOCKWISE,
-    // })
+  //   // const randomTurn = () => ({
+  //   //   face: Math.floor(Math.random() * 12),
+  //   //   direction: Math.random() < 0.5 ? ANTICLOCKWISE : CLOCKWISE,
+  //   // })
 
-    // for (let i = 0; i < 100; i++) {
-    //   await doTurn(randomTurn())
-    // }
-  }
+  //   // for (let i = 0; i < 100; i++) {
+  //   //   await doTurn(randomTurn())
+  //   // }
+  // }
 
   function updateContinuedCalibration() {
     if (rawPuzzle) {
@@ -528,7 +530,7 @@ export default function Home() {
       {mode === Mode.SOLVE && (
         <div className="mt-auto ml-0 h-1/2 w-full overflow-y-scroll scroll-smooth p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
           <div role="radiogroup" className="flex flex-col gap-4">
-            <Button
+            {/* <Button
               variant="outline"
               className="cursor-pointer"
               onMouseDown={() => scramble()}
@@ -541,7 +543,7 @@ export default function Home() {
               onMouseDown={() => solve()}
             >
               Solve
-            </Button>
+            </Button> */}
             {steps.length > 0 && (
               <Button
                 id="step--1"

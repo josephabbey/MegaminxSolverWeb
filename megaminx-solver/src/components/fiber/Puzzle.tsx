@@ -1,6 +1,6 @@
 "use client"
 
-import { Text } from "@react-three/drei"
+// import { Text } from "@react-three/drei"
 import { Easing, Tween } from "@tweenjs/tween.js"
 import { useTheme } from "next-themes"
 import { ComponentProps, ReactNode, RefObject, useMemo } from "react"
@@ -25,7 +25,7 @@ import {
   Anticlockwise,
 } from "~/types/Puzzle"
 
-export const DEBUG = false
+// export const DEBUG = false
 
 function TriangleShape() {
   const shape = new Shape()
@@ -39,21 +39,21 @@ function TriangleShape() {
 const triangleGeometry = new ShapeGeometry([TriangleShape()])
 
 function Triangle({
-  index,
+  // index,
   color,
   ...props
 }: {
-  index?: number
+  // index?: number
   color: PuzzleColor
 } & ComponentProps<"mesh">) {
   return (
     <mesh geometry={triangleGeometry} {...props}>
-      {DEBUG && (
+      {/* {DEBUG && (
         <Text position={[0, -0.3, 0.1]}>
           {index}
           <ClippingStandardMaterial color="black" />
         </Text>
-      )}
+      )} */}
       <ClippingStandardMaterial color={PuzzleColorToHex[color]} />
     </mesh>
   )
@@ -72,21 +72,21 @@ function QuadrilateralShape() {
 const quadrilateralGeometry = new ShapeGeometry([QuadrilateralShape()])
 
 function Quadrilateral({
-  index,
+  // index,
   color,
   ...props
 }: {
-  index?: number
+  // index?: number
   color: PuzzleColor
 } & ComponentProps<"mesh">) {
   return (
     <mesh geometry={quadrilateralGeometry} {...props}>
-      {DEBUG && (
+      {/* {DEBUG && (
         <Text position={[0.5, -0.5, 0.1]}>
           {index}
           <ClippingStandardMaterial color="black" />
         </Text>
-      )}
+      )} */}
       <ClippingStandardMaterial color={PuzzleColorToHex[color]} />
     </mesh>
   )
@@ -266,28 +266,28 @@ function ArcArrow({
 }
 
 function Face({
-  index,
+  // index,
   face,
   onPointerDown,
   ...props
 }: {
-  index?: number
+  // index?: number
   face: PuzzleFace
   onPointerDown?: (edge?: number, isCorner?: boolean) => void
 } & ComponentProps<"group">) {
   return (
     <group {...props}>
-      {DEBUG && (
+      {/* {DEBUG && (
         <Text position={[0, 0, 0.1]}>
           {index}
           <ClippingStandardMaterial color="black" />
         </Text>
-      )}
+      )} */}
       <Pentagon color={face.color} onPointerDown={() => onPointerDown?.()} />
       {face.edges.map((edge, i) => (
         <Triangle
           key={i}
-          index={i}
+          // index={i}
           color={edge}
           rotation={[0, 0, ((i * 4 + 6) / 10) * Math.PI]}
           position={[
@@ -301,7 +301,7 @@ function Face({
       {face.corners.map((corner, i) => (
         <Quadrilateral
           key={i}
-          index={i}
+          // index={i}
           color={corner}
           rotation={[0, 0, ((i * 4 + 12) / 10) * Math.PI]}
           position={[
@@ -358,7 +358,7 @@ export function StaticPuzzle({
   return (
     <Clip plane={clipPlane}>
       <Face
-        index={0}
+        // index={0}
         face={puzzle.faces[0]}
         position={[0, 0, r]}
         rotation={[0, 0, (4 * Math.PI) / 5]}
@@ -369,7 +369,7 @@ export function StaticPuzzle({
           <group rotation={[0, (7 / 20) * Math.PI, 0]}>
             <group rotation={[0, 0, -Math.PI / 10]}>
               <Face
-                index={i + 1}
+                // index={i + 1}
                 face={face}
                 position={[0, 0, r]}
                 rotation={[0, 0, 0]}
@@ -387,7 +387,7 @@ export function StaticPuzzle({
             <group rotation={[0, (7 / 20) * Math.PI, 0]}>
               <group rotation={[0, 0, -Math.PI / 10]}>
                 <Face
-                  index={i + 6}
+                  // index={i + 6}
                   face={face}
                   position={[0, 0, r]}
                   rotation={[0, 0, 0]}
@@ -400,7 +400,7 @@ export function StaticPuzzle({
           </group>
         ))}
         <Face
-          index={11}
+          // index={11}
           face={puzzle.faces[11]}
           position={[0, 0, r]}
           rotation={[0, 0, -(2 * Math.PI) / 5]}
