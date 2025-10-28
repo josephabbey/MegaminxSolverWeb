@@ -273,7 +273,7 @@ export default function Home() {
   return (
     <div className="flex h-dvh">
       {/* Canvas Section (Left/top) */}
-      <div className="shadow-background fixed h-1/2 w-full shadow-lg md:mr-(--container-xl) md:h-full md:w-[calc(100%-min(50%,var(--container-xl))))] md:shadow-none">
+      <div className="shadow-background fixed h-1/2 w-full shadow-lg md:mr-(--container-xl) md:h-full md:w-[calc(100%-min(50%,var(--container-xl)))] md:shadow-none">
         <Scene />
         <div className="absolute top-0 right-0 m-4 flex gap-2 transition-all">
           {/* Painting Toggle */}
@@ -355,7 +355,7 @@ export default function Home() {
             value={
               ((currentStep + 1) / (steps.length == 0 ? 1 : steps.length)) * 100
             }
-            className="flex-grow"
+            className="grow"
           />
           <Button
             variant="outline"

@@ -37,7 +37,7 @@ export default function usePuzzle(puzzle: Puzzle): PuzzleHook {
     isCorner?: boolean,
   ) => {
     if (isCorner) {
-      // eslint-disable-next-line react-compiler/react-compiler
+      // eslint-disable-next-line react-hooks/immutability
       state.faces[face].corners[edge] = color
     } else {
       state.faces[face].edges[edge] = color

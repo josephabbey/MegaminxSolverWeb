@@ -2558,7 +2558,7 @@ export class Puzzle {
   }
 
   static fromString(string: string): Puzzle {
-    return this.fromObject(JSON.parse(string))
+    return Puzzle.fromObject(JSON.parse(string))
   }
 
   static fromObject(obj: unknown): Puzzle {

@@ -36,13 +36,12 @@ export default function Camera({
 
   const [error, setError] = useState<string | null>(null)
 
-  const [isAwaitingPermission, setIsAwaitingPermission] = useState(false)
+  const [isAwaitingPermission, setIsAwaitingPermission] = useState(true)
 
   useEffect(() => {
     if (!videoRef.current) return
     let cameraStream: MediaStream | undefined
     let videoTracks: MediaStreamTrack[] | undefined
-    setIsAwaitingPermission(true)
     navigator.mediaDevices
       .getUserMedia(constraints)
       .then(async (stream) => {

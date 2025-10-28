@@ -22,22 +22,24 @@ export class CameraCalibration extends Array<Color[]> {
     return new CameraCalibration(...this)
   }
 
-  store() {
-    window.localStorage.setItem(
-      "cameraCalibration",
-      JSON.stringify(this.map((x) => x.map((y) => y.toJSON()))),
-    )
+  toObject() {
+    return this.map((x) => x.map((y) => y.toJSON()))
   }
 
-  static retrieve() {
-    const d = window.localStorage.getItem("cameraCalibration")
-    if (d == null) return new CameraCalibration()
-    const data = CameraCalibrationSchema(JSON.parse(d))
+  toString() {
+    return JSON.stringify(this.toObject())
+  }
+
+  static fromObject(object: unknown) {
+    const data = CameraCalibrationSchema(object)
     if (data instanceof type.errors) {
-      // console.log(data)
       console.error(data.summary)
       return new CameraCalibration()
     }
     return new CameraCalibration(...data)
+  }
+
+  static fromString(string: string) {
+    return CameraCalibration.fromObject(JSON.parse(string))
   }
 }
