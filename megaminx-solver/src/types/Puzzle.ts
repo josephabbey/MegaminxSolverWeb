@@ -2257,7 +2257,216 @@ export class Puzzle {
   }
 
   /** EDGES */
-  group6() {}
+  group6() {
+    // const desiredPrimaryEdgeIndex = 1
+    for (
+      let desiredPrimaryFaceIndex = 6;
+      desiredPrimaryFaceIndex <= 10;
+      desiredPrimaryFaceIndex++
+    ) {
+      const [desiredSecondaryFaceIndex /* desiredSecondaryEdgeIndex */] =
+        AdjacentEdges[desiredPrimaryFaceIndex][4]
+
+      // console.log([
+      //   [desiredPrimaryFaceIndex, /* desiredPrimaryEdgeIndex */ 1],
+      //   [desiredSecondaryFaceIndex, /* desiredSecondaryEdgeIndex */ 4],
+      // ])
+      // console.log([
+      //   PuzzleColorToString[desiredPrimaryFaceIndex],
+      //   PuzzleColorToString[desiredSecondaryFaceIndex],
+      // ])
+
+      let [
+        [primaryFaceIndex, primaryEdgeIndex],
+        [secondaryFaceIndex, secondaryEdgeIndex],
+      ] = this.findEdge(
+        desiredPrimaryFaceIndex as KnownPuzzleColor,
+        desiredSecondaryFaceIndex as KnownPuzzleColor,
+      )!
+
+      // console.log([
+      //   [primaryFaceIndex, primaryEdgeIndex],
+      //   [secondaryFaceIndex, secondaryEdgeIndex],
+      // ])
+
+      // Move every edge into layer 8
+      // Rotate it to the correct face
+      // Insert it into place
+
+      // Edge is in layer 6
+      if (
+        6 <= primaryFaceIndex &&
+        primaryFaceIndex <= 10 &&
+        6 <= secondaryFaceIndex &&
+        secondaryFaceIndex <= 10
+      ) {
+        if (
+          primaryFaceIndex === desiredPrimaryFaceIndex &&
+          secondaryFaceIndex === desiredSecondaryFaceIndex
+        )
+          continue
+
+        if (primaryEdgeIndex === 1) {
+          this.turn({
+            face: primaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: 11,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          this.turn({
+            face: primaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: 11,
+            direction: ANTICLOCKWISE,
+          })
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          primaryEdgeIndex = 0
+          secondaryFaceIndex = 11
+          secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
+        } else {
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: primaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: 11,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: primaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          this.turn({
+            face: secondaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          this.turn({
+            face: primaryFaceIndex,
+            direction: CLOCKWISE,
+          })
+          this.turn({
+            face: 11,
+            direction: ANTICLOCKWISE,
+          })
+          this.turn({
+            face: primaryFaceIndex,
+            direction: ANTICLOCKWISE,
+          })
+          secondaryEdgeIndex = 0
+          primaryFaceIndex = 11
+          primaryEdgeIndex = AdjacentEdges[secondaryFaceIndex][0][1]
+        }
+      }
+
+      // Edge is in layer 8 (all)
+      if (primaryFaceIndex === 11) {
+        const intermediateEdgeIndex =
+          AdjacentEdges[desiredSecondaryFaceIndex][0][1]
+        // Rotate face 11 so that primaryEdgeIndex is where intermediateEdgeIndex is
+        this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredPrimaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredPrimaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredPrimaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredPrimaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+      } else {
+        const intermediateEdgeIndex =
+          AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+        // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
+        this.rotateFaceEdgeToEdge(11, secondaryEdgeIndex, intermediateEdgeIndex)
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredPrimaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredPrimaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: desiredSecondaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+      }
+    }
+  }
 
   /** GREY STAR */
   group7() {}
