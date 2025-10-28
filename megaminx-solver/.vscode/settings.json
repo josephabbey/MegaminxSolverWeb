@@ -3,5 +3,6 @@
   "jest.enable": false,
   "coverage-gutters.showGutterCoverage": true,
   "coverage-gutters.showLineCoverage": false,
-  "coverage-gutters.showRulerCoverage": true
+  "coverage-gutters.showRulerCoverage": true,
+  "files.eol": "\n"
 }

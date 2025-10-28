@@ -159,11 +159,57 @@ function testGroup8(puzzle: Puzzle) {
 function testGroup9(puzzle: Puzzle) {
   testGroup8(puzzle)
 
-  expect(puzzle.faces[PuzzleColor.GREY].corners[0]).toBe(PuzzleColor.GREY)
-  expect(puzzle.faces[PuzzleColor.GREY].corners[1]).toBe(PuzzleColor.GREY)
-  expect(puzzle.faces[PuzzleColor.GREY].corners[2]).toBe(PuzzleColor.GREY)
-  expect(puzzle.faces[PuzzleColor.GREY].corners[3]).toBe(PuzzleColor.GREY)
-  expect(puzzle.faces[PuzzleColor.GREY].corners[4]).toBe(PuzzleColor.GREY)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[0],
+    puzzle.faces[PuzzleColor.PINK].corners[1],
+    puzzle.faces[PuzzleColor.LIME].corners[0],
+  ]).toContain(PuzzleColor.PINK)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[4],
+    puzzle.faces[PuzzleColor.LIME].corners[1],
+    puzzle.faces[PuzzleColor.ORANGE].corners[0],
+  ]).toContain(PuzzleColor.LIME)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[3],
+    puzzle.faces[PuzzleColor.ORANGE].corners[1],
+    puzzle.faces[PuzzleColor.LIGHTBLUE].corners[0],
+  ]).toContain(PuzzleColor.ORANGE)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[2],
+    puzzle.faces[PuzzleColor.LIGHTBLUE].corners[1],
+    puzzle.faces[PuzzleColor.BEIGE].corners[0],
+  ]).toContain(PuzzleColor.LIGHTBLUE)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[1],
+    puzzle.faces[PuzzleColor.BEIGE].corners[1],
+    puzzle.faces[PuzzleColor.PINK].corners[0],
+  ]).toContain(PuzzleColor.BEIGE)
+
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[0],
+    puzzle.faces[PuzzleColor.PINK].corners[1],
+    puzzle.faces[PuzzleColor.LIME].corners[0],
+  ]).toContain(PuzzleColor.LIME)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[4],
+    puzzle.faces[PuzzleColor.LIME].corners[1],
+    puzzle.faces[PuzzleColor.ORANGE].corners[0],
+  ]).toContain(PuzzleColor.ORANGE)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[3],
+    puzzle.faces[PuzzleColor.ORANGE].corners[1],
+    puzzle.faces[PuzzleColor.LIGHTBLUE].corners[0],
+  ]).toContain(PuzzleColor.LIGHTBLUE)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[2],
+    puzzle.faces[PuzzleColor.LIGHTBLUE].corners[1],
+    puzzle.faces[PuzzleColor.BEIGE].corners[0],
+  ]).toContain(PuzzleColor.BEIGE)
+  expect([
+    puzzle.faces[PuzzleColor.GREY].corners[1],
+    puzzle.faces[PuzzleColor.BEIGE].corners[1],
+    puzzle.faces[PuzzleColor.PINK].corners[0],
+  ]).toContain(PuzzleColor.PINK)
 }
 
 function testGroup10(puzzle: Puzzle) {
@@ -229,7 +275,7 @@ describe("Puzzle", () => {
     testGroup8(puzzle)
   })
 
-  test.skip.each(puzzles)("group9 %# %s", (puzzle) => {
+  test.each(puzzles)("group9 %# %s", (puzzle) => {
     puzzle.group9()
     testGroup9(puzzle)
   })

@@ -2263,8 +2263,7 @@ export class Puzzle {
       if ((edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE)] + 5) % 5 === 4) {
         if (
           i == 0 &&
-          (edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE, 2)] + 5) % 5 ===
-          3
+          (edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE, 2)] + 5) % 5 === 3
         ) {
           // group8 already solved
           this.rotateFaceEdgeToEdge(
@@ -2387,8 +2386,92 @@ export class Puzzle {
     }
   }
 
+  protected group9_turns_anticlockwise(edge: number) {
+    const leftFaceIndex = AdjacentEdges[11][rotateEdgeIndex(edge, CLOCKWISE)][0]
+    const rightFaceIndex =
+      AdjacentEdges[11][rotateEdgeIndex(edge, ANTICLOCKWISE)][0]
+
+    this.turn({ face: leftFaceIndex, direction: CLOCKWISE })
+    this.turn({ face: 11, direction: ANTICLOCKWISE })
+    this.turn({ face: rightFaceIndex, direction: ANTICLOCKWISE })
+    this.turn({ face: 11, direction: CLOCKWISE })
+    this.turn({ face: leftFaceIndex, direction: ANTICLOCKWISE })
+    this.turn({ face: 11, direction: ANTICLOCKWISE })
+    this.turn({ face: rightFaceIndex, direction: CLOCKWISE })
+    this.turn({ face: 11, direction: CLOCKWISE })
+  }
+  protected group9_turns_clockwise(edge: number) {
+    const leftFaceIndex = AdjacentEdges[11][rotateEdgeIndex(edge, CLOCKWISE)][0]
+    const rightFaceIndex =
+      AdjacentEdges[11][rotateEdgeIndex(edge, ANTICLOCKWISE)][0]
+
+    this.turn({ face: rightFaceIndex, direction: ANTICLOCKWISE })
+    this.turn({ face: 11, direction: CLOCKWISE })
+    this.turn({ face: leftFaceIndex, direction: CLOCKWISE })
+    this.turn({ face: 11, direction: ANTICLOCKWISE })
+    this.turn({ face: rightFaceIndex, direction: CLOCKWISE })
+    this.turn({ face: 11, direction: CLOCKWISE })
+    this.turn({ face: leftFaceIndex, direction: ANTICLOCKWISE })
+    this.turn({ face: 11, direction: ANTICLOCKWISE })
+  }
+
   /** GREY CORNERS POSITION */
-  group9() {}
+  group9() {
+    const desiredPrimaryFaceIndex = 11
+    for (
+      let desiredPrimaryCornerIndex = 0;
+      desiredPrimaryCornerIndex < 3;
+      desiredPrimaryCornerIndex++
+    ) {
+      const [desiredSecondaryFace] =
+        AdjacentEdges[desiredPrimaryFaceIndex][
+          rotateEdgeIndex(desiredPrimaryCornerIndex, CLOCKWISE)
+        ]
+      const [desiredTertiaryFace] =
+        AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryCornerIndex]
+
+      const [
+        [primaryFaceIndex, primaryCornerIndex],
+        [secondaryFaceIndex, secondaryCornerIndex],
+        [tertiaryFaceIndex, tertiaryCornerIndex],
+      ] = this.findCorner(
+        desiredPrimaryFaceIndex as KnownPuzzleColor,
+        desiredSecondaryFace as KnownPuzzleColor,
+        desiredTertiaryFace as KnownPuzzleColor,
+      )!
+
+      const topCornerIndex =
+        primaryFaceIndex == 11
+          ? primaryCornerIndex
+          : secondaryFaceIndex == 11
+            ? secondaryCornerIndex
+            : tertiaryCornerIndex
+
+      // Move corner clockwise from topCornerIndex to desiredPrimaryCornerIndex
+      const diff = topCornerIndex - desiredPrimaryCornerIndex
+      // console.log(desiredPrimaryCornerIndex, diff)
+      if (diff === 4) {
+        // desiredPrimaryCornerIndex = 0
+        // exception move one anticlockwise
+        this.group9_turns_anticlockwise(4)
+      } else if (diff === 3) {
+        // move two clockwise
+        this.group9_turns_anticlockwise(
+          rotateEdgeIndex(desiredPrimaryCornerIndex, ANTICLOCKWISE, 2),
+        )
+        // move one clockwise
+        this.group9_turns_clockwise(desiredPrimaryCornerIndex)
+      } else if (diff === 2) {
+        // move two clockwise
+        this.group9_turns_anticlockwise(
+          rotateEdgeIndex(desiredPrimaryCornerIndex, ANTICLOCKWISE),
+        )
+      } else if (diff === 1) {
+        // move one clockwise
+        this.group9_turns_clockwise(desiredPrimaryCornerIndex)
+      }
+    }
+  }
 
   /** GREY CORNERS ORIENTATION */
   group10() {}
