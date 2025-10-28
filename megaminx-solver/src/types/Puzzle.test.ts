@@ -179,7 +179,7 @@ function testGroup10(puzzle: Puzzle) {
 }
 
 describe("Puzzle", () => {
-  const puzzles = Array.from({ length: 40 }, () => {
+  const puzzles = Array.from({ length: 50 }, () => {
     const puzzle = Puzzle.ScrambledPuzzle()
     return [puzzle] as [Puzzle]
   })
@@ -224,7 +224,7 @@ describe("Puzzle", () => {
     testGroup7(puzzle)
   })
 
-  test.skip.each(puzzles)("group8 %# %s", (puzzle) => {
+  test.each(puzzles)("group8 %# %s", (puzzle) => {
     puzzle.group8()
     testGroup8(puzzle)
   })

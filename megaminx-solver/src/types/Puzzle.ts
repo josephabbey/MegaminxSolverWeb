@@ -1734,26 +1734,17 @@ export class Puzzle {
               face: AdjacentEdges[secondaryFaceIndex][1][0],
               direction: CLOCKWISE,
             })
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-            })
+            this.turn({ face: 11, direction: ANTICLOCKWISE })
             this.turn({
               face: AdjacentEdges[secondaryFaceIndex][1][0],
               direction: ANTICLOCKWISE,
             })
-            this.turn({
-              face: secondaryFaceIndex,
-              direction: ANTICLOCKWISE,
-            })
+            this.turn({ face: secondaryFaceIndex, direction: ANTICLOCKWISE })
             this.turn({
               face: AdjacentEdges[secondaryFaceIndex][4][0],
               direction: ANTICLOCKWISE,
             })
-            this.turn({
-              face: secondaryFaceIndex,
-              direction: ANTICLOCKWISE,
-            })
+            this.turn({ face: secondaryFaceIndex, direction: ANTICLOCKWISE })
             this.turn({
               face: AdjacentEdges[secondaryFaceIndex][4][0],
               direction: CLOCKWISE,
@@ -1768,26 +1759,17 @@ export class Puzzle {
               face: AdjacentEdges[secondaryFaceIndex][4][0],
               direction: ANTICLOCKWISE,
             })
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: 11, direction: CLOCKWISE })
             this.turn({
               face: AdjacentEdges[secondaryFaceIndex][4][0],
               direction: CLOCKWISE,
             })
-            this.turn({
-              face: secondaryFaceIndex,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: secondaryFaceIndex, direction: CLOCKWISE })
             this.turn({
               face: AdjacentEdges[secondaryFaceIndex][1][0],
               direction: CLOCKWISE,
             })
-            this.turn({
-              face: secondaryFaceIndex,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: secondaryFaceIndex, direction: CLOCKWISE })
             this.turn({
               face: AdjacentEdges[secondaryFaceIndex][1][0],
               direction: ANTICLOCKWISE,
@@ -1813,10 +1795,7 @@ export class Puzzle {
               face: AdjacentEdges[primaryFaceIndex][1][0],
               direction: CLOCKWISE,
             })
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-            })
+            this.turn({ face: 11, direction: ANTICLOCKWISE })
             this.turn({
               face: AdjacentEdges[primaryFaceIndex][1][0],
               direction: ANTICLOCKWISE,
@@ -1840,10 +1819,7 @@ export class Puzzle {
               face: AdjacentEdges[primaryFaceIndex][4][0],
               direction: ANTICLOCKWISE,
             })
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: 11, direction: CLOCKWISE })
             this.turn({
               face: AdjacentEdges[primaryFaceIndex][4][0],
               direction: CLOCKWISE,
@@ -1868,39 +1844,15 @@ export class Puzzle {
           secondaryFaceIndex <= 10
         ) {
           if (primaryEdgeIndex === 1) {
-            this.turn({
-              face: primaryFaceIndex,
-              direction: CLOCKWISE,
-            })
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-            })
-            this.turn({
-              face: primaryFaceIndex,
-              direction: ANTICLOCKWISE,
-            })
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: primaryFaceIndex, direction: CLOCKWISE })
+            this.turn({ face: 11, direction: ANTICLOCKWISE })
+            this.turn({ face: primaryFaceIndex, direction: ANTICLOCKWISE })
+            this.turn({ face: 11, direction: CLOCKWISE })
           } else {
-            this.turn({
-              face: primaryFaceIndex,
-              direction: ANTICLOCKWISE,
-            })
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-            })
-            this.turn({
-              face: primaryFaceIndex,
-              direction: CLOCKWISE,
-            })
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-            })
+            this.turn({ face: primaryFaceIndex, direction: ANTICLOCKWISE })
+            this.turn({ face: 11, direction: CLOCKWISE })
+            this.turn({ face: primaryFaceIndex, direction: CLOCKWISE })
+            this.turn({ face: 11, direction: ANTICLOCKWISE })
           }
           primaryEdgeIndex = 0
           secondaryFaceIndex = 11
@@ -1919,15 +1871,8 @@ export class Puzzle {
           // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
           this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
           if (desiredPrimaryEdgeIndex === 2) {
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-              times: 2,
-            })
-            this.turn({
-              face: desiredPrimaryFaceIndex,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
+            this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
             this.turn({
               face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
               direction: ANTICLOCKWISE,
@@ -1936,14 +1881,8 @@ export class Puzzle {
               face: desiredPrimaryFaceIndex,
               direction: ANTICLOCKWISE,
             })
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-            })
-            this.turn({
-              face: desiredPrimaryFaceIndex,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: 11, direction: ANTICLOCKWISE })
+            this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
             this.turn({
               face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
               direction: CLOCKWISE,
@@ -1953,11 +1892,7 @@ export class Puzzle {
               direction: ANTICLOCKWISE,
             })
           } else {
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-              times: 2,
-            })
+            this.turn({ face: 11, direction: ANTICLOCKWISE, times: 2 })
             this.turn({
               face: desiredPrimaryFaceIndex,
               direction: ANTICLOCKWISE,
@@ -1966,14 +1901,8 @@ export class Puzzle {
               face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
               direction: CLOCKWISE,
             })
-            this.turn({
-              face: desiredPrimaryFaceIndex,
-              direction: CLOCKWISE,
-            })
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
+            this.turn({ face: 11, direction: CLOCKWISE })
             this.turn({
               face: desiredPrimaryFaceIndex,
               direction: ANTICLOCKWISE,
@@ -1982,10 +1911,7 @@ export class Puzzle {
               face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
               direction: ANTICLOCKWISE,
             })
-            this.turn({
-              face: desiredPrimaryFaceIndex,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
           }
         } else {
           const intermediateEdgeIndex =
@@ -1997,10 +1923,7 @@ export class Puzzle {
             intermediateEdgeIndex,
           )
           if (desiredPrimaryEdgeIndex === 2) {
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-            })
+            this.turn({ face: 11, direction: ANTICLOCKWISE })
             this.turn({
               face: desiredPrimaryFaceIndex,
               direction: CLOCKWISE,
@@ -2010,10 +1933,7 @@ export class Puzzle {
               face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
               direction: CLOCKWISE,
             })
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: 11, direction: CLOCKWISE })
             this.turn({
               face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
               direction: ANTICLOCKWISE,
@@ -2024,10 +1944,7 @@ export class Puzzle {
               times: 2,
             })
           } else {
-            this.turn({
-              face: 11,
-              direction: CLOCKWISE,
-            })
+            this.turn({ face: 11, direction: CLOCKWISE })
             this.turn({
               face: desiredPrimaryFaceIndex,
               direction: ANTICLOCKWISE,
@@ -2037,10 +1954,7 @@ export class Puzzle {
               face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
               direction: ANTICLOCKWISE,
             })
-            this.turn({
-              face: 11,
-              direction: ANTICLOCKWISE,
-            })
+            this.turn({ face: 11, direction: ANTICLOCKWISE })
             this.turn({
               face: AdjacentEdges[desiredPrimaryFaceIndex][4][0],
               direction: CLOCKWISE,
@@ -2104,66 +2018,30 @@ export class Puzzle {
       // Corner is in layer 5
       if (0 < primaryFaceIndex && primaryFaceIndex <= 5) {
         if (primaryFaceIndex === desiredPrimaryFaceIndex) continue
-        this.turn({
-          face: secondaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: secondaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
+        this.turn({ face: secondaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: secondaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
         primaryFaceIndex = tertiaryFaceIndex
         primaryCornerIndex = 0
         secondaryCornerIndex = 1
         tertiaryFaceIndex = 11
         tertiaryCornerIndex = AdjacentEdges[secondaryFaceIndex][0][1]
       } else if (0 < secondaryFaceIndex && secondaryFaceIndex <= 5) {
-        this.turn({
-          face: primaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: primaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
+        this.turn({ face: primaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
+        this.turn({ face: primaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
         primaryCornerIndex = 0
         secondaryFaceIndex = tertiaryFaceIndex
         secondaryCornerIndex = 1
         tertiaryFaceIndex = 11
         tertiaryCornerIndex = AdjacentEdges[secondaryFaceIndex][0][1]
       } else if (0 < tertiaryFaceIndex && tertiaryFaceIndex <= 5) {
-        this.turn({
-          face: primaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: primaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
+        this.turn({ face: primaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: primaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
         primaryCornerIndex = 1
         secondaryFaceIndex = 11
         tertiaryFaceIndex = secondaryFaceIndex
@@ -2181,31 +2059,12 @@ export class Puzzle {
           primaryCornerIndex,
           intermediateCornerIndex,
         )
-        this.turn({
-          face: desiredTertiaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredTertiaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-          times: 2,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
+        this.turn({ face: desiredTertiaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: desiredTertiaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE, times: 2 })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: ANTICLOCKWISE })
       } else if (secondaryFaceIndex === 11) {
         // Rotate face 11 so that secondaryCornerIndex is where intermediateCornerIndex is
         this.rotateFaceEdgeToEdge(
@@ -2213,22 +2072,10 @@ export class Puzzle {
           secondaryCornerIndex,
           intermediateCornerIndex,
         )
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredTertiaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredTertiaryFaceIndex,
-          direction: CLOCKWISE,
-        })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredTertiaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: desiredTertiaryFaceIndex, direction: CLOCKWISE })
       } /* if (tertiaryFaceIndex === 11) */ else {
         // Rotate face 11 so that tertiaryCornerIndex is where intermediateCornerIndex is
         this.rotateFaceEdgeToEdge(
@@ -2236,22 +2083,10 @@ export class Puzzle {
           tertiaryCornerIndex,
           intermediateCornerIndex,
         )
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: ANTICLOCKWISE })
       }
     }
   }
@@ -2307,74 +2142,26 @@ export class Puzzle {
           continue
 
         if (primaryEdgeIndex === 1) {
-          this.turn({
-            face: primaryFaceIndex,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: secondaryFaceIndex,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: 11,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: secondaryFaceIndex,
-            direction: ANTICLOCKWISE,
-          })
-          this.turn({
-            face: primaryFaceIndex,
-            direction: ANTICLOCKWISE,
-          })
-          this.turn({
-            face: secondaryFaceIndex,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: 11,
-            direction: ANTICLOCKWISE,
-          })
-          this.turn({
-            face: secondaryFaceIndex,
-            direction: ANTICLOCKWISE,
-          })
+          this.turn({ face: primaryFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: secondaryFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: secondaryFaceIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: primaryFaceIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: secondaryFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE })
+          this.turn({ face: secondaryFaceIndex, direction: ANTICLOCKWISE })
           primaryEdgeIndex = 0
           secondaryFaceIndex = 11
           secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
         } else {
-          this.turn({
-            face: secondaryFaceIndex,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: primaryFaceIndex,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: 11,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: primaryFaceIndex,
-            direction: ANTICLOCKWISE,
-          })
-          this.turn({
-            face: secondaryFaceIndex,
-            direction: ANTICLOCKWISE,
-          })
-          this.turn({
-            face: primaryFaceIndex,
-            direction: CLOCKWISE,
-          })
-          this.turn({
-            face: 11,
-            direction: ANTICLOCKWISE,
-          })
-          this.turn({
-            face: primaryFaceIndex,
-            direction: ANTICLOCKWISE,
-          })
+          this.turn({ face: secondaryFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: primaryFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: primaryFaceIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: secondaryFaceIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: primaryFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE })
+          this.turn({ face: primaryFaceIndex, direction: ANTICLOCKWISE })
           secondaryEdgeIndex = 0
           primaryFaceIndex = 11
           primaryEdgeIndex = AdjacentEdges[secondaryFaceIndex][0][1]
@@ -2387,83 +2174,29 @@ export class Puzzle {
           AdjacentEdges[desiredSecondaryFaceIndex][0][1]
         // Rotate face 11 so that primaryEdgeIndex is where intermediateEdgeIndex is
         this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredPrimaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredPrimaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredPrimaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredPrimaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: desiredPrimaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredPrimaryFaceIndex, direction: ANTICLOCKWISE })
       } else {
         const intermediateEdgeIndex =
           AdjacentEdges[desiredPrimaryFaceIndex][0][1]
         // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
         this.rotateFaceEdgeToEdge(11, secondaryEdgeIndex, intermediateEdgeIndex)
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredPrimaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredPrimaryFaceIndex,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: ANTICLOCKWISE,
-        })
-        this.turn({
-          face: 11,
-          direction: CLOCKWISE,
-        })
-        this.turn({
-          face: desiredSecondaryFaceIndex,
-          direction: CLOCKWISE,
-        })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: desiredPrimaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: desiredSecondaryFaceIndex, direction: CLOCKWISE })
       }
     }
   }
@@ -2475,26 +2208,11 @@ export class Puzzle {
       direction: CLOCKWISE,
     })
     const sideFaceIndex = AdjacentEdges[frontFaceIndex][4][0]
-    this.turn({
-      face: sideFaceIndex,
-      direction: CLOCKWISE,
-    })
-    this.turn({
-      face: 11,
-      direction: CLOCKWISE,
-    })
-    this.turn({
-      face: sideFaceIndex,
-      direction: ANTICLOCKWISE,
-    })
-    this.turn({
-      face: 11,
-      direction: ANTICLOCKWISE,
-    })
-    this.turn({
-      face: frontFaceIndex,
-      direction: ANTICLOCKWISE,
-    })
+    this.turn({ face: sideFaceIndex, direction: CLOCKWISE })
+    this.turn({ face: 11, direction: CLOCKWISE })
+    this.turn({ face: sideFaceIndex, direction: ANTICLOCKWISE })
+    this.turn({ face: 11, direction: ANTICLOCKWISE })
+    this.turn({ face: frontFaceIndex, direction: ANTICLOCKWISE })
   }
 
   /** GREY STAR */
@@ -2507,7 +2225,11 @@ export class Puzzle {
 
     if (count === 1)
       this.group7_turns(
-        (this.faces[11].edges.indexOf(PuzzleColor.GREY) + 2) % 5,
+        rotateEdgeIndex(
+          this.faces[11].edges.indexOf(PuzzleColor.GREY),
+          ANTICLOCKWISE,
+          2,
+        ),
       )
 
     // if (count === 3)
@@ -2515,10 +2237,15 @@ export class Puzzle {
     for (let i = 0; i < 5; i++) {
       if (
         this.faces[11].edges[i] !== PuzzleColor.GREY &&
-        this.faces[11].edges[(i + 4) % 5] === PuzzleColor.GREY &&
-        this.faces[11].edges[(i + 3) % 5] === PuzzleColor.GREY
+        this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 1)] ===
+          PuzzleColor.GREY &&
+        this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 2)] ===
+          PuzzleColor.GREY
       ) {
-        if (this.faces[11].edges[(i + 2) % 5] === PuzzleColor.GREY) {
+        if (
+          this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 3)] ===
+          PuzzleColor.GREY
+        ) {
           this.group7_turns(i)
         }
         this.group7_turns(i)
@@ -2528,7 +2255,137 @@ export class Puzzle {
   }
 
   /** GREY EDGES */
-  group8() {}
+  group8() {
+    const edges = AdjacentEdges[11].map(([f, e]) => this.faces[f].edges[e])
+
+    // Adjacent edges are correct (relative)
+    for (let i = 0; i < 5; i++) {
+      if ((edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE)] + 5) % 5 === 4) {
+        if (
+          i == 0 &&
+          (edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE, 2)] + 5) % 5 ===
+          3
+        ) {
+          // group8 already solved
+          this.rotateFaceEdgeToEdge(
+            11,
+            0,
+            AdjacentEdges[this.faces[6].edges[0]][0][1],
+          )
+          return
+        }
+
+        const front = rotateEdgeIndex(i, ANTICLOCKWISE, 1)
+        const frontSideIndex = AdjacentEdges[11][front][0]
+        const x = (edges[i] - edges[front] + 5) % 5
+        if (x === 2) {
+          this.turn({ face: frontSideIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: CLOCKWISE, times: 2 })
+          this.turn({ face: 11, direction: ANTICLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE, times: 2 })
+        } /* if (x === 3) */ else {
+          const iSideIndex = AdjacentEdges[11][i][0]
+          this.turn({ face: frontSideIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: iSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: iSideIndex, direction: CLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: CLOCKWISE, times: 2 })
+          this.turn({ face: 11, direction: ANTICLOCKWISE })
+          this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
+        }
+
+        this.rotateFaceEdgeToEdge(
+          11,
+          0,
+          AdjacentEdges[this.faces[6].edges[0]][0][1],
+        )
+        return
+      }
+    }
+
+    // Opposite corners are correct (relative)
+    for (let i = 0; i < 5; i++) {
+      if ((edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE, 2)] + 5) % 5 === 3) {
+        const front = rotateEdgeIndex(i, ANTICLOCKWISE)
+        const x = (edges[i] - edges[front] + 5) % 5
+        if (x == 2) {
+          const frontFaceIndex = AdjacentEdges[11][front][0]
+          this.turn({ face: frontFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE })
+          this.turn({ face: frontFaceIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
+          this.turn({ face: frontFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
+          this.turn({ face: frontFaceIndex, direction: ANTICLOCKWISE })
+        } /* if (x == 4) */ else {
+          const frontFaceIndex = AdjacentEdges[11][front][0]
+          this.turn({ face: frontFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE, times: 2 })
+          this.turn({ face: frontFaceIndex, direction: ANTICLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE, times: 2 })
+          this.turn({ face: frontFaceIndex, direction: CLOCKWISE })
+          this.turn({ face: 11, direction: ANTICLOCKWISE })
+          this.turn({ face: frontFaceIndex, direction: ANTICLOCKWISE })
+        }
+
+        this.rotateFaceEdgeToEdge(
+          11,
+          0,
+          AdjacentEdges[this.faces[6].edges[0]][0][1],
+        )
+        return
+      }
+    }
+
+    // No edges are correct (relative)
+    for (let i = 0; i < 5; i++) {
+      if (
+        (edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE)] + 5) % 5 === 1 &&
+        (edges[i] - edges[rotateEdgeIndex(i, ANTICLOCKWISE)] + 5) % 5 === 4
+      ) {
+        const leftFaceIndex =
+          AdjacentEdges[11][rotateEdgeIndex(i, CLOCKWISE)][0]
+        const rightFaceIndex =
+          AdjacentEdges[11][rotateEdgeIndex(i, ANTICLOCKWISE)][0]
+        this.turn({ face: leftFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: rightFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
+        this.turn({ face: leftFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE })
+        this.turn({ face: rightFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: leftFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: ANTICLOCKWISE })
+        this.turn({ face: rightFaceIndex, direction: CLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
+        this.turn({ face: leftFaceIndex, direction: ANTICLOCKWISE })
+        this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
+        this.turn({ face: rightFaceIndex, direction: ANTICLOCKWISE })
+
+        this.rotateFaceEdgeToEdge(
+          11,
+          0,
+          AdjacentEdges[this.faces[6].edges[0]][0][1],
+        )
+        return
+      }
+    }
+  }
 
   /** GREY CORNERS POSITION */
   group9() {}
