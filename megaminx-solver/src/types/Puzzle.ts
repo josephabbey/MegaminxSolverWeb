@@ -1972,7 +1972,7 @@ export class Puzzle {
 
   /** CORNERS */
   group5() {
-    const desiredPrimaryCornerIndex = 3
+    // const desiredPrimaryCornerIndex = 3
     for (
       let desiredPrimaryFaceIndex = 1;
       desiredPrimaryFaceIndex <= 5;
@@ -2433,7 +2433,7 @@ export class Puzzle {
       const [
         [primaryFaceIndex, primaryCornerIndex],
         [secondaryFaceIndex, secondaryCornerIndex],
-        [tertiaryFaceIndex, tertiaryCornerIndex],
+        [, /* tertiaryFaceIndex */ tertiaryCornerIndex],
       ] = this.findCorner(
         desiredPrimaryFaceIndex as KnownPuzzleColor,
         desiredSecondaryFace as KnownPuzzleColor,
@@ -3197,7 +3197,7 @@ export function optimiseTurns(turns: Turn[]): Turn[] {
   }))
   const optimised: Turn[] = []
   for (let i = 0; i < turnsWithDone.length; i++) {
-    let current = { ...turnsWithDone[i] }
+    const current = { ...turnsWithDone[i] }
     if (current.done) continue
     for (let j = i + 1; j < turnsWithDone.length; j++) {
       const next = turnsWithDone[j]
