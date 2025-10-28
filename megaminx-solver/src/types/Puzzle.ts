@@ -1468,7 +1468,7 @@ export class Puzzle {
         AdjacentEdges[desiredPrimaryFaceIndex][3]
 
       // console.log([
-      //   [desiredPrimaryFaceIndex, desiredPrimaryCornerIndex],
+      //   [desiredPrimaryFaceIndex, /* desiredPrimaryCornerIndex */ 3],
       //   [desiredSecondaryFaceIndex, /* desiredSecondaryCornerIndex */ 2],
       //   [desiredTertiaryFaceIndex, /* desiredTertiaryCornerIndex */ 4],
       // ])
@@ -1557,6 +1557,18 @@ export class Puzzle {
           face: secondaryFaceIndex,
           direction: CLOCKWISE,
         })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: secondaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
         secondaryCornerIndex = 1
         primaryFaceIndex = AdjacentEdges[secondaryFaceIndex][1][0]
         primaryCornerIndex = 0
@@ -1566,6 +1578,18 @@ export class Puzzle {
         this.turn({
           face: primaryFaceIndex,
           direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: primaryFaceIndex,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
         })
         primaryCornerIndex = 0
         secondaryFaceIndex = AdjacentEdges[primaryFaceIndex][4][0]
@@ -1577,12 +1601,30 @@ export class Puzzle {
           face: primaryFaceIndex,
           direction: CLOCKWISE,
         })
+        this.turn({
+          face: 11,
+          direction: CLOCKWISE,
+        })
+        this.turn({
+          face: primaryFaceIndex,
+          direction: ANTICLOCKWISE,
+        })
+        this.turn({
+          face: 11,
+          direction: ANTICLOCKWISE,
+        })
         primaryCornerIndex = 1
         secondaryFaceIndex = 11
         secondaryCornerIndex = AdjacentEdges[primaryFaceIndex][0][1]
         tertiaryFaceIndex = AdjacentEdges[primaryFaceIndex][1][0]
         tertiaryCornerIndex = 0
       }
+
+      // console.log([
+      //   [primaryFaceIndex, primaryCornerIndex],
+      //   [secondaryFaceIndex, secondaryCornerIndex],
+      //   [tertiaryFaceIndex, tertiaryCornerIndex],
+      // ])
 
       // Corner is in layer 7 (all)
       if (primaryFaceIndex === 11) {
@@ -1654,7 +1696,7 @@ export class Puzzle {
         desiredPrimaryEdgeIndex <= 3;
         desiredPrimaryEdgeIndex++
       ) {
-        const [desiredSecondaryFaceIndex /* desiredSecondaryEdgeIndex */] =
+        const [desiredSecondaryFaceIndex, desiredSecondaryEdgeIndex] =
           AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryEdgeIndex]
 
         // console.log([
@@ -1760,7 +1802,11 @@ export class Puzzle {
           secondaryFaceIndex = 11
           secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
         } else if (0 < secondaryFaceIndex && secondaryFaceIndex <= 5) {
-          if (secondaryFaceIndex === desiredSecondaryFaceIndex) continue
+          if (
+            secondaryFaceIndex === desiredSecondaryFaceIndex &&
+            secondaryEdgeIndex === desiredSecondaryEdgeIndex
+          )
+            continue
           if (primaryEdgeIndex === 2) {
             this.turn({
               face: primaryFaceIndex,
@@ -2688,6 +2734,7 @@ export class TrackingPuzzle extends Puzzle {
   turn(turn: Turn): this {
     super.turn(turn)
     this.turns.push(turn)
+    console.log(turn, new Error())
     return this
   }
 
