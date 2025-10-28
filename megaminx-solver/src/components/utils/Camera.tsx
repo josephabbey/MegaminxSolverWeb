@@ -32,7 +32,7 @@ export default function Camera({
   onCapture?: (image: ImageData, url: string) => void
 } & ComponentProps<"div">) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [frontCamera, setFrontCamera] = useState<boolean>(false)
+  // const [frontCamera, setFrontCamera] = useState<boolean>(false)
 
   const [error, setError] = useState<string | null>(null)
 
@@ -60,7 +60,7 @@ export default function Camera({
         // console.log("Settings:", videoTracks[0].getSettings())
         // console.log("Stream:", stream)
         // console.log("Video:", videoRef.current)
-        setFrontCamera(videoTracks[0].getSettings().facingMode === "user")
+        // setFrontCamera(videoTracks[0].getSettings().facingMode === "user")
         if (!videoRef.current) return
         videoRef.current.srcObject = stream
         await videoRef.current.play()

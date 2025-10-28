@@ -1,11 +1,7 @@
 import { type } from "arktype"
 import assert from "assert"
 import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges"
-import {
-  PuzzleColor,
-  KnownPuzzleColor,
-  PuzzleColorToString,
-} from "~/types/Puzzle/Color"
+import { PuzzleColor, KnownPuzzleColor } from "~/types/Puzzle/Color"
 import { Brand } from "~/types/Utils"
 
 export * from "~/types/Puzzle/Color"

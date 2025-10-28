@@ -209,35 +209,35 @@ describe("Puzzle", () => {
     testGroup4(puzzle)
   })
 
-  // test.skip.each(puzzles)("group5 %# %s", (puzzle) => {
-  //   puzzle.group5()
-  //   testGroup5(puzzle)
-  // })
+  test.skip.each(puzzles)("group5 %# %s", (puzzle) => {
+    puzzle.group5()
+    testGroup5(puzzle)
+  })
 
-  // test.skip.each(puzzles)("group6 %# %s", (puzzle) => {
-  //   puzzle.group6()
-  //   testGroup6(puzzle)
-  // })
+  test.skip.each(puzzles)("group6 %# %s", (puzzle) => {
+    puzzle.group6()
+    testGroup6(puzzle)
+  })
 
-  // test.skip.each(puzzles)("group7 %# %s", (puzzle) => {
-  //   puzzle.group7()
-  //   testGroup7(puzzle)
-  // })
+  test.skip.each(puzzles)("group7 %# %s", (puzzle) => {
+    puzzle.group7()
+    testGroup7(puzzle)
+  })
 
-  // test.skip.each(puzzles)("group8 %# %s", (puzzle) => {
-  //   puzzle.group8()
-  //   testGroup8(puzzle)
-  // })
+  test.skip.each(puzzles)("group8 %# %s", (puzzle) => {
+    puzzle.group8()
+    testGroup8(puzzle)
+  })
 
-  // test.skip.each(puzzles)("group9 %# %s", (puzzle) => {
-  //   puzzle.group9()
-  //   testGroup9(puzzle)
-  // })
+  test.skip.each(puzzles)("group9 %# %s", (puzzle) => {
+    puzzle.group9()
+    testGroup9(puzzle)
+  })
 
-  // test.skip.each(puzzles)("group10 %# %s", (puzzle) => {
-  //   puzzle.group10()
-  //   testGroup10(puzzle)
-  // })
+  test.skip.each(puzzles)("group10 %# %s", (puzzle) => {
+    puzzle.group10()
+    testGroup10(puzzle)
+  })
 })
 
 describe("TrackingPuzzle", () => {
