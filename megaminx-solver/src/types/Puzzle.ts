@@ -3164,7 +3164,7 @@ export class TrackingPuzzle extends Puzzle {
 
   getOptimisedTurns(): Turn[] {
     let turns = this.turns
-    let prevLength = turns.length
+    let prevLength = NaN
     while (turns.length != prevLength) {
       prevLength = turns.length
       turns = optimiseTurns(turns)
