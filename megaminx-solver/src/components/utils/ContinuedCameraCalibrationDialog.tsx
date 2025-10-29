@@ -57,7 +57,7 @@ export default function ContinuedCameraCalibrationDialog({
               role="radio"
               aria-checked={isUnknownSelected}
               className={cn(
-                "flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-white hover:opacity-80 col-span-4",
+                "flex h-6 w-full cursor-pointer items-center justify-center rounded-sm text-white hover:opacity-80 col-span-4",
                 {
                   "border-4 border-white": isUnknownSelected,
                 },
@@ -114,7 +114,7 @@ export default function ContinuedCameraCalibrationDialog({
             role="radio"
             aria-checked={isUnknownSelected}
             className={cn(
-              "flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-white hover:opacity-80 col-span-4",
+              "flex h-6 w-full cursor-pointer items-center justify-center rounded-sm text-white hover:opacity-80 col-span-4",
               {
                 "border-4 border-white": isUnknownSelected,
               },
