@@ -180,8 +180,9 @@ export default function Home() {
       return
     }
     // if (DEBUG)
-    setSteps(p.turns)
-    // else setSteps(p.getOptimisedTurns())
+    // setSteps(p.turns)
+    // else
+    setSteps(p.getOptimisedTurns())
     setCurrentStep(-1)
   }, [puzzle.state])
 
