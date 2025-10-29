@@ -3163,7 +3163,13 @@ export class TrackingPuzzle extends Puzzle {
   }
 
   getOptimisedTurns(): Turn[] {
-    return optimiseTurns(this.turns)
+    let turns = this.turns
+    let prevLength = turns.length
+    while (turns.length != prevLength) {
+      prevLength = turns.length
+      turns = optimiseTurns(turns)
+    }
+    return turns
   }
 }
 
