@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { Group } from "three"
 import { PerspectiveCamera as PerspectiveCameraImpl } from "three"
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
+import { useLocalStorage } from "usehooks-ts"
 import Scene, { AddToScene } from "~/components/dom/Scene"
 import Common from "~/components/fiber/Common"
 import {
@@ -65,16 +66,19 @@ export default function Home() {
   const camera = useRef<PerspectiveCameraImpl>(null!)
 
   const radius = 24
-  const orbitPosition = useRef(new CameraOrbitPosition(radius, camera.current))
+  const orbitPosition = useRef(new CameraOrbitPosition(radius, null!))
 
-  const puzzle = usePuzzle(Puzzle.SolvedPuzzle())
+  const puzzle = usePuzzle()
 
-  const [mode, setMode] = useState<Mode>(Mode.SOLVE)
+  const [mode, setMode] = useLocalStorage<Mode>("mode", Mode.SOLVE)
   const [paintColor, setPaintColor] = useState<KnownPuzzleColor>(
     PuzzleColor.WHITE,
   )
-  const [isInvalid, setIsInvalid] = useState(false)
-  const [isPuzzleEdited, setIsPuzzleEdited] = useState(false)
+  const [isInvalid, setIsInvalid] = useLocalStorage("isInvalid", false)
+  const [isPuzzleEdited, setIsPuzzleEdited] = useLocalStorage(
+    "isPuzzleEdited",
+    false,
+  )
 
   const [
     cameraCalibration,
@@ -99,8 +103,8 @@ export default function Home() {
     null,
   )
 
-  const [currentStep, setCurrentStep] = useState(-1)
-  const [steps, setSteps] = useState<Turn[]>([])
+  const [currentStep, setCurrentStep] = useLocalStorage("currentStep", -1)
+  const [steps, setSteps] = useLocalStorage<Turn[]>("steps", [])
 
   const [turn, setTurn] = useState<Turn | null>(null)
 
@@ -184,7 +188,7 @@ export default function Home() {
     // else
     setSteps(p.getOptimisedTurns())
     setCurrentStep(-1)
-  }, [puzzle.state])
+  }, [puzzle.state, setCurrentStep, setSteps, setIsInvalid])
 
   // const scramble = async () => {
   //   const p = Puzzle.SolvedPuzzle().scramble()
@@ -271,7 +275,7 @@ export default function Home() {
     window.getPuzzle = () => {
       return puzzle.state.toObject()
     }
-  }, [puzzle, solve])
+  }, [puzzle, solve, setCurrentStep, setSteps, setIsInvalid])
 
   return (
     <div className="flex h-dvh">

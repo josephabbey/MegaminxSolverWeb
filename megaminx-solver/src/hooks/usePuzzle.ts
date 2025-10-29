@@ -1,7 +1,7 @@
 "use client"
 
 import { invalidate } from "@react-three/fiber"
-import { useState } from "react"
+import { useLocalStorage } from "usehooks-ts"
 import { Puzzle, PuzzleColor, Turn } from "~/types/Puzzle"
 
 export interface PuzzleHook {
@@ -15,10 +15,18 @@ export interface PuzzleHook {
     edge: number,
     isCorner?: boolean,
   ) => void
+  reset: () => void
 }
 
-export default function usePuzzle(puzzle: Puzzle): PuzzleHook {
-  const [state, setState] = useState(puzzle)
+export default function usePuzzle(): PuzzleHook {
+  const [state, setState] = useLocalStorage<Puzzle>(
+    "puzzle",
+    Puzzle.SolvedPuzzle(),
+    {
+      deserializer: (x) => Puzzle.fromString(x),
+      serializer: (x) => x.toString(),
+    },
+  )
 
   const redraw = () => {
     setState(state.copy())
@@ -37,7 +45,6 @@ export default function usePuzzle(puzzle: Puzzle): PuzzleHook {
     isCorner?: boolean,
   ) => {
     if (isCorner) {
-      // eslint-disable-next-line react-hooks/immutability
       state.faces[face].corners[edge] = color
     } else {
       state.faces[face].edges[edge] = color
@@ -45,5 +52,9 @@ export default function usePuzzle(puzzle: Puzzle): PuzzleHook {
     redraw()
   }
 
-  return { state, setState, redraw, turn, setPieceColor }
+  const reset = () => {
+    setState(Puzzle.SolvedPuzzle())
+  }
+
+  return { state, setState, redraw, turn, setPieceColor, reset }
 }
