@@ -3213,7 +3213,7 @@ export function optimiseTurns(turns: Turn[]): Turn[] {
       // if current.face and next.face are adjacent
       if (AdjacentEdges[current.face].some((x) => x[0] === next.face)) break
     }
-    optimised.push(current)
+    if (current.times !== 0) optimised.push(current)
   }
   const reoptimised: Turn[] = []
   for (const turn of optimised) {
