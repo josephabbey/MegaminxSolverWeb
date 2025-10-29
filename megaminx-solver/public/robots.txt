@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap (uncomment and set correct URL if you have a sitemap)
+# Sitemap: https://example.com/sitemap.xml
