@@ -708,7 +708,7 @@ export const FaceRotations: { theta: number; phi: number }[] = [
   { theta: -2.666581562790407, phi: 1.255170536926447 },
   { theta: -2.445338058869438, phi: 2.355847161700549 },
   { theta: -0.7309869772052799, phi: 2.3302468858035112 },
-  { theta: Math.PI / 2, phi: -Math.PI / 2 },
+  { theta: -Math.PI / 2, phi: Math.PI / 2 },
 ]
 
 export const animateFocusFace = async (
