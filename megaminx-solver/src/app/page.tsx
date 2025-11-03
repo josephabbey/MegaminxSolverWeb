@@ -5,15 +5,14 @@ import { invalidate } from "@react-three/fiber"
 import Color from "colorjs.io"
 import {
   CameraIcon,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Paintbrush,
-  Pentagon,
-  RotateCcw,
-  RotateCw,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PaintbrushIcon,
+  PentagonIcon,
+  RotateCcwIcon,
   RotateCwIcon,
-  X,
+  XIcon,
 } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Group } from "three"
@@ -283,12 +282,35 @@ export default function Home() {
       <div className="shadow-background fixed h-1/2 w-full shadow-lg md:mr-(--container-xl) md:h-full md:w-[calc(100%-min(50%,var(--container-xl)))] md:shadow-none">
         <Scene />
         <div className="absolute top-0 right-0 m-4 flex gap-2 transition-all">
+          {/* Reset Button */}
+          <Button
+            variant="outline"
+            size="icon"
+            type="button"
+            role="button"
+            onMouseDown={() => {
+              if (mode === Mode.SCAN) {
+                puzzle.setState(Puzzle.UnknownPuzzle())
+              } else {
+                puzzle.setState(Puzzle.SolvedPuzzle())
+              }
+              setSteps([])
+              setCurrentStep(-1)
+              setIsInvalid(false)
+              invalidate()
+            }}
+            disabled={isAnimating}
+            className="cursor-pointer"
+          >
+            <RotateCcwIcon aria-label="Reset" />
+          </Button>
+
           {/* Painting Toggle */}
           <Button
             variant="outline"
             size="icon"
             type="button"
-            role="link"
+            role="button"
             onMouseDown={() => {
               if (mode === Mode.PAINT) {
                 setMode(Mode.SOLVE)
@@ -303,9 +325,9 @@ export default function Home() {
             className="cursor-pointer"
           >
             {mode === Mode.PAINT ? (
-              <Check aria-label="Done" />
+              <CheckIcon aria-label="Done" />
             ) : (
-              <Paintbrush aria-label="Paint" />
+              <PaintbrushIcon aria-label="Paint" />
             )}
           </Button>
 
@@ -314,7 +336,7 @@ export default function Home() {
             variant="outline"
             size="icon"
             type="button"
-            role="link"
+            role="button"
             onMouseDown={() => {
               if (mode === Mode.SCAN) {
                 updateContinuedCalibration()
@@ -334,7 +356,7 @@ export default function Home() {
             className="cursor-pointer"
           >
             {mode === Mode.SCAN ? (
-              <Check aria-label="Done" />
+              <CheckIcon aria-label="Done" />
             ) : (
               <CameraIcon aria-label="Scan" />
             )}
@@ -354,7 +376,7 @@ export default function Home() {
               "cursor-pointer": currentStep !== -1,
             })}
           >
-            <ChevronLeft aria-label="Back" />
+            <ChevronLeftIcon aria-label="Back" />
           </Button>
           <Progress
             // value={currentStep + 1}
@@ -375,7 +397,7 @@ export default function Home() {
               "cursor-pointer": currentStep !== steps.length - 1,
             })}
           >
-            <ChevronRight aria-label="Forward" />
+            <ChevronRightIcon aria-label="Forward" />
           </Button>
         </div>
       </div>
@@ -597,20 +619,20 @@ export default function Home() {
                         "relative flex items-center justify-center text-black",
                       )}
                     >
-                      <Pentagon
+                      <PentagonIcon
                         className="h-16 w-16"
                         fill={PuzzleColorToHex[step.face]}
                         strokeWidth={1}
-                      ></Pentagon>
+                      ></PentagonIcon>
                       {step.direction === CLOCKWISE ? (
-                        <RotateCw className="absolute h-8 w-8" />
+                        <RotateCwIcon className="absolute h-8 w-8" />
                       ) : (
-                        <RotateCcw className="absolute h-8 w-8" />
+                        <RotateCcwIcon className="absolute h-8 w-8" />
                       )}
                     </div>
                     {step.times === 2 && (
                       <>
-                        <X />
+                        <XIcon />
                         <div className="w-16 text-center text-5xl">2</div>
                       </>
                     )}
