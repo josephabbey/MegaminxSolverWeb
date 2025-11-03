@@ -319,6 +319,8 @@ function Face({
 const r = 4.6
 const cr = r - 1.7
 
+// https://en.wikipedia.org/wiki/Table_of_polyhedron_dihedral_angles
+const dihedral_angle = Math.acos(Math.sqrt(5) / 5)
 export function StaticPuzzle({
   puzzle,
   hiddenFace,
@@ -335,7 +337,7 @@ export function StaticPuzzle({
       return new Plane(new Vector3(0, 0, -1), cr)
     } else if (hiddenFace < 6) {
       let vector = new Vector3(0, 0, -1)
-      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), (7 / 20) * Math.PI)
+      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), dihedral_angle)
       vector = vector.applyAxisAngle(
         new Vector3(0, 0, 1),
         ((hiddenFace * 4 - 5) * Math.PI) / 10,
@@ -344,7 +346,7 @@ export function StaticPuzzle({
       return new Plane(vector, cr)
     } else if (hiddenFace < 11) {
       let vector = new Vector3(0, 0, 1)
-      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), (7 / 20) * Math.PI)
+      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), dihedral_angle)
       vector = vector.applyAxisAngle(
         new Vector3(0, 0, 1),
         ((hiddenFace * 4 + 7) * Math.PI) / 10,
@@ -365,38 +367,36 @@ export function StaticPuzzle({
         onPointerDown={(edge, isCorner) => onPointerDown?.(0, edge, isCorner)}
       />
       {puzzle.faces.slice(1, 6).map((face, i) => (
-        <group key={i} rotation={[0, 0, ((i * 4 - 1) * Math.PI) / 10]}>
-          <group rotation={[0, (7 / 20) * Math.PI, 0]}>
-            <group rotation={[0, 0, -Math.PI / 10]}>
-              <Face
-                // index={i + 1}
-                face={face}
-                position={[0, 0, r]}
-                rotation={[0, 0, 0]}
-                onPointerDown={(edge, isCorner) =>
-                  onPointerDown?.(i + 1, edge, isCorner)
-                }
-              />
-            </group>
-          </group>
+        <group
+          key={i}
+          rotation={[0, dihedral_angle, ((i * 4 - 1) * Math.PI) / 10, "ZYX"]}
+        >
+          <Face
+            // index={i + 1}
+            face={face}
+            position={[0, 0, r]}
+            rotation={[0, 0, -Math.PI / 10]}
+            onPointerDown={(edge, isCorner) =>
+              onPointerDown?.(i + 1, edge, isCorner)
+            }
+          />
         </group>
       ))}
       <group rotation={[0, Math.PI, Math.PI / 5]}>
         {puzzle.faces.slice(6, 11).map((face, i) => (
-          <group key={i} rotation={[0, 0, ((-i * 4 + 7) * Math.PI) / 10]}>
-            <group rotation={[0, (7 / 20) * Math.PI, 0]}>
-              <group rotation={[0, 0, -Math.PI / 10]}>
-                <Face
-                  // index={i + 6}
-                  face={face}
-                  position={[0, 0, r]}
-                  rotation={[0, 0, 0]}
-                  onPointerDown={(edge, isCorner) =>
-                    onPointerDown?.(i + 6, edge, isCorner)
-                  }
-                />
-              </group>
-            </group>
+          <group
+            key={i}
+            rotation={[0, dihedral_angle, ((-i * 4 + 7) * Math.PI) / 10, "ZYX"]}
+          >
+            <Face
+              // index={i + 6}
+              face={face}
+              position={[0, 0, r]}
+              rotation={[0, 0, -Math.PI / 10]}
+              onPointerDown={(edge, isCorner) =>
+                onPointerDown?.(i + 6, edge, isCorner)
+              }
+            />
           </group>
         ))}
         <Face
