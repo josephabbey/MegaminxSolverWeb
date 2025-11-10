@@ -60,7 +60,7 @@
     "jest": "^30.0.5",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.7.1",
-    "shadcn": "2.7.0",
+    "shadcn": "3.5.0",
     "tailwindcss": "^4",
     "ts-jest": "^29.4.1",
     "ts-node": "^10.9.2",
