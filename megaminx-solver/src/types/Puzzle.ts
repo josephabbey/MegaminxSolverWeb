@@ -13,11 +13,7 @@ export * from "~/types/Puzzle/Color"
  * @param direction - The direction to rotate (CLOCKWISE or ANTICLOCKWISE)
  * @returns The new edge index after rotation
  */
-function rotateEdgeIndex(
-  index: number,
-  direction: Anticlockwise,
-  times: number = 1,
-): number {
+function rotateEdgeIndex(index: number, direction: Anticlockwise, times: number = 1): number {
   if (direction === CLOCKWISE) {
     return (index + 4 * times) % 5 // Equivalent to (index - times + 5) % 5
   } else {
@@ -69,17 +65,13 @@ export class Puzzle {
     assert(index >= 0 && index < this.faces.length, "Face index out of bounds")
     this.faces[index].turn(anticlockwise)
 
-    const edges = AdjacentEdges[index].map(([f, e]) =>
-      this.faces[f].getEdgeCorners(e),
-    )
+    const edges = AdjacentEdges[index].map(([f, e]) => this.faces[f].getEdgeCorners(e))
     if (anticlockwise) {
       edges.unshift(edges.pop()!)
     } else {
       edges.push(edges.shift()!)
     }
-    AdjacentEdges[index].forEach(([f, e], i) =>
-      this.faces[f].setEdgeCorners(e, edges[i]),
-    )
+    AdjacentEdges[index].forEach(([f, e], i) => this.faces[f].setEdgeCorners(e, edges[i]))
 
     return this
   }
@@ -87,9 +79,7 @@ export class Puzzle {
   getFullFace(index: number): PuzzleFullFace {
     assert(index >= 0 && index < this.faces.length, "Index out of bounds")
     const face = this.faces[index]
-    const edges = AdjacentEdges[index].map(([f, e]) =>
-      this.faces[f].getEdgeCorners(e),
-    )
+    const edges = AdjacentEdges[index].map(([f, e]) => this.faces[f].getEdgeCorners(e))
 
     return new PuzzleFullFace(
       face.color,
@@ -98,11 +88,7 @@ export class Puzzle {
       ) as PuzzleFullFace["edges"],
       face.corners.map(
         (color, i) =>
-          new PuzzleCornerPiece([
-            color,
-            edges[i][0],
-            edges[rotateEdgeIndex(i, CLOCKWISE)][2],
-          ]),
+          new PuzzleCornerPiece([color, edges[i][0], edges[rotateEdgeIndex(i, CLOCKWISE)][2]]),
       ) as PuzzleFullFace["corners"],
     )
   }
@@ -110,9 +96,7 @@ export class Puzzle {
   getEdgedFace(index: number): PuzzleEdgedFace {
     assert(index >= 0 && index < this.faces.length, "Index out of bounds")
     const face = this.faces[index]
-    const edges = AdjacentEdges[index].map(([f, e]) =>
-      this.faces[f].getEdgeCorners(e),
-    )
+    const edges = AdjacentEdges[index].map(([f, e]) => this.faces[f].getEdgeCorners(e))
     return new PuzzleEdgedFace(face, edges as PuzzleEdgedFace["edges"])
   }
 
@@ -176,10 +160,10 @@ export class Puzzle {
         const [e2, e3] = pair
         const c1 = [f1, e3] as [number, number]
         const c2 = [face[e2][0], face[e2][1]] as [number, number]
-        const c3 = [
-          face[e3][0],
-          rotateEdgeIndex(face[e3][1], ANTICLOCKWISE),
-        ] as [number, number]
+        const c3 = [face[e3][0], rotateEdgeIndex(face[e3][1], ANTICLOCKWISE)] as [
+          number,
+          number,
+        ]
         if (
           this.faces[c1[0]].corners[c1[1]] === primary &&
           this.faces[c2[0]].corners[c2[1]] === secondary &&
@@ -236,10 +220,8 @@ export class Puzzle {
   group0() {
     // Loop through each edge adjacent to the white face (face 0)
     for (const [desiredPrimaryEdgeIndex, [f]] of AdjacentEdges[0].entries()) {
-      const [
-        [primaryFaceIndex, primaryEdgeIndex],
-        [secondaryFaceIndex, secondaryEdgeIndex],
-      ] = this.findEdge(PuzzleColor.WHITE, f as KnownPuzzleColor)!
+      const [[primaryFaceIndex, primaryEdgeIndex], [secondaryFaceIndex, secondaryEdgeIndex]] =
+        this.findEdge(PuzzleColor.WHITE, f as KnownPuzzleColor)!
       // Helper to rotate face 0 so that from is where to is
 
       // Edge is in layer 0
@@ -329,12 +311,8 @@ export class Puzzle {
           // Reverse face 0
           this.rotateFaceEdgeToEdge(0, e, desiredPrimaryEdgeIndex)
 
-          const newPrimaryEdgeIndex = rotateEdgeIndex(
-            primaryEdgeIndex,
-            CLOCKWISE,
-          )
-          const newSecondaryFaceIndex =
-            AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
+          const newPrimaryEdgeIndex = rotateEdgeIndex(primaryEdgeIndex, CLOCKWISE)
+          const newSecondaryFaceIndex = AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
 
           const e1 = AdjacentEdges[newSecondaryFaceIndex][0][1]
           // Rotate face 0 so that desiredPrimaryEdgeIndex is where e1 is (adjacent to newSecondaryFaceIndex)
@@ -365,12 +343,8 @@ export class Puzzle {
           // Reverse face 0
           this.rotateFaceEdgeToEdge(0, e, desiredPrimaryEdgeIndex)
 
-          const newPrimaryEdgeIndex = rotateEdgeIndex(
-            primaryEdgeIndex,
-            ANTICLOCKWISE,
-          )
-          const newSecondaryFaceIndex =
-            AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
+          const newPrimaryEdgeIndex = rotateEdgeIndex(primaryEdgeIndex, ANTICLOCKWISE)
+          const newSecondaryFaceIndex = AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
 
           const e1 = AdjacentEdges[newSecondaryFaceIndex][0][1]
           // Rotate face 0 so that desiredPrimaryEdgeIndex is where e1 is (adjacent to newSecondaryFaceIndex)
@@ -435,12 +409,8 @@ export class Puzzle {
             face: primaryFaceIndex,
             direction: ANTICLOCKWISE,
           })
-          const newPrimaryEdgeIndex = rotateEdgeIndex(
-            primaryEdgeIndex,
-            ANTICLOCKWISE,
-          )
-          const newSecondaryFaceIndex =
-            AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
+          const newPrimaryEdgeIndex = rotateEdgeIndex(primaryEdgeIndex, ANTICLOCKWISE)
+          const newSecondaryFaceIndex = AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
           const e = AdjacentEdges[newSecondaryFaceIndex][0][1]
           // Rotate face 0 so that desiredPrimaryEdgeIndex is where e is (adjacent to newSecondaryFaceIndex)
           this.rotateFaceEdgeToEdge(0, desiredPrimaryEdgeIndex, e)
@@ -459,12 +429,8 @@ export class Puzzle {
             face: primaryFaceIndex,
             direction: CLOCKWISE,
           })
-          const newPrimaryEdgeIndex = rotateEdgeIndex(
-            primaryEdgeIndex,
-            CLOCKWISE,
-          )
-          const newSecondaryFaceIndex =
-            AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
+          const newPrimaryEdgeIndex = rotateEdgeIndex(primaryEdgeIndex, CLOCKWISE)
+          const newSecondaryFaceIndex = AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
           const e = AdjacentEdges[newSecondaryFaceIndex][0][1]
           // Rotate face 0 so that desiredPrimaryEdgeIndex is where e is (adjacent to newSecondaryFaceIndex)
           this.rotateFaceEdgeToEdge(0, desiredPrimaryEdgeIndex, e)
@@ -486,24 +452,16 @@ export class Puzzle {
           face: secondaryFaceIndex,
           direction: ANTICLOCKWISE,
         })
-        const newSecondaryEdgeIndex = rotateEdgeIndex(
-          secondaryEdgeIndex,
-          ANTICLOCKWISE,
-        )
-        const newPrimaryFaceIndex =
-          AdjacentEdges[secondaryFaceIndex][newSecondaryEdgeIndex][0]
-        const newPrimaryEdgeIndex =
-          AdjacentEdges[secondaryFaceIndex][newSecondaryEdgeIndex][1]
+        const newSecondaryEdgeIndex = rotateEdgeIndex(secondaryEdgeIndex, ANTICLOCKWISE)
+        const newPrimaryFaceIndex = AdjacentEdges[secondaryFaceIndex][newSecondaryEdgeIndex][0]
+        const newPrimaryEdgeIndex = AdjacentEdges[secondaryFaceIndex][newSecondaryEdgeIndex][1]
 
         // Turn edge onto layer 4
         this.turn({
           face: newPrimaryFaceIndex,
           direction: CLOCKWISE,
         })
-        const newNewPrimaryEdgeIndex = rotateEdgeIndex(
-          newPrimaryEdgeIndex,
-          CLOCKWISE,
-        )
+        const newNewPrimaryEdgeIndex = rotateEdgeIndex(newPrimaryEdgeIndex, CLOCKWISE)
         const newNewSecondaryFaceIndex =
           AdjacentEdges[newPrimaryFaceIndex][newNewPrimaryEdgeIndex][0]
 
@@ -533,8 +491,7 @@ export class Puzzle {
           rotateEdgeIndex(primaryEdgeIndex, CLOCKWISE),
           CLOCKWISE,
         )
-        const newSecondaryFaceIndex =
-          AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
+        const newSecondaryFaceIndex = AdjacentEdges[primaryFaceIndex][newPrimaryEdgeIndex][0]
 
         const e = AdjacentEdges[newSecondaryFaceIndex][0][1]
         // Rotate face 0 so that desiredPrimaryEdgeIndex is where e is (adjacent to newSecondaryFaceIndex)
@@ -614,11 +571,7 @@ export class Puzzle {
         })
 
         // Rotate face 0 so that the desiredPrimaryCornerIndex is where primaryCornerIndex is
-        this.rotateFaceEdgeToEdge(
-          0,
-          desiredPrimaryCornerIndex,
-          primaryCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(0, desiredPrimaryCornerIndex, primaryCornerIndex)
 
         this.turn({
           face: secondaryFaceIndex,
@@ -637,11 +590,7 @@ export class Puzzle {
         })
 
         // Reverse face 0
-        this.rotateFaceEdgeToEdge(
-          0,
-          primaryCornerIndex,
-          desiredPrimaryCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(0, primaryCornerIndex, desiredPrimaryCornerIndex)
 
         continue
       }
@@ -798,10 +747,7 @@ export class Puzzle {
         6 <= tertiaryFaceIndex &&
         tertiaryFaceIndex <= 10
       ) {
-        const e = rotateEdgeIndex(
-          AdjacentEdges[secondaryFaceIndex][0][1],
-          ANTICLOCKWISE,
-        )
+        const e = rotateEdgeIndex(AdjacentEdges[secondaryFaceIndex][0][1], ANTICLOCKWISE)
         // Rotate face 0 so that desiredPrimaryCornerIndex is where e is (adjacent to secondaryFaceIndex)
         this.rotateFaceEdgeToEdge(0, desiredPrimaryCornerIndex, e)
 
@@ -961,10 +907,7 @@ export class Puzzle {
         1 <= tertiaryFaceIndex &&
         tertiaryFaceIndex <= 5
       ) {
-        const e = rotateEdgeIndex(
-          AdjacentEdges[tertiaryFaceIndex][0][1],
-          ANTICLOCKWISE,
-        )
+        const e = rotateEdgeIndex(AdjacentEdges[tertiaryFaceIndex][0][1], ANTICLOCKWISE)
         // Rotate face 0 so that desiredPrimaryCornerIndex is where e is (adjacent to tertiaryFaceIndex)
         this.rotateFaceEdgeToEdge(0, desiredPrimaryCornerIndex, e)
 
@@ -1022,10 +965,7 @@ export class Puzzle {
       if (secondaryFaceIndex === 11) {
         const intermediateFaceIndex = AdjacentEdges[tertiaryFaceIndex][3][0]
 
-        const e = rotateEdgeIndex(
-          AdjacentEdges[intermediateFaceIndex][0][1],
-          ANTICLOCKWISE,
-        )
+        const e = rotateEdgeIndex(AdjacentEdges[intermediateFaceIndex][0][1], ANTICLOCKWISE)
         // Rotate face 0 so that desiredPrimaryCornerIndex is where e is (adjacent to intermediateFaceIndex)
         this.rotateFaceEdgeToEdge(0, desiredPrimaryCornerIndex, e)
 
@@ -1194,13 +1134,11 @@ export class Puzzle {
       // console.log("\n\n\n")
       const [desiredSecondaryFaceIndex /* desiredSecondaryEdgeIndex */] =
         AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryEdgeIndex]
-      let [
-        [primaryFaceIndex, primaryEdgeIndex],
-        [secondaryFaceIndex, secondaryEdgeIndex],
-      ] = this.findEdge(
-        desiredPrimaryFaceIndex as KnownPuzzleColor,
-        desiredSecondaryFaceIndex as KnownPuzzleColor,
-      )!
+      let [[primaryFaceIndex, primaryEdgeIndex], [secondaryFaceIndex, secondaryEdgeIndex]] =
+        this.findEdge(
+          desiredPrimaryFaceIndex as KnownPuzzleColor,
+          desiredSecondaryFaceIndex as KnownPuzzleColor,
+        )!
       // console.log([
       //   [primaryFaceIndex, primaryEdgeIndex],
       //   [secondaryFaceIndex, secondaryEdgeIndex],
@@ -1458,10 +1396,8 @@ export class Puzzle {
       desiredPrimaryFaceIndex <= 10;
       desiredPrimaryFaceIndex++
     ) {
-      const [desiredSecondaryFaceIndex] =
-        AdjacentEdges[desiredPrimaryFaceIndex][2]
-      const [desiredTertiaryFaceIndex] =
-        AdjacentEdges[desiredPrimaryFaceIndex][3]
+      const [desiredSecondaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][2]
+      const [desiredTertiaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][3]
 
       // console.log([
       //   [desiredPrimaryFaceIndex, /* desiredPrimaryCornerIndex */ 3],
@@ -1624,14 +1560,9 @@ export class Puzzle {
 
       // Corner is in layer 7 (all)
       if (primaryFaceIndex === 11) {
-        const intermediateCornerIndex =
-          AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+        const intermediateCornerIndex = AdjacentEdges[desiredPrimaryFaceIndex][0][1]
         // Rotate face 0 so that primaryCornerIndex is where intermediateCornerIndex is
-        this.rotateFaceEdgeToEdge(
-          11,
-          primaryCornerIndex,
-          intermediateCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(11, primaryCornerIndex, intermediateCornerIndex)
         this.turn({
           face: AdjacentEdges[desiredPrimaryFaceIndex][1][0],
           direction: CLOCKWISE,
@@ -1647,14 +1578,9 @@ export class Puzzle {
           })
         }
       } else if (secondaryFaceIndex === 11) {
-        const intermediateCornerIndex =
-          AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+        const intermediateCornerIndex = AdjacentEdges[desiredPrimaryFaceIndex][0][1]
         // Rotate face 0 so that secondaryCornerIndex is where intermediateCornerIndex is
-        this.rotateFaceEdgeToEdge(
-          11,
-          secondaryCornerIndex,
-          intermediateCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(11, secondaryCornerIndex, intermediateCornerIndex)
         this.turn({
           face: desiredPrimaryFaceIndex,
           direction: ANTICLOCKWISE,
@@ -1666,11 +1592,7 @@ export class Puzzle {
           ANTICLOCKWISE,
         )
         // Rotate face 0 so that tertiaryCornerIndex is where intermediateCornerIndex is
-        this.rotateFaceEdgeToEdge(
-          11,
-          tertiaryCornerIndex,
-          intermediateCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(11, tertiaryCornerIndex, intermediateCornerIndex)
         this.turn({
           face: desiredPrimaryFaceIndex,
           direction: CLOCKWISE,
@@ -1705,13 +1627,11 @@ export class Puzzle {
         //   PuzzleColorToString[desiredSecondaryFaceIndex],
         // ])
 
-        let [
-          [primaryFaceIndex, primaryEdgeIndex],
-          [secondaryFaceIndex, secondaryEdgeIndex],
-        ] = this.findEdge(
-          desiredPrimaryFaceIndex as KnownPuzzleColor,
-          desiredSecondaryFaceIndex as KnownPuzzleColor,
-        )!
+        let [[primaryFaceIndex, primaryEdgeIndex], [secondaryFaceIndex, secondaryEdgeIndex]] =
+          this.findEdge(
+            desiredPrimaryFaceIndex as KnownPuzzleColor,
+            desiredSecondaryFaceIndex as KnownPuzzleColor,
+          )!
 
         // console.log([
         //   [primaryFaceIndex, primaryEdgeIndex],
@@ -1866,8 +1786,7 @@ export class Puzzle {
 
         // Edge is in layer 8 (all)
         if (primaryFaceIndex === 11) {
-          const intermediateEdgeIndex =
-            AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+          const intermediateEdgeIndex = AdjacentEdges[desiredPrimaryFaceIndex][0][1]
           // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
           this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
           if (desiredPrimaryEdgeIndex === 2) {
@@ -1914,14 +1833,9 @@ export class Puzzle {
             this.turn({ face: desiredPrimaryFaceIndex, direction: CLOCKWISE })
           }
         } else {
-          const intermediateEdgeIndex =
-            AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+          const intermediateEdgeIndex = AdjacentEdges[desiredPrimaryFaceIndex][0][1]
           // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
-          this.rotateFaceEdgeToEdge(
-            11,
-            secondaryEdgeIndex,
-            intermediateEdgeIndex,
-          )
+          this.rotateFaceEdgeToEdge(11, secondaryEdgeIndex, intermediateEdgeIndex)
           if (desiredPrimaryEdgeIndex === 2) {
             this.turn({ face: 11, direction: ANTICLOCKWISE })
             this.turn({
@@ -1978,10 +1892,8 @@ export class Puzzle {
       desiredPrimaryFaceIndex <= 5;
       desiredPrimaryFaceIndex++
     ) {
-      const [desiredSecondaryFaceIndex] =
-        AdjacentEdges[desiredPrimaryFaceIndex][2]
-      const [desiredTertiaryFaceIndex] =
-        AdjacentEdges[desiredPrimaryFaceIndex][3]
+      const [desiredSecondaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][2]
+      const [desiredTertiaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][3]
 
       // console.log([
       //   [desiredPrimaryFaceIndex, desiredPrimaryCornerIndex],
@@ -2050,15 +1962,10 @@ export class Puzzle {
       }
 
       // Corner is in layer 7 (all)
-      const intermediateCornerIndex =
-        AdjacentEdges[desiredSecondaryFaceIndex][0][1]
+      const intermediateCornerIndex = AdjacentEdges[desiredSecondaryFaceIndex][0][1]
       if (primaryFaceIndex === 11) {
         // Rotate face 11 so that primaryCornerIndex is where intermediateCornerIndex is
-        this.rotateFaceEdgeToEdge(
-          11,
-          primaryCornerIndex,
-          intermediateCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(11, primaryCornerIndex, intermediateCornerIndex)
         this.turn({ face: desiredTertiaryFaceIndex, direction: ANTICLOCKWISE })
         this.turn({ face: 11, direction: CLOCKWISE })
         this.turn({ face: desiredTertiaryFaceIndex, direction: CLOCKWISE })
@@ -2067,22 +1974,14 @@ export class Puzzle {
         this.turn({ face: desiredSecondaryFaceIndex, direction: ANTICLOCKWISE })
       } else if (secondaryFaceIndex === 11) {
         // Rotate face 11 so that secondaryCornerIndex is where intermediateCornerIndex is
-        this.rotateFaceEdgeToEdge(
-          11,
-          secondaryCornerIndex,
-          intermediateCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(11, secondaryCornerIndex, intermediateCornerIndex)
         this.turn({ face: 11, direction: ANTICLOCKWISE })
         this.turn({ face: desiredTertiaryFaceIndex, direction: ANTICLOCKWISE })
         this.turn({ face: 11, direction: CLOCKWISE })
         this.turn({ face: desiredTertiaryFaceIndex, direction: CLOCKWISE })
       } /* if (tertiaryFaceIndex === 11) */ else {
         // Rotate face 11 so that tertiaryCornerIndex is where intermediateCornerIndex is
-        this.rotateFaceEdgeToEdge(
-          11,
-          tertiaryCornerIndex,
-          intermediateCornerIndex,
-        )
+        this.rotateFaceEdgeToEdge(11, tertiaryCornerIndex, intermediateCornerIndex)
         this.turn({ face: 11, direction: CLOCKWISE })
         this.turn({ face: desiredSecondaryFaceIndex, direction: CLOCKWISE })
         this.turn({ face: 11, direction: ANTICLOCKWISE })
@@ -2111,13 +2010,11 @@ export class Puzzle {
       //   PuzzleColorToString[desiredSecondaryFaceIndex],
       // ])
 
-      let [
-        [primaryFaceIndex, primaryEdgeIndex],
-        [secondaryFaceIndex, secondaryEdgeIndex],
-      ] = this.findEdge(
-        desiredPrimaryFaceIndex as KnownPuzzleColor,
-        desiredSecondaryFaceIndex as KnownPuzzleColor,
-      )!
+      let [[primaryFaceIndex, primaryEdgeIndex], [secondaryFaceIndex, secondaryEdgeIndex]] =
+        this.findEdge(
+          desiredPrimaryFaceIndex as KnownPuzzleColor,
+          desiredSecondaryFaceIndex as KnownPuzzleColor,
+        )!
 
       // console.log([
       //   [primaryFaceIndex, primaryEdgeIndex],
@@ -2170,8 +2067,7 @@ export class Puzzle {
 
       // Edge is in layer 8 (all)
       if (primaryFaceIndex === 11) {
-        const intermediateEdgeIndex =
-          AdjacentEdges[desiredSecondaryFaceIndex][0][1]
+        const intermediateEdgeIndex = AdjacentEdges[desiredSecondaryFaceIndex][0][1]
         // Rotate face 11 so that primaryEdgeIndex is where intermediateEdgeIndex is
         this.rotateFaceEdgeToEdge(11, primaryEdgeIndex, intermediateEdgeIndex)
         this.turn({ face: 11, direction: ANTICLOCKWISE })
@@ -2184,8 +2080,7 @@ export class Puzzle {
         this.turn({ face: 11, direction: ANTICLOCKWISE })
         this.turn({ face: desiredPrimaryFaceIndex, direction: ANTICLOCKWISE })
       } else {
-        const intermediateEdgeIndex =
-          AdjacentEdges[desiredPrimaryFaceIndex][0][1]
+        const intermediateEdgeIndex = AdjacentEdges[desiredPrimaryFaceIndex][0][1]
         // Rotate face 11 so that secondaryEdgeIndex is where intermediateEdgeIndex is
         this.rotateFaceEdgeToEdge(11, secondaryEdgeIndex, intermediateEdgeIndex)
         this.turn({ face: 11, direction: CLOCKWISE })
@@ -2225,11 +2120,7 @@ export class Puzzle {
 
     if (count === 1)
       this.group7_turns(
-        rotateEdgeIndex(
-          this.faces[11].edges.indexOf(PuzzleColor.GREY),
-          ANTICLOCKWISE,
-          2,
-        ),
+        rotateEdgeIndex(this.faces[11].edges.indexOf(PuzzleColor.GREY), ANTICLOCKWISE, 2),
       )
 
     // if (count === 3)
@@ -2237,15 +2128,10 @@ export class Puzzle {
     for (let i = 0; i < 5; i++) {
       if (
         this.faces[11].edges[i] !== PuzzleColor.GREY &&
-        this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 1)] ===
-          PuzzleColor.GREY &&
-        this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 2)] ===
-          PuzzleColor.GREY
+        this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 1)] === PuzzleColor.GREY &&
+        this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 2)] === PuzzleColor.GREY
       ) {
-        if (
-          this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 3)] ===
-          PuzzleColor.GREY
-        ) {
+        if (this.faces[11].edges[rotateEdgeIndex(i, CLOCKWISE, 3)] === PuzzleColor.GREY) {
           this.group7_turns(i)
         }
         this.group7_turns(i)
@@ -2261,16 +2147,9 @@ export class Puzzle {
     // Adjacent edges are correct (relative)
     for (let i = 0; i < 5; i++) {
       if ((edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE)] + 5) % 5 === 4) {
-        if (
-          i == 0 &&
-          (edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE, 2)] + 5) % 5 === 3
-        ) {
+        if (i == 0 && (edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE, 2)] + 5) % 5 === 3) {
           // group8 already solved
-          this.rotateFaceEdgeToEdge(
-            11,
-            0,
-            AdjacentEdges[this.faces[6].edges[0]][0][1],
-          )
+          this.rotateFaceEdgeToEdge(11, 0, AdjacentEdges[this.faces[6].edges[0]][0][1])
           return
         }
 
@@ -2309,11 +2188,7 @@ export class Puzzle {
           this.turn({ face: frontSideIndex, direction: ANTICLOCKWISE })
         }
 
-        this.rotateFaceEdgeToEdge(
-          11,
-          0,
-          AdjacentEdges[this.faces[6].edges[0]][0][1],
-        )
+        this.rotateFaceEdgeToEdge(11, 0, AdjacentEdges[this.faces[6].edges[0]][0][1])
         return
       }
     }
@@ -2343,11 +2218,7 @@ export class Puzzle {
           this.turn({ face: frontFaceIndex, direction: ANTICLOCKWISE })
         }
 
-        this.rotateFaceEdgeToEdge(
-          11,
-          0,
-          AdjacentEdges[this.faces[6].edges[0]][0][1],
-        )
+        this.rotateFaceEdgeToEdge(11, 0, AdjacentEdges[this.faces[6].edges[0]][0][1])
         return
       }
     }
@@ -2358,10 +2229,8 @@ export class Puzzle {
         (edges[i] - edges[rotateEdgeIndex(i, CLOCKWISE)] + 5) % 5 === 1 &&
         (edges[i] - edges[rotateEdgeIndex(i, ANTICLOCKWISE)] + 5) % 5 === 4
       ) {
-        const leftFaceIndex =
-          AdjacentEdges[11][rotateEdgeIndex(i, CLOCKWISE)][0]
-        const rightFaceIndex =
-          AdjacentEdges[11][rotateEdgeIndex(i, ANTICLOCKWISE)][0]
+        const leftFaceIndex = AdjacentEdges[11][rotateEdgeIndex(i, CLOCKWISE)][0]
+        const rightFaceIndex = AdjacentEdges[11][rotateEdgeIndex(i, ANTICLOCKWISE)][0]
         this.turn({ face: leftFaceIndex, direction: CLOCKWISE })
         this.turn({ face: rightFaceIndex, direction: CLOCKWISE })
         this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
@@ -2376,11 +2245,7 @@ export class Puzzle {
         this.turn({ face: 11, direction: CLOCKWISE, times: 2 })
         this.turn({ face: rightFaceIndex, direction: ANTICLOCKWISE })
 
-        this.rotateFaceEdgeToEdge(
-          11,
-          0,
-          AdjacentEdges[this.faces[6].edges[0]][0][1],
-        )
+        this.rotateFaceEdgeToEdge(11, 0, AdjacentEdges[this.faces[6].edges[0]][0][1])
         return
       }
     }
@@ -2388,8 +2253,7 @@ export class Puzzle {
 
   protected group9_turns_anticlockwise(edge: number) {
     const leftFaceIndex = AdjacentEdges[11][rotateEdgeIndex(edge, CLOCKWISE)][0]
-    const rightFaceIndex =
-      AdjacentEdges[11][rotateEdgeIndex(edge, ANTICLOCKWISE)][0]
+    const rightFaceIndex = AdjacentEdges[11][rotateEdgeIndex(edge, ANTICLOCKWISE)][0]
 
     this.turn({ face: leftFaceIndex, direction: CLOCKWISE })
     this.turn({ face: 11, direction: ANTICLOCKWISE })
@@ -2402,8 +2266,7 @@ export class Puzzle {
   }
   protected group9_turns_clockwise(edge: number) {
     const leftFaceIndex = AdjacentEdges[11][rotateEdgeIndex(edge, CLOCKWISE)][0]
-    const rightFaceIndex =
-      AdjacentEdges[11][rotateEdgeIndex(edge, ANTICLOCKWISE)][0]
+    const rightFaceIndex = AdjacentEdges[11][rotateEdgeIndex(edge, ANTICLOCKWISE)][0]
 
     this.turn({ face: rightFaceIndex, direction: ANTICLOCKWISE })
     this.turn({ face: 11, direction: CLOCKWISE })
@@ -2750,20 +2613,8 @@ export class Puzzle {
       ),
       new PuzzleFace(
         PuzzleColor.RED,
-        [
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-        ],
-        [
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-          PuzzleColor.RED,
-        ],
+        [PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED],
+        [PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED],
       ),
       new PuzzleFace(
         PuzzleColor.BLUE,
@@ -2965,8 +2816,7 @@ export class Puzzle {
   copy(): Puzzle {
     return new Puzzle(
       this.faces.map(
-        (face) =>
-          new PuzzleFace(face.color, [...face.edges], [...face.corners]),
+        (face) => new PuzzleFace(face.color, [...face.edges], [...face.corners]),
       ) as ConstructorParameters<typeof Puzzle>[0],
     )
   }

@@ -39,10 +39,7 @@ export default function CameraCalibrationDialog({
             <ImageColorPicker
               imgSrc={cameraCalibrationImage}
               onColorPick={(color) => {
-                setColorCameraCalibration(
-                  cameraCalibrationSelectedColor,
-                  new Color(color),
-                )
+                setColorCameraCalibration(cameraCalibrationSelectedColor, new Color(color))
               }}
             />
           </div>
@@ -62,9 +59,7 @@ export default function CameraCalibrationDialog({
                   key={i}
                   className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-black *:opacity-0 hover:*:opacity-100"
                   style={{ backgroundColor: c[0]?.toString() }}
-                  onClick={() =>
-                    setColorCameraCalibration(i as KnownPuzzleColor, null)
-                  }
+                  onClick={() => setColorCameraCalibration(i as KnownPuzzleColor, null)}
                 >
                   <X />
                 </div>
@@ -90,10 +85,7 @@ export default function CameraCalibrationDialog({
           <ImageColorPicker
             imgSrc={cameraCalibrationImage}
             onColorPick={(color) => {
-              setColorCameraCalibration(
-                cameraCalibrationSelectedColor,
-                new Color(color),
-              )
+              setColorCameraCalibration(cameraCalibrationSelectedColor, new Color(color))
             }}
           />
         </div>
@@ -113,9 +105,7 @@ export default function CameraCalibrationDialog({
                 key={i}
                 className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-black *:opacity-0 hover:*:opacity-100"
                 style={{ backgroundColor: c?.[0]?.toString() }}
-                onClick={() =>
-                  setColorCameraCalibration(i as KnownPuzzleColor, null)
-                }
+                onClick={() => setColorCameraCalibration(i as KnownPuzzleColor, null)}
               >
                 <X />
               </div>

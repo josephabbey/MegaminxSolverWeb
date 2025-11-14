@@ -117,8 +117,7 @@ export function applyImage(
     // }
 
     const colors: Color[] = centres.map((r) => {
-      const i =
-        (Math.round(r * dy + cy) * img.width + Math.round(r * dx + cx)) * 4
+      const i = (Math.round(r * dy + cy) * img.width + Math.round(r * dx + cx)) * 4
       return new Color("srgb", [
         img.data[i] / 255,
         img.data[i + 1] / 255,
@@ -191,10 +190,7 @@ export function applyImage(
       color1.g = img.data[index1 + 1] / 255
       color1.b = img.data[index1 + 2] / 255
 
-      if (
-        color1.distance(prev1, "srgb") > 0.1 &&
-        (color1.r + color1.g + color1.b) / 3 > 0.1
-      ) {
+      if (color1.distance(prev1, "srgb") > 0.1 && (color1.r + color1.g + color1.b) / 3 > 0.1) {
         // ctx.strokeStyle = "white"
         // ctx.lineWidth = 2
         // ctx.strokeText(".", x1, y1)
@@ -229,10 +225,7 @@ export function applyImage(
       color2.g = img.data[index2 + 1] / 255
       color2.b = img.data[index2 + 2] / 255
 
-      if (
-        color2.distance(prev2, "srgb") > 0.1 &&
-        (color2.r + color2.g + color2.b) / 3 > 0.1
-      ) {
+      if (color2.distance(prev2, "srgb") > 0.1 && (color2.r + color2.g + color2.b) / 3 > 0.1) {
         // ctx.strokeStyle = "white"
         // ctx.lineWidth = 2
         // ctx.strokeText(".", x2, y2)
@@ -277,16 +270,11 @@ export function applyImage(
     // take the brightest 3 colors in the correct order
     const colors1: Color[] = centres1
       .map((r, j) => {
-        const i =
-          (Math.round(r * dy + c1y) * img.width + Math.round(r * dx + c1x)) * 4
+        const i = (Math.round(r * dy + c1y) * img.width + Math.round(r * dx + c1x)) * 4
         return [
           j,
           r,
-          new Color("srgb", [
-            img.data[i] / 255,
-            img.data[i + 1] / 255,
-            img.data[i + 2] / 255,
-          ]),
+          new Color("srgb", [img.data[i] / 255, img.data[i + 1] / 255, img.data[i + 2] / 255]),
         ] as const
       })
       .sort((a, b) => b[2].luminance - a[2].luminance)
@@ -304,16 +292,11 @@ export function applyImage(
       .map(([, , c]) => c)
     const colors2: Color[] = centres2
       .map((r, j) => {
-        const i =
-          (Math.round(r * dy + c2y) * img.width + Math.round(r * dx + c2x)) * 4
+        const i = (Math.round(r * dy + c2y) * img.width + Math.round(r * dx + c2x)) * 4
         return [
           j,
           r,
-          new Color("srgb", [
-            img.data[i] / 255,
-            img.data[i + 1] / 255,
-            img.data[i + 2] / 255,
-          ]),
+          new Color("srgb", [img.data[i] / 255, img.data[i + 1] / 255, img.data[i + 2] / 255]),
         ] as const
       })
       .sort((a, b) => b[2].luminance - a[2].luminance)
@@ -377,28 +360,19 @@ export function applyImage(
       approximateColor(calibration, faces[2].edges[2]) ?? PuzzleColor.UNKNOWN
 
   if (faces[0].edges[0] && faces[1].edges[4]) {
-    const edge1 = approximateEdgeColors(calibration, [
-      faces[0].edges[0],
-      faces[1].edges[4],
-    ])
+    const edge1 = approximateEdgeColors(calibration, [faces[0].edges[0], faces[1].edges[4]])
     approximatedFaces[0].edges[0] = edge1?.[0] ?? PuzzleColor.UNKNOWN
     approximatedFaces[1].edges[4] = edge1?.[1] ?? PuzzleColor.UNKNOWN
   }
 
   if (faces[1].edges[0] && faces[2].edges[4]) {
-    const edge1 = approximateEdgeColors(calibration, [
-      faces[1].edges[0],
-      faces[2].edges[4],
-    ])
+    const edge1 = approximateEdgeColors(calibration, [faces[1].edges[0], faces[2].edges[4]])
     approximatedFaces[1].edges[0] = edge1?.[0] ?? PuzzleColor.UNKNOWN
     approximatedFaces[2].edges[4] = edge1?.[1] ?? PuzzleColor.UNKNOWN
   }
 
   if (faces[2].edges[0] && faces[0].edges[4]) {
-    const edge1 = approximateEdgeColors(calibration, [
-      faces[2].edges[0],
-      faces[0].edges[4],
-    ])
+    const edge1 = approximateEdgeColors(calibration, [faces[2].edges[0], faces[0].edges[4]])
     approximatedFaces[2].edges[0] = edge1?.[0] ?? PuzzleColor.UNKNOWN
     approximatedFaces[0].edges[4] = edge1?.[1] ?? PuzzleColor.UNKNOWN
   }

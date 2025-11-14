@@ -20,11 +20,7 @@ export function useKeyPress<T extends HTMLElement>(
       }
     }
 
-    ;(target ?? document.body).addEventListener(
-      event,
-      handler as EventListener,
-      eventOptions,
-    )
+    ;(target ?? document.body).addEventListener(event, handler as EventListener, eventOptions)
 
     return () => {
       ;(target ?? document.body).removeEventListener(

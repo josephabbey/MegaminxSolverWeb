@@ -19,9 +19,7 @@ export const r3f = tunnel()
 //   return null
 // }
 
-export default function Scene({
-  ...props
-}: React.ComponentProps<typeof Canvas>) {
+export default function Scene({ ...props }: React.ComponentProps<typeof Canvas>) {
   return (
     <Canvas
       {...props}

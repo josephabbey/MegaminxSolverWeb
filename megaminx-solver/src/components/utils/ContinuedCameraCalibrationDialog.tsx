@@ -77,12 +77,7 @@ export default function ContinuedCameraCalibrationDialog({
             <PuzzleColorPicker
               selected={puzzleColor}
               onSelect={(color) => {
-                puzzle.setPieceColor(
-                  color,
-                  coordinates[0],
-                  coordinates[1],
-                  coordinates[2],
-                )
+                puzzle.setPieceColor(color, coordinates[0], coordinates[1], coordinates[2])
               }}
             />
           </div>
@@ -97,9 +92,7 @@ export default function ContinuedCameraCalibrationDialog({
   return (
     <Drawer modal open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="m-2">
-        <DrawerTitle className="mt-2 text-center">
-          Continued Calibration
-        </DrawerTitle>
+        <DrawerTitle className="mt-2 text-center">Continued Calibration</DrawerTitle>
         <div
           className="m-2 rounded aspect-video"
           style={{
@@ -134,12 +127,7 @@ export default function ContinuedCameraCalibrationDialog({
           <PuzzleColorPicker
             selected={puzzleColor}
             onSelect={(color) => {
-              puzzle.setPieceColor(
-                color,
-                coordinates[0],
-                coordinates[1],
-                coordinates[2],
-              )
+              puzzle.setPieceColor(color, coordinates[0], coordinates[1], coordinates[2])
             }}
           />
         </div>

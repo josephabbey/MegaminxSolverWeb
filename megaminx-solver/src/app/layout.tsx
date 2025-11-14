@@ -18,9 +18,7 @@ export const metadata: Metadata = {
   description: "Visual Megaminx Solver",
   // Use NEXT_PUBLIC_SITE_URL to set the canonical base in production, e.g.
   // NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
-  ),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"),
   applicationName: "Megaminx Solver",
   manifest: "/manifest.json",
   icons: {
@@ -53,21 +51,11 @@ export default function RootLayout({
         {/* Explicit manifest and theme-color for older platforms and better compatibility */}
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
-        <meta
-          name="theme-color"
-          content="#ffffff"
-          media="(prefers-color-scheme: light)"
-        />
-        <meta
-          name="theme-color"
-          content="#000000"
-          media="(prefers-color-scheme: dark)"
-        />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>

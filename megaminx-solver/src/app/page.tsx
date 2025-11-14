@@ -70,14 +70,9 @@ export default function Home() {
   const puzzle = usePuzzle()
 
   const [mode, setMode] = useLocalStorage<Mode>("mode", Mode.SOLVE)
-  const [paintColor, setPaintColor] = useState<KnownPuzzleColor>(
-    PuzzleColor.WHITE,
-  )
+  const [paintColor, setPaintColor] = useState<KnownPuzzleColor>(PuzzleColor.WHITE)
   const [isInvalid, setIsInvalid] = useLocalStorage("isInvalid", false)
-  const [isPuzzleEdited, setIsPuzzleEdited] = useLocalStorage(
-    "isPuzzleEdited",
-    false,
-  )
+  const [isPuzzleEdited, setIsPuzzleEdited] = useLocalStorage("isPuzzleEdited", false)
 
   const [
     cameraCalibration,
@@ -85,22 +80,16 @@ export default function Home() {
     setColorCameraCalibration,
     pushColorCameraCalibration,
   ] = useCameraCalibration()
-  const [cameraCalibrationImage, setCameraCalibrationImage] = useState<
-    [ImageData, string]
-  >([null!, ""])
-  const [cameraCalibrationDialogOpen, setCameraCalibrationDialogOpen] =
+  const [cameraCalibrationImage, setCameraCalibrationImage] = useState<[ImageData, string]>([
+    null!,
+    "",
+  ])
+  const [cameraCalibrationDialogOpen, setCameraCalibrationDialogOpen] = useState(false)
+  const [continuedCameraCalibrationDialogOpen, setContinuedCameraCalibrationDialogOpen] =
     useState(false)
-  const [
-    continuedCameraCalibrationDialogOpen,
-    setContinuedCameraCalibrationDialogOpen,
-  ] = useState(false)
-  const [
-    continuedCameraCalibrationCoordinates,
-    setContinuedCameraCalibrationCoordinates,
-  ] = useState<[number, number, boolean] | null>(null)
-  const [rawPuzzle, setRawPuzzle] = useState<PuzzleFace<Color | null>[] | null>(
-    null,
-  )
+  const [continuedCameraCalibrationCoordinates, setContinuedCameraCalibrationCoordinates] =
+    useState<[number, number, boolean] | null>(null)
+  const [rawPuzzle, setRawPuzzle] = useState<PuzzleFace<Color | null>[] | null>(null)
 
   const [currentStep, setCurrentStep] = useLocalStorage("currentStep", -1)
   const [steps, setSteps] = useLocalStorage<Turn[]>("steps", [])
@@ -211,10 +200,7 @@ export default function Home() {
     if (rawPuzzle) {
       for (let i = 0; i < 12; i++) {
         if (rawPuzzle[i].color)
-          pushColorCameraCalibration(
-            puzzle.state.faces[i].color,
-            rawPuzzle[i].color!,
-          )
+          pushColorCameraCalibration(puzzle.state.faces[i].color, rawPuzzle[i].color!)
         for (let j = 0; j < 5; j++) {
           if (
             rawPuzzle[i].corners[j] &&
@@ -228,10 +214,7 @@ export default function Home() {
             rawPuzzle[i].edges[j] &&
             puzzle.state.faces[i].corners[j] !== PuzzleColor.UNKNOWN
           )
-            pushColorCameraCalibration(
-              puzzle.state.faces[i].edges[j],
-              rawPuzzle[i].edges[j]!,
-            )
+            pushColorCameraCalibration(puzzle.state.faces[i].edges[j], rawPuzzle[i].edges[j]!)
         }
       }
     }
@@ -243,11 +226,7 @@ export default function Home() {
       setCameraCalibrationImage([image, url])
       setCameraCalibrationDialogOpen(true)
     } else {
-      const [focusCorner, newRawPuzzle] = applyImage(
-        cameraCalibration,
-        image,
-        puzzle.state,
-      )
+      const [focusCorner, newRawPuzzle] = applyImage(cameraCalibration, image, puzzle.state)
       setRawPuzzle(newRawPuzzle)
       puzzle.redraw()
       animateFocusCorner(camera, orbitPosition, controls, radius, focusCorner)
@@ -381,9 +360,7 @@ export default function Home() {
           <Progress
             // value={currentStep + 1}
             // max={steps.length == 0 ? 1 : steps.length}
-            value={
-              ((currentStep + 1) / (steps.length == 0 ? 1 : steps.length)) * 100
-            }
+            value={((currentStep + 1) / (steps.length == 0 ? 1 : steps.length)) * 100}
             className="grow"
           />
           <Button
@@ -438,11 +415,7 @@ export default function Home() {
                     ((isCorner && rawPuzzle[face].corners[edge] !== null) ||
                       rawPuzzle[face].edges[edge] !== null)
                   ) {
-                    setContinuedCameraCalibrationCoordinates([
-                      face,
-                      edge,
-                      !!isCorner,
-                    ])
+                    setContinuedCameraCalibrationCoordinates([face, edge, !!isCorner])
                     setContinuedCameraCalibrationDialogOpen(true)
                   }
                   break
@@ -456,10 +429,7 @@ export default function Home() {
           <RotateFace index={turn?.face ?? -1}>
             <Turning turningRef={turningRef}>
               {animateFace && (
-                <EdgedFace
-                  face={animateFace}
-                  arrowDirection={turn?.direction}
-                />
+                <EdgedFace face={animateFace} arrowDirection={turn?.direction} />
               )}
             </Turning>
           </RotateFace>
@@ -496,14 +466,7 @@ export default function Home() {
               viewBox="-1.5 -1.5 3 3"
               vectorEffect="non-scaling-stroke"
             >
-              <line
-                x1={0}
-                y1={0}
-                x2={0}
-                y2={-1}
-                stroke="black"
-                strokeWidth={0.02}
-              />
+              <line x1={0} y1={0} x2={0} y2={-1} stroke="black" strokeWidth={0.02} />
               <line
                 x1={0}
                 y1={0}
@@ -605,9 +568,7 @@ export default function Home() {
                 <CardHeader>
                   <CardTitle>
                     {index + 1}. Turn {PuzzleColorToString[step.face]} face{" "}
-                    {step.direction == ANTICLOCKWISE
-                      ? "ANTICLOCKWISE"
-                      : "CLOCKWISE"}{" "}
+                    {step.direction == ANTICLOCKWISE ? "ANTICLOCKWISE" : "CLOCKWISE"}{" "}
                     {step.times === 2 ? "TWICE" : ""}
                   </CardTitle>
                 </CardHeader>
@@ -615,9 +576,7 @@ export default function Home() {
                   {/* draw a regular pentagon of the color */}
                   <div className="flex flex-row items-center justify-center gap-10">
                     <div
-                      className={cn(
-                        "relative flex items-center justify-center text-black",
-                      )}
+                      className={cn("relative flex items-center justify-center text-black")}
                     >
                       <PentagonIcon
                         className="h-16 w-16"
@@ -646,8 +605,7 @@ export default function Home() {
                   <CardTitle>Invalid Puzzle</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  The current puzzle state is invalid. Please check the colors
-                  and try again.
+                  The current puzzle state is invalid. Please check the colors and try again.
                 </CardContent>
               </Card>
             )}
@@ -668,13 +626,7 @@ export default function Home() {
             )
             setRawPuzzle(newRawPuzzle)
             puzzle.redraw()
-            animateFocusCorner(
-              camera,
-              orbitPosition,
-              controls,
-              radius,
-              focusCorner,
-            )
+            animateFocusCorner(camera, orbitPosition, controls, radius, focusCorner)
             // } catch (e) {
             //   alert("Error applying image:" + e.toString())
             // }

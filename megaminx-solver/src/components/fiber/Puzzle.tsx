@@ -10,10 +10,7 @@ import type { PerspectiveCamera as PerspectiveCameraImpl } from "three"
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import { Clip, ClippingStandardMaterial } from "~/components/fiber/Clipping"
 import { group } from "~/components/fiber/TweenGroup"
-import {
-  animateFocus,
-  CameraOrbitPosition,
-} from "~/components/fiber/TweenOrbitControls"
+import { animateFocus, CameraOrbitPosition } from "~/components/fiber/TweenOrbitControls"
 import {
   PuzzleEdgedFace,
   Puzzle,
@@ -160,14 +157,11 @@ function AnticlockwiseArrowShape() {
   return shape
 }
 
-const anticlockwiseArrowGeometry = new ExtrudeGeometry(
-  [AnticlockwiseArrowShape()],
-  {
-    bevelEnabled: false,
-    // depth: ARROW_THICKNESS,
-    depth: 0.2,
-  },
-)
+const anticlockwiseArrowGeometry = new ExtrudeGeometry([AnticlockwiseArrowShape()], {
+  bevelEnabled: false,
+  // depth: ARROW_THICKNESS,
+  depth: 0.2,
+})
 
 function ClockwiseArrowShape() {
   const shape = new Shape()
@@ -216,13 +210,10 @@ function AnticlockwiseArcArrowShape() {
   return shape
 }
 
-const anticlockwiseArcArrowGeometry = new ExtrudeGeometry(
-  [AnticlockwiseArcArrowShape()],
-  {
-    bevelEnabled: false,
-    depth: 0.2,
-  },
-)
+const anticlockwiseArcArrowGeometry = new ExtrudeGeometry([AnticlockwiseArcArrowShape()], {
+  bevelEnabled: false,
+  depth: 0.2,
+})
 
 function ClockwiseArcArrowShape() {
   const shape = new Shape()
@@ -236,13 +227,10 @@ function ClockwiseArcArrowShape() {
   return shape
 }
 
-const clockwiseArcArrowGeometry = new ExtrudeGeometry(
-  [ClockwiseArcArrowShape()],
-  {
-    bevelEnabled: false,
-    depth: 0.2,
-  },
-)
+const clockwiseArcArrowGeometry = new ExtrudeGeometry([ClockwiseArcArrowShape()], {
+  bevelEnabled: false,
+  depth: 0.2,
+})
 
 function ArcArrow({
   direction,
@@ -254,9 +242,7 @@ function ArcArrow({
   return (
     <>
       <mesh
-        geometry={
-          direction ? anticlockwiseArcArrowGeometry : clockwiseArcArrowGeometry
-        }
+        geometry={direction ? anticlockwiseArcArrowGeometry : clockwiseArcArrowGeometry}
         {...props}
       >
         <meshStandardMaterial color={theme == "dark" ? "#fff" : "#000"} />
@@ -367,35 +353,25 @@ export function StaticPuzzle({
         onPointerDown={(edge, isCorner) => onPointerDown?.(0, edge, isCorner)}
       />
       {puzzle.faces.slice(1, 6).map((face, i) => (
-        <group
-          key={i}
-          rotation={[0, dihedral_angle, ((i * 4 - 1) * Math.PI) / 10, "ZYX"]}
-        >
+        <group key={i} rotation={[0, dihedral_angle, ((i * 4 - 1) * Math.PI) / 10, "ZYX"]}>
           <Face
             // index={i + 1}
             face={face}
             position={[0, 0, r]}
             rotation={[0, 0, -Math.PI / 10]}
-            onPointerDown={(edge, isCorner) =>
-              onPointerDown?.(i + 1, edge, isCorner)
-            }
+            onPointerDown={(edge, isCorner) => onPointerDown?.(i + 1, edge, isCorner)}
           />
         </group>
       ))}
       <group rotation={[0, Math.PI, Math.PI / 5]}>
         {puzzle.faces.slice(6, 11).map((face, i) => (
-          <group
-            key={i}
-            rotation={[0, dihedral_angle, ((-i * 4 + 7) * Math.PI) / 10, "ZYX"]}
-          >
+          <group key={i} rotation={[0, dihedral_angle, ((-i * 4 + 7) * Math.PI) / 10, "ZYX"]}>
             <Face
               // index={i + 6}
               face={face}
               position={[0, 0, r]}
               rotation={[0, 0, -Math.PI / 10]}
-              onPointerDown={(edge, isCorner) =>
-                onPointerDown?.(i + 6, edge, isCorner)
-              }
+              onPointerDown={(edge, isCorner) => onPointerDown?.(i + 6, edge, isCorner)}
             />
           </group>
         ))}
@@ -404,9 +380,7 @@ export function StaticPuzzle({
           face={puzzle.faces[11]}
           position={[0, 0, r]}
           rotation={[0, 0, -(2 * Math.PI) / 5]}
-          onPointerDown={(edge, isCorner) =>
-            onPointerDown?.(11, edge, isCorner)
-          }
+          onPointerDown={(edge, isCorner) => onPointerDown?.(11, edge, isCorner)}
         />
       </group>
     </Clip>
@@ -424,9 +398,7 @@ export function EdgedFace({
     <>
       <group position={[0, 0, 4.6]} rotation={[0, 0, (4 * Math.PI) / 5]}>
         <Face face={face.face} />
-        {arrowDirection !== undefined && (
-          <ArcArrow direction={arrowDirection} />
-        )}
+        {arrowDirection !== undefined && <ArcArrow direction={arrowDirection} />}
       </group>
       {face.edges.map((edge, i) => (
         <group key={i} rotation={[0, 0, ((i * 4 - 1) * Math.PI) / 10]}>
@@ -505,10 +477,7 @@ export const animateTurn = (ref: RefObject<Group>, turn: Turn) =>
         {
           x: 0,
           y: 0,
-          z:
-            turn.direction == ANTICLOCKWISE
-              ? (2 * Math.PI) / 5
-              : -(2 * Math.PI) / 5,
+          z: turn.direction == ANTICLOCKWISE ? (2 * Math.PI) / 5 : -(2 * Math.PI) / 5,
         },
         500,
       )
@@ -517,13 +486,7 @@ export const animateTurn = (ref: RefObject<Group>, turn: Turn) =>
       .start()
   })
 
-export function RotateFace({
-  children,
-  index,
-}: {
-  children: ReactNode
-  index: number
-}) {
+export function RotateFace({ children, index }: { children: ReactNode; index: number }) {
   // everything has the same number of groups, to ensure that when rerendering,
   // the same objects are just reused.
   if (index == 0) {
@@ -688,12 +651,7 @@ export const animateFocusCorner = async (
   radius: number,
   corner: [number, number],
 ) => {
-  await animateFocus(
-    camera,
-    position,
-    controls,
-    CornerRotations[corner[0]][corner[1]],
-  )
+  await animateFocus(camera, position, controls, CornerRotations[corner[0]][corner[1]])
 }
 
 export const FaceRotations: { theta: number; phi: number }[] = [

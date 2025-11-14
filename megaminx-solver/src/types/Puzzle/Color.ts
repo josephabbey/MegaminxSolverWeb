@@ -20,10 +20,7 @@ const PuzzleColor_ = {
 } as const
 
 // Warn when using an integer not from the enum as a value
-export const PuzzleColor = PuzzleColor_ as Rebrand<
-  typeof PuzzleColor_,
-  "PuzzleColor"
->
+export const PuzzleColor = PuzzleColor_ as Rebrand<typeof PuzzleColor_, "PuzzleColor">
 
 export type PuzzleColor = (typeof PuzzleColor)[keyof typeof PuzzleColor] & {}
 
@@ -45,10 +42,7 @@ export const KnownPuzzleColors = [
 ] as const
 
 /** Approximate one color to the nearest calibrated color. */
-export function approximateColor(
-  cameraCalibration: CameraCalibration,
-  color: Color,
-) {
+export function approximateColor(cameraCalibration: CameraCalibration, color: Color) {
   // console.log(
   //   `%c${color.toString()} ${color.coords}`,
   //   `color: ${color.toString()}`,
@@ -69,11 +63,7 @@ export function approximateColor(
   return minP!
 }
 
-function delta(
-  cameraCalibration: CameraCalibration,
-  color: Color,
-  puzzleColor: PuzzleColor,
-) {
+function delta(cameraCalibration: CameraCalibration, color: Color, puzzleColor: PuzzleColor) {
   if (cameraCalibration[puzzleColor].length === 0) return null
   let sum = 0
   for (const c of cameraCalibration[puzzleColor]) {
@@ -86,11 +76,7 @@ function delta(
 const triangles: (readonly [PuzzleColor, PuzzleColor, PuzzleColor])[] = []
 
 for (let i = 1; i < 6; i++) {
-  triangles.push([
-    AdjacentEdges[i][1][0] as PuzzleColor,
-    PuzzleColor.WHITE,
-    i as PuzzleColor,
-  ])
+  triangles.push([AdjacentEdges[i][1][0] as PuzzleColor, PuzzleColor.WHITE, i as PuzzleColor])
   triangles.push([
     AdjacentEdges[i][2][0] as PuzzleColor,
     AdjacentEdges[i][1][0] as PuzzleColor,
@@ -98,11 +84,7 @@ for (let i = 1; i < 6; i++) {
   ])
 }
 for (let i = 6; i < 11; i++) {
-  triangles.push([
-    AdjacentEdges[i][1][0] as PuzzleColor,
-    PuzzleColor.GREY,
-    i as PuzzleColor,
-  ])
+  triangles.push([AdjacentEdges[i][1][0] as PuzzleColor, PuzzleColor.GREY, i as PuzzleColor])
   triangles.push([
     AdjacentEdges[i][2][0] as PuzzleColor,
     AdjacentEdges[i][1][0] as PuzzleColor,
@@ -135,28 +117,19 @@ export function approximateTriangleColors(
     )
       continue
     // now we can guarantee no nulls
-    let d =
-      colorsD[0][triangle[0]]! *
-      colorsD[1][triangle[1]]! *
-      colorsD[2][triangle[2]]!
+    let d = colorsD[0][triangle[0]]! * colorsD[1][triangle[1]]! * colorsD[2][triangle[2]]!
     // console.log(d)
     if (d < minD) {
       min = [triangle[0], triangle[1], triangle[2]]
       minD = d
     }
-    d =
-      colorsD[0][triangle[2]]! *
-      colorsD[1][triangle[0]]! *
-      colorsD[2][triangle[1]]!
+    d = colorsD[0][triangle[2]]! * colorsD[1][triangle[0]]! * colorsD[2][triangle[1]]!
     // console.log(d)
     if (d < minD) {
       min = [triangle[2], triangle[0], triangle[1]]
       minD = d
     }
-    d =
-      colorsD[0][triangle[1]]! *
-      colorsD[1][triangle[2]]! *
-      colorsD[2][triangle[0]]!
+    d = colorsD[0][triangle[1]]! * colorsD[1][triangle[2]]! * colorsD[2][triangle[0]]!
     // console.log(d)
     if (d < minD) {
       min = [triangle[1], triangle[2], triangle[0]]

@@ -81,16 +81,12 @@ function testGroup4(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.PINK].edges[2]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].edges[2]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].edges[2]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[2]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[2]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].edges[3]).toBe(PuzzleColor.BEIGE)
   expect(puzzle.faces[PuzzleColor.PINK].edges[3]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].edges[3]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].edges[3]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[3]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[3]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].edges[3]).toBe(PuzzleColor.BEIGE)
 }
 
@@ -100,17 +96,13 @@ function testGroup5(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.PINK].corners[2]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].corners[2]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].corners[2]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[2]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[2]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].corners[2]).toBe(PuzzleColor.BEIGE)
 
   expect(puzzle.faces[PuzzleColor.PINK].corners[4]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].corners[4]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].corners[4]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[4]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[4]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].corners[4]).toBe(PuzzleColor.BEIGE)
 }
 
@@ -120,17 +112,13 @@ function testGroup6(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.PINK].edges[1]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].edges[1]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].edges[1]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[1]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[1]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].edges[1]).toBe(PuzzleColor.BEIGE)
 
   expect(puzzle.faces[PuzzleColor.PINK].edges[4]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].edges[4]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].edges[4]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[4]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[4]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].edges[4]).toBe(PuzzleColor.BEIGE)
 }
 
@@ -150,9 +138,7 @@ function testGroup8(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.PINK].edges[0]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].edges[0]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].edges[0]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[0]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].edges[0]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].edges[0]).toBe(PuzzleColor.BEIGE)
 }
 
@@ -218,9 +204,7 @@ function testGroup10(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.PINK].corners[0]).toBe(PuzzleColor.PINK)
   expect(puzzle.faces[PuzzleColor.ORANGE].corners[0]).toBe(PuzzleColor.ORANGE)
   expect(puzzle.faces[PuzzleColor.LIME].corners[0]).toBe(PuzzleColor.LIME)
-  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[0]).toBe(
-    PuzzleColor.LIGHTBLUE,
-  )
+  expect(puzzle.faces[PuzzleColor.LIGHTBLUE].corners[0]).toBe(PuzzleColor.LIGHTBLUE)
   expect(puzzle.faces[PuzzleColor.BEIGE].corners[0]).toBe(PuzzleColor.BEIGE)
 }
 
