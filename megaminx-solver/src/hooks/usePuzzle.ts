@@ -2,7 +2,9 @@
 
 import { invalidate } from "@react-three/fiber"
 import { useLocalStorage } from "usehooks-ts"
-import { Puzzle, PuzzleColor, Turn } from "~/types/Puzzle"
+import { Puzzle } from "~/types/Puzzle"
+import { PuzzleColor } from "~/types/Puzzle/Color"
+import { Turn } from "~/types/Turn"
 
 export interface PuzzleHook {
   state: Puzzle

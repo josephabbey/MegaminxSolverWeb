@@ -46,19 +46,16 @@ import { applyImage } from "~/lib/applyImage"
 import { cn } from "~/lib/utils"
 import { CameraCalibration } from "~/types/CameraCalibration"
 import { Mode } from "~/types/Layouts"
+import { Puzzle, PuzzleEdgedFace, PuzzleFace } from "~/types/Puzzle"
 import {
-  ANTICLOCKWISE,
-  CLOCKWISE,
-  Puzzle,
   PuzzleColor,
   PuzzleColorToHex,
   PuzzleColorToString,
-  PuzzleEdgedFace,
-  reverse,
-  Turn,
   KnownPuzzleColor,
-  PuzzleFace,
-} from "~/types/Puzzle"
+} from "~/types/Puzzle/Color"
+import { SolvingPuzzle } from "~/types/SolvingPuzzle"
+import { TrackingPuzzle } from "~/types/TrackingPuzzle"
+import { ANTICLOCKWISE, CLOCKWISE, reverse, Turn } from "~/types/Turn"
 
 export default function Home() {
   const controls = useRef<OrbitControlsImpl>(null!)
@@ -107,13 +104,7 @@ export default function Home() {
     }
     setIsAnimating(true)
     // if (!DEBUG)
-    await animateFocusFace(
-      camera,
-      orbitPosition,
-      controls,
-      radius,
-      singleTurn.face as PuzzleColor,
-    )
+    await animateFocusFace(camera, orbitPosition, controls, singleTurn.face as PuzzleColor)
     for (let i = 0; i < (turn.times ?? 1); i++) {
       setAnimateFace(puzzle.state.getEdgedFace(singleTurn.face))
       setTurn(singleTurn)
@@ -161,9 +152,10 @@ export default function Home() {
   })
 
   const solve = useCallback(() => {
-    const p = puzzle.state.copy().getTrackingPuzzle()
+    const trackingPuzzle = TrackingPuzzle.from(puzzle.state.copy())
+    const solvingPuzzle = SolvingPuzzle.from(trackingPuzzle)
     try {
-      p.solve()
+      solvingPuzzle.solve()
     } catch (e) {
       console.error("Error solving puzzle:", e)
       setSteps([])
@@ -174,7 +166,7 @@ export default function Home() {
     // if (DEBUG)
     // setSteps(p.turns)
     // else
-    setSteps(p.getOptimisedTurns())
+    setSteps(trackingPuzzle.getOptimisedTurns())
     setCurrentStep(-1)
   }, [puzzle.state, setCurrentStep, setSteps, setIsInvalid])
 
@@ -229,7 +221,7 @@ export default function Home() {
       const [focusCorner, newRawPuzzle] = applyImage(cameraCalibration, image, puzzle.state)
       setRawPuzzle(newRawPuzzle)
       puzzle.redraw()
-      animateFocusCorner(camera, orbitPosition, controls, radius, focusCorner)
+      animateFocusCorner(camera, orbitPosition, controls, focusCorner)
     }
   }
 
@@ -626,7 +618,7 @@ export default function Home() {
             )
             setRawPuzzle(newRawPuzzle)
             puzzle.redraw()
-            animateFocusCorner(camera, orbitPosition, controls, radius, focusCorner)
+            animateFocusCorner(camera, orbitPosition, controls, focusCorner)
             // } catch (e) {
             //   alert("Error applying image:" + e.toString())
             // }

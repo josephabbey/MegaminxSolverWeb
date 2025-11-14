@@ -11,16 +11,11 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import { Clip, ClippingStandardMaterial } from "~/components/fiber/Clipping"
 import { group } from "~/components/fiber/TweenGroup"
 import { animateFocus, CameraOrbitPosition } from "~/components/fiber/TweenOrbitControls"
-import {
-  PuzzleEdgedFace,
-  Puzzle,
-  PuzzleColor,
-  PuzzleColorToHex,
-  PuzzleFace,
-  Turn,
-  ANTICLOCKWISE,
-  Anticlockwise,
-} from "~/types/Puzzle"
+import { CornerRotations } from "~/constants/CornerRotations"
+import { FaceRotations } from "~/constants/FaceRotations"
+import { PuzzleEdgedFace, Puzzle, PuzzleFace } from "~/types/Puzzle"
+import { PuzzleColor, PuzzleColorToHex } from "~/types/Puzzle/Color"
+import { Turn, ANTICLOCKWISE, Anticlockwise } from "~/types/Turn"
 
 // export const DEBUG = false
 
@@ -545,135 +540,19 @@ export function RotateFace({ children, index }: { children: ReactNode; index: nu
   )
 }
 
-export const CornerRotations: { theta: number; phi: number }[][] = [
-  [
-    // 0
-    { theta: 1.1368681135037233, phi: 2.087971428401855 }, // 0
-    { theta: 0.9307790085711773, phi: 1.3792306061504622 }, // 1
-    { theta: Math.PI / 2, phi: 0.9117566552844307 }, // 2
-    { theta: 2.207523434547964, phi: 1.3792281253785914 }, // 3
-    { theta: 2.0014339746345944, phi: 2.092997989975775 }, // 4
-  ],
-  [
-    // 1
-    { theta: 0.9307790085711773, phi: 1.3792306061504622 }, // 0
-    { theta: 1.1368681135037233, phi: 2.087971428401855 }, // 1
-    { theta: 0.311842936253576, phi: 2.4802047265182576 }, // 2
-    { theta: -0.2000453826701802, phi: 1.8849555921538759 }, // 3
-    { theta: 0.196904138739273, phi: 1.2585909694138833 }, // 4
-  ],
-  [
-    // 2
-    { theta: Math.PI / 2, phi: 0.9117566552844307 }, // 0
-    { theta: 0.9307790085711773, phi: 1.3792306061504622 }, // 1
-    { theta: 0.196904138739273, phi: 1.2585909694138833 }, // 2
-    { theta: -Math.PI / 10, phi: 0.6484257237448598 }, // 3
-    { theta: Math.PI / 2, phi: 0.19100901017221225 }, // 4
-  ],
-  [
-    // 3
-    { theta: 2.207523434547964, phi: 1.3792281253785914 }, // 0
-    { theta: Math.PI / 2, phi: 0.9117566552844307 }, // 1
-    { theta: Math.PI / 2, phi: 0.19100901017221225 }, // 2
-    { theta: -2.8240508022072595, phi: 0.6570034248322956 }, // 3
-    { theta: 2.9380174496371727, phi: 1.2705579905236921 }, // 4
-  ],
-  [
-    // 4
-    { theta: 2.0014339746345944, phi: 2.092997989975775 }, // 0
-    { theta: 2.207523434547964, phi: 1.3792281253785914 }, // 1
-    { theta: 2.9380174496371727, phi: 1.2705579905236921 }, // 2
-    { theta: -2.949715062850703, phi: 1.8768564036139401 }, // 3
-    { theta: 2.8311360656135847, phi: 2.4831388576328624 }, // 4
-  ],
-  [
-    // 5
-    { theta: 1.1368681135037233, phi: 2.087971428401855 }, // 0
-    { theta: 2.0014339746345944, phi: 2.092997989975775 }, // 1
-    { theta: 2.8311360656135847, phi: 2.4831388576328624 }, // 2
-    { theta: -Math.PI / 2, phi: 2.950929661941799 }, // 3
-    { theta: 0.311842936253576, phi: 2.4802047265182576 }, // 4
-  ],
-  [
-    // 6
-    { theta: -0.9340692165122766, phi: 1.7612457939751613 }, // 0
-    { theta: -1.1401576947450245, phi: 1.0474759430561635 }, // 1
-    { theta: -Math.PI / 10, phi: 0.6484257237448598 }, // 2
-    { theta: 0.196904138739273, phi: 1.2585909694138833 }, // 3
-    { theta: -0.2000453826701802, phi: 1.8849555921538759 }, // 4
-  ],
-  [
-    // 7
-    { theta: -1.1401576947450245, phi: 1.0474759430561635 }, // 0
-    { theta: -1.9996974446173132, phi: 1.0474759431047957 }, // 1
-    { theta: -2.8240508022072595, phi: 0.6570034248322956 }, // 2
-    { theta: Math.PI / 2, phi: 0.19100901017221225 }, // 3
-    { theta: -Math.PI / 10, phi: 0.6484257237448598 }, // 4
-  ],
-  [
-    // 8
-    { theta: -1.9996974446173132, phi: 1.0474759431047957 }, // 0
-    { theta: -2.2108124709311676, phi: 1.7612457939751638 }, // 1
-    { theta: -2.949715062850703, phi: 1.8768564036139401 }, // 2
-    { theta: 2.9380174496371727, phi: 1.2705579905236921 }, // 3
-    { theta: -2.8240508022072595, phi: 0.6570034248322956 }, // 4
-  ],
-  [
-    // 9
-    { theta: -2.2108124709311676, phi: 1.7612457939751638 }, // 0
-    { theta: -Math.PI / 2, phi: 2.2337405940979553 }, // 1
-    { theta: -Math.PI / 2, phi: 2.950929661941799 }, // 2
-    { theta: 2.8311360656135847, phi: 2.4831388576328624 }, // 3
-    { theta: -2.949715062850703, phi: 1.8768564036139401 }, // 4
-  ],
-  [
-    // 10
-    { theta: -Math.PI / 2, phi: 2.2337405940979553 }, // 0
-    { theta: -0.9340692165122766, phi: 1.7612457939751613 }, // 1
-    { theta: -0.2000453826701802, phi: 1.8849555921538759 }, // 2
-    { theta: 0.311842936253576, phi: 2.4802047265182576 }, // 3
-    { theta: -Math.PI / 2, phi: 2.950929661941799 }, // 4
-  ],
-  [
-    // 11
-    { theta: -1.1401576947450245, phi: 1.0474759430561635 }, // 0
-    { theta: -0.9340692165122766, phi: 1.7612457939751613 }, // 1
-    { theta: -Math.PI / 2, phi: 2.2337405940979553 }, // 2
-    { theta: -2.2108124709311676, phi: 1.7612457939751638 }, // 3
-    { theta: -1.9996974446173132, phi: 1.0474759431047957 }, // 4
-  ],
-]
-
 export const animateFocusCorner = async (
   camera: React.RefObject<PerspectiveCameraImpl>,
   position: React.RefObject<CameraOrbitPosition>,
   controls: React.RefObject<OrbitControlsImpl>,
-  radius: number,
   corner: [number, number],
 ) => {
   await animateFocus(camera, position, controls, CornerRotations[corner[0]][corner[1]])
 }
 
-export const FaceRotations: { theta: number; phi: number }[] = [
-  { theta: Math.PI / 2, phi: Math.PI / 2 },
-  { theta: 0.5152079850122258, phi: 1.7869302992126344 },
-  { theta: 0.7062300953415541, phi: 0.7363892262075004 },
-  { theta: 2.4353652238983745, phi: 0.6810992066371103 },
-  { theta: 2.6384677805726895, phi: 1.772739370210756 },
-  { theta: 1.600951371377128, phi: 2.5508895665750098 },
-  { theta: -0.4850353445113429, phi: 1.245563380300545 },
-  { theta: -1.5758072016770062, phi: 0.4108823536618611 },
-  { theta: -2.666581562790407, phi: 1.255170536926447 },
-  { theta: -2.445338058869438, phi: 2.355847161700549 },
-  { theta: -0.7309869772052799, phi: 2.3302468858035112 },
-  { theta: -Math.PI / 2, phi: Math.PI / 2 },
-]
-
 export const animateFocusFace = async (
   camera: React.RefObject<PerspectiveCameraImpl>,
   position: React.RefObject<CameraOrbitPosition>,
   controls: React.RefObject<OrbitControlsImpl>,
-  radius: number,
   face: PuzzleColor,
 ) => {
   await animateFocus(camera, position, controls, FaceRotations[face])

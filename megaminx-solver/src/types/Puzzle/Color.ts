@@ -1,6 +1,6 @@
 import { CameraCalibration } from "../CameraCalibration"
 import Color from "colorjs.io"
-import { AdjacentEdges } from "~/types/Puzzle/AdjacentEdges"
+import { AdjacentEdges } from "~/constants/AdjacentEdges"
 import { Rebrand } from "~/types/Utils"
 
 const PuzzleColor_ = {

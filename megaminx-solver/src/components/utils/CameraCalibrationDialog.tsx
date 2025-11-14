@@ -10,7 +10,7 @@ import { useState } from "react"
 import { ImageColorPicker } from "react-image-color-picker"
 import { useMediaQuery } from "usehooks-ts"
 import { CameraCalibration } from "~/types/CameraCalibration"
-import { KnownPuzzleColor, PuzzleColor } from "~/types/Puzzle"
+import { KnownPuzzleColor, PuzzleColor } from "~/types/Puzzle/Color"
 
 export default function CameraCalibrationDialog({
   open,

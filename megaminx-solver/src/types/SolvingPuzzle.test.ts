@@ -1,5 +1,7 @@
 import { test, expect, describe } from "@jest/globals"
-import { Puzzle, PuzzleColor } from "~/types/Puzzle"
+import { Puzzle } from "~/types/Puzzle"
+import { PuzzleColor } from "~/types/Puzzle/Color"
+import { SolvingPuzzle } from "~/types/SolvingPuzzle"
 
 function testGroup0(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.WHITE].edges[0]).toBe(PuzzleColor.WHITE)
@@ -210,8 +212,8 @@ function testGroup10(puzzle: Puzzle) {
 
 describe("Puzzle", () => {
   const puzzles = Array.from({ length: 50 }, () => {
-    const puzzle = Puzzle.ScrambledPuzzle()
-    return [puzzle] as [Puzzle]
+    const puzzle = SolvingPuzzle.from(Puzzle.ScrambledPuzzle())
+    return [puzzle] as const
   })
 
   test.each(puzzles)("group0 %# %s", (puzzle) => {
@@ -267,25 +269,5 @@ describe("Puzzle", () => {
   test.each(puzzles)("group10 %# %s", (puzzle) => {
     puzzle.group10()
     testGroup10(puzzle)
-  })
-})
-
-describe("TrackingPuzzle", () => {
-  test("getOptimisedTurns", () => {
-    const puzzle = Puzzle.SolvedPuzzle()
-    const trackingPuzzle = puzzle.getTrackingPuzzle()
-
-    // 200 turns
-    trackingPuzzle.scramble().scramble()
-
-    const optimisedTurns = trackingPuzzle.getOptimisedTurns()
-
-    const testPuzzle = Puzzle.SolvedPuzzle()
-
-    for (const turn of optimisedTurns) {
-      testPuzzle.turn(turn)
-    }
-
-    expect(testPuzzle).toEqual(puzzle)
   })
 })

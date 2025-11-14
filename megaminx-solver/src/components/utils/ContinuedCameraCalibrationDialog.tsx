@@ -9,7 +9,8 @@ import { Check } from "lucide-react"
 import { useMediaQuery } from "usehooks-ts"
 import { PuzzleHook } from "~/hooks/usePuzzle"
 import { cn } from "~/lib/utils"
-import { PuzzleColor, PuzzleFace } from "~/types/Puzzle"
+import { PuzzleFace } from "~/types/Puzzle"
+import { PuzzleColor } from "~/types/Puzzle/Color"
 
 export default function ContinuedCameraCalibrationDialog({
   open,
