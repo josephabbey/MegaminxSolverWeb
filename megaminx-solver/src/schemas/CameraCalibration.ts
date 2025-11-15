@@ -1,5 +1,5 @@
-import Color from "../../node_modules/colorjs.io/types/src/color"
 import { type } from "arktype"
+import Color from "colorjs.io"
 
 export const CameraCalibrationSchema = type({
   spaceId: "string",
