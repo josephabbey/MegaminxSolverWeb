@@ -52,7 +52,7 @@ import {
   PuzzleColorToHex,
   PuzzleColorToString,
   KnownPuzzleColor,
-} from "~/types/Puzzle/Color"
+} from "~/types/PuzzleColor"
 import { SolvingPuzzle } from "~/types/SolvingPuzzle"
 import { TrackingPuzzle } from "~/types/TrackingPuzzle"
 import { ANTICLOCKWISE, CLOCKWISE, reverse, Turn } from "~/types/Turn"

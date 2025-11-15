@@ -3,7 +3,7 @@
 import Color from "colorjs.io"
 import { useLocalStorage } from "usehooks-ts"
 import { CameraCalibration } from "~/types/CameraCalibration"
-import { PuzzleColor } from "~/types/Puzzle/Color"
+import { PuzzleColor } from "~/types/PuzzleColor"
 
 type CameraCalibrationHook = [
   CameraCalibration,

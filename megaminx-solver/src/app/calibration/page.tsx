@@ -1,7 +1,7 @@
 "use client"
 
 import { useCameraCalibration } from "~/hooks/useCameraCalibration"
-import { KnownPuzzleColors, PuzzleColorToHex, PuzzleColorToString } from "~/types/Puzzle/Color"
+import { KnownPuzzleColors, PuzzleColorToHex, PuzzleColorToString } from "~/types/PuzzleColor"
 
 export default function Calibration() {
   const [cameraCalibration, , , , removeColor] = useCameraCalibration()

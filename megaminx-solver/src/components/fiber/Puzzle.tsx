@@ -14,7 +14,7 @@ import { animateFocus, CameraOrbitPosition } from "~/components/fiber/TweenOrbit
 import { CornerRotations } from "~/constants/CornerRotations"
 import { FaceRotations } from "~/constants/FaceRotations"
 import { PuzzleEdgedFace, Puzzle, PuzzleFace } from "~/types/Puzzle"
-import { PuzzleColor, PuzzleColorToHex } from "~/types/Puzzle/Color"
+import { PuzzleColor, PuzzleColorToHex } from "~/types/PuzzleColor"
 import { Turn, ANTICLOCKWISE, Anticlockwise } from "~/types/Turn"
 
 // export const DEBUG = false

@@ -1,6 +1,6 @@
 import { test, expect, describe } from "@jest/globals"
 import { Puzzle } from "~/types/Puzzle"
-import { PuzzleColor } from "~/types/Puzzle/Color"
+import { PuzzleColor } from "~/types/PuzzleColor"
 import { SolvingPuzzle } from "~/types/SolvingPuzzle"
 
 function testGroup0(puzzle: Puzzle) {

@@ -2,7 +2,7 @@ import { type } from "arktype"
 import assert from "assert"
 import { AdjacentEdges } from "~/constants/AdjacentEdges"
 import { PuzzleSchema } from "~/schemas/Puzzle"
-import { PuzzleColor } from "~/types/Puzzle/Color"
+import { PuzzleColor } from "~/types/PuzzleColor"
 import { Anticlockwise, ANTICLOCKWISE, CLOCKWISE, Turn } from "~/types/Turn"
 
 /**

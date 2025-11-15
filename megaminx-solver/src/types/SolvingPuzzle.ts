@@ -1,6 +1,6 @@
 import { AdjacentEdges } from "~/constants/AdjacentEdges"
 import { Puzzle, rotateEdgeIndex } from "~/types/Puzzle"
-import { KnownPuzzleColor, PuzzleColor } from "~/types/Puzzle/Color"
+import { KnownPuzzleColor, PuzzleColor } from "~/types/PuzzleColor"
 import { ANTICLOCKWISE, CLOCKWISE } from "~/types/Turn"
 
 export class SolvingPuzzle extends Puzzle {

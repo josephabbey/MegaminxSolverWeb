@@ -10,7 +10,7 @@ import { useMediaQuery } from "usehooks-ts"
 import { PuzzleHook } from "~/hooks/usePuzzle"
 import { cn } from "~/lib/utils"
 import { PuzzleFace } from "~/types/Puzzle"
-import { PuzzleColor } from "~/types/Puzzle/Color"
+import { PuzzleColor } from "~/types/PuzzleColor"
 
 export default function ContinuedCameraCalibrationDialog({
   open,

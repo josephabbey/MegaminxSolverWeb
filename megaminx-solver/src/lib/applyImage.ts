@@ -1,15 +1,15 @@
 import except from "./except"
 import Color from "colorjs.io"
 import { AdjacentEdges } from "~/constants/AdjacentEdges"
-import { CameraCalibration } from "~/types/CameraCalibration"
-import { Puzzle, PuzzleFace } from "~/types/Puzzle"
 import {
   approximateColor,
   approximateEdgeColors,
   approximateTriangleColors,
   approximateTwoTriangleColors,
-  PuzzleColor,
-} from "~/types/Puzzle/Color"
+} from "~/lib/approximateColor"
+import { CameraCalibration } from "~/types/CameraCalibration"
+import { Puzzle, PuzzleFace } from "~/types/Puzzle"
+import { PuzzleColor } from "~/types/PuzzleColor"
 
 export function applyImage(
   calibration: CameraCalibration,

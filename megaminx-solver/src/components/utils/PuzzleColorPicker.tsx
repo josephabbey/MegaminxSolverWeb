@@ -5,7 +5,7 @@ import {
   KnownPuzzleColors,
   PuzzleColor,
   PuzzleColorToHex,
-} from "~/types/Puzzle/Color"
+} from "~/types/PuzzleColor"
 
 export function PuzzleColorPicker({
   selected,

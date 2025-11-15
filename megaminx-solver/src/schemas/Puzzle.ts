@@ -1,5 +1,5 @@
 import { type } from "arktype"
-import { PuzzleColor } from "~/types/Puzzle/Color"
+import { PuzzleColor } from "~/types/PuzzleColor"
 
 export const PuzzleSchema = type({
   faces: type({
