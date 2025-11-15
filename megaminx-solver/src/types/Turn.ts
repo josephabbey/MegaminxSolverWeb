@@ -17,8 +17,8 @@ export function reverse(turn: Turn): Turn {
 
 export type Anticlockwise = Brand<boolean, "Anticlockwise">
 
-export const ANTICLOCKWISE: Anticlockwise = true as Brand<true, "Anticlockwise">
-export const CLOCKWISE: Anticlockwise = false as Brand<false, "Anticlockwise">
+export const ANTICLOCKWISE = true as Brand<true, "Anticlockwise">
+export const CLOCKWISE = false as Brand<false, "Anticlockwise">
 
 export function flip(direction: Anticlockwise) {
   return !direction as Anticlockwise
