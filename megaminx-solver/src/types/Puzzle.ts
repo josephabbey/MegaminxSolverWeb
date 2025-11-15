@@ -153,407 +153,35 @@ export class Puzzle {
 
   static UnknownPuzzle() {
     return new Puzzle([
-      new PuzzleFace(
-        PuzzleColor.WHITE,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.RED,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.BLUE,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.YELLOW,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.PURPLE,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.GREEN,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.PINK,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.LIME,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.ORANGE,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.LIGHTBLUE,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.BEIGE,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.GREY,
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-        [
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-          PuzzleColor.UNKNOWN,
-        ],
-      ),
+      PuzzleFace.UnknownFace(PuzzleColor.WHITE),
+      PuzzleFace.UnknownFace(PuzzleColor.RED),
+      PuzzleFace.UnknownFace(PuzzleColor.BLUE),
+      PuzzleFace.UnknownFace(PuzzleColor.YELLOW),
+      PuzzleFace.UnknownFace(PuzzleColor.PURPLE),
+      PuzzleFace.UnknownFace(PuzzleColor.GREEN),
+      PuzzleFace.UnknownFace(PuzzleColor.PINK),
+      PuzzleFace.UnknownFace(PuzzleColor.LIME),
+      PuzzleFace.UnknownFace(PuzzleColor.ORANGE),
+      PuzzleFace.UnknownFace(PuzzleColor.LIGHTBLUE),
+      PuzzleFace.UnknownFace(PuzzleColor.BEIGE),
+      PuzzleFace.UnknownFace(PuzzleColor.GREY),
     ])
   }
 
   static SolvedPuzzle() {
     return new Puzzle([
-      new PuzzleFace(
-        PuzzleColor.WHITE,
-        [
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-        ],
-        [
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-          PuzzleColor.WHITE,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.RED,
-        [PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED],
-        [PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED, PuzzleColor.RED],
-      ),
-      new PuzzleFace(
-        PuzzleColor.BLUE,
-        [
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-        ],
-        [
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-          PuzzleColor.BLUE,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.YELLOW,
-        [
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-        ],
-        [
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-          PuzzleColor.YELLOW,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.PURPLE,
-        [
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-        ],
-        [
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-          PuzzleColor.PURPLE,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.GREEN,
-        [
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-        ],
-        [
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-          PuzzleColor.GREEN,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.PINK,
-        [
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-        ],
-        [
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-          PuzzleColor.PINK,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.LIME,
-        [
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-        ],
-        [
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-          PuzzleColor.LIME,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.ORANGE,
-        [
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-        ],
-        [
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-          PuzzleColor.ORANGE,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.LIGHTBLUE,
-        [
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-        ],
-        [
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-          PuzzleColor.LIGHTBLUE,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.BEIGE,
-        [
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-        ],
-        [
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-          PuzzleColor.BEIGE,
-        ],
-      ),
-      new PuzzleFace(
-        PuzzleColor.GREY,
-        [
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-        ],
-        [
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-          PuzzleColor.GREY,
-        ],
-      ),
+      PuzzleFace.FilledFace(PuzzleColor.WHITE),
+      PuzzleFace.FilledFace(PuzzleColor.RED),
+      PuzzleFace.FilledFace(PuzzleColor.BLUE),
+      PuzzleFace.FilledFace(PuzzleColor.YELLOW),
+      PuzzleFace.FilledFace(PuzzleColor.PURPLE),
+      PuzzleFace.FilledFace(PuzzleColor.GREEN),
+      PuzzleFace.FilledFace(PuzzleColor.PINK),
+      PuzzleFace.FilledFace(PuzzleColor.LIME),
+      PuzzleFace.FilledFace(PuzzleColor.ORANGE),
+      PuzzleFace.FilledFace(PuzzleColor.LIGHTBLUE),
+      PuzzleFace.FilledFace(PuzzleColor.BEIGE),
+      PuzzleFace.FilledFace(PuzzleColor.GREY),
     ])
   }
 
@@ -667,8 +295,10 @@ export class PuzzleFace<Color = PuzzleColor> {
     )
   }
 
-  static UnknownFace(): PuzzleFace {
-    return this.FilledFace<PuzzleColor>(PuzzleColor.UNKNOWN)
+  static UnknownFace(color: PuzzleColor): PuzzleFace {
+    const x = this.FilledFace<PuzzleColor>(PuzzleColor.UNKNOWN)
+    x.color = color
+    return x
   }
 }
 
