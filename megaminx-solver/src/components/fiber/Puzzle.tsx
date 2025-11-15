@@ -412,9 +412,11 @@ export const animateTurn = (ref: RefObject<Group>, turn: Turn) =>
         {
           x: 0,
           y: 0,
-          z: turn.direction == ANTICLOCKWISE ? (2 * Math.PI) / 5 : -(2 * Math.PI) / 5,
+          z:
+            (turn.direction == ANTICLOCKWISE ? (2 * Math.PI) / 5 : -(2 * Math.PI) / 5) *
+            (turn.times ?? 1),
         },
-        500,
+        500 * (turn.times ?? 1),
       )
       .easing(Easing.Sinusoidal.InOut)
       .onComplete(() => resolve())
