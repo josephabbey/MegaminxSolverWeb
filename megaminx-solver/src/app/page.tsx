@@ -19,9 +19,10 @@ import { Group } from "three"
 import { PerspectiveCamera as PerspectiveCameraImpl } from "three"
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import { useLocalStorage } from "usehooks-ts"
-import Scene, { AddToScene } from "~/components/dom/Scene"
+import Scene from "~/components/dom/Scene"
 import Common from "~/components/fiber/Common"
 import {
+  ClipFace,
   EdgedFace,
   RotateFace,
   StaticPuzzle,
@@ -149,10 +150,9 @@ export default function Home() {
   })
 
   const solve = useCallback(() => {
-    const trackingPuzzle = TrackingPuzzle.from(puzzle.state.copy())
-    const solvingPuzzle = SolvingPuzzle.from(trackingPuzzle)
+    const p = SolvingPuzzle.from(puzzle.state.copy())
     try {
-      solvingPuzzle.solve()
+      p.solve()
     } catch (e) {
       console.error("Error solving puzzle:", e)
       setSteps([])
@@ -160,8 +160,12 @@ export default function Home() {
       setIsInvalid(true)
       return
     }
-    setSteps(trackingPuzzle.getOptimisedTurns())
-    setCurrentStep(-1)
+    if (p.isSolved()) {
+      setSteps(p.getOptimisedTurns())
+      setCurrentStep(-1)
+    } else {
+      setIsInvalid(true)
+    }
   }, [puzzle.state, setCurrentStep, setSteps, setIsInvalid])
 
   function updateContinuedCalibration() {
@@ -211,7 +215,60 @@ export default function Home() {
     <div className="flex h-dvh">
       {/* Canvas Section (Left/top) */}
       <div className="shadow-background fixed h-1/2 w-full shadow-lg md:mr-(--container-xl) md:h-full md:w-[calc(100%-min(50%,var(--container-xl)))] md:shadow-none">
-        <Scene />
+        <Scene>
+          <OrbitControls
+            ref={controls}
+            // enableDamping={true}
+            enableZoom={false}
+            enablePan={false}
+            minDistance={radius}
+            makeDefault
+          />
+          <PerspectiveCamera
+            ref={(cam) => {
+              if (cam) {
+                if (cam === camera.current) return
+                camera.current = cam
+                orbitPosition.current.camera = cam
+                orbitPosition.current.theta = Math.PI / 2
+                orbitPosition.current.phi = Math.PI / 2
+              }
+            }}
+            makeDefault
+          />
+          <Common />
+          <ClipFace hiddenFace={turn?.face}>
+            <StaticPuzzle
+              onPointerDown={(face, edge, isCorner) => {
+                if (edge !== null && edge !== undefined) {
+                  switch (mode) {
+                    case Mode.PAINT:
+                      puzzle.setPieceColor(paintColor, face, edge, isCorner)
+                      break
+                    case Mode.SCAN:
+                      if (
+                        rawPuzzle &&
+                        ((isCorner && rawPuzzle[face].corners[edge] !== null) ||
+                          rawPuzzle[face].edges[edge] !== null)
+                      ) {
+                        setContinuedCameraCalibrationCoordinates([face, edge, !!isCorner])
+                        setContinuedCameraCalibrationDialogOpen(true)
+                      }
+                      break
+                  }
+                }
+              }}
+              puzzle={puzzle.state}
+            />
+          </ClipFace>
+          <RotateFace index={turn?.face ?? -1} visible={turn !== null}>
+            <Turning turningRef={turningRef}>
+              {animateFace && (
+                <EdgedFace face={animateFace} arrowDirection={turn?.direction} />
+              )}
+            </Turning>
+          </RotateFace>
+        </Scene>
         <div className="absolute top-0 right-0 m-4 flex gap-2 transition-all">
           {/* Reset Button */}
           <Button
@@ -328,63 +385,6 @@ export default function Home() {
           </Button>
         </div>
       </div>
-
-      {/* 3D */}
-      <AddToScene>
-        <OrbitControls
-          ref={controls}
-          // enableDamping={true}
-          enableZoom={false}
-          enablePan={false}
-          minDistance={radius}
-          makeDefault
-        />
-        <PerspectiveCamera
-          ref={(cam) => {
-            if (cam) {
-              if (cam === camera.current) return
-              camera.current = cam
-              orbitPosition.current.camera = cam
-              orbitPosition.current.theta = Math.PI / 2
-              orbitPosition.current.phi = Math.PI / 2
-            }
-          }}
-          makeDefault
-        />
-        <Common />
-        <StaticPuzzle
-          onPointerDown={(face, edge, isCorner) => {
-            if (edge !== null && edge !== undefined) {
-              switch (mode) {
-                case Mode.PAINT:
-                  puzzle.setPieceColor(paintColor, face, edge, isCorner)
-                  break
-                case Mode.SCAN:
-                  if (
-                    rawPuzzle &&
-                    ((isCorner && rawPuzzle[face].corners[edge] !== null) ||
-                      rawPuzzle[face].edges[edge] !== null)
-                  ) {
-                    setContinuedCameraCalibrationCoordinates([face, edge, !!isCorner])
-                    setContinuedCameraCalibrationDialogOpen(true)
-                  }
-                  break
-              }
-            }
-          }}
-          puzzle={puzzle.state}
-          hiddenFace={turn?.face}
-        />
-        <group visible={turn !== null}>
-          <RotateFace index={turn?.face ?? -1}>
-            <Turning turningRef={turningRef}>
-              {animateFace && (
-                <EdgedFace face={animateFace} arrowDirection={turn?.direction} />
-              )}
-            </Turning>
-          </RotateFace>
-        </group>
-      </AddToScene>
 
       {/* Color Picker (Right/bottom) */}
       {mode === Mode.PAINT && (

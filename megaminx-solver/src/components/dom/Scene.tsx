@@ -3,10 +3,8 @@
 import { Preload } from "@react-three/drei"
 import { Canvas /*, useFrame */ } from "@react-three/fiber"
 import * as THREE from "three"
-// import { SVGRenderer } from "three/addons/renderers/SVGRenderer.js"
-import tunnel from "tunnel-rat"
 
-export const r3f = tunnel()
+// import { SVGRenderer } from "three/addons/renderers/SVGRenderer.js"
 
 // To create the favicons
 // function RenderSVG() {
@@ -19,7 +17,10 @@ export const r3f = tunnel()
 //   return null
 // }
 
-export default function Scene({ ...props }: React.ComponentProps<typeof Canvas>) {
+export default function Scene({
+  children,
+  ...props
+}: { children: React.ReactNode } & React.ComponentProps<typeof Canvas>) {
   return (
     <Canvas
       {...props}
@@ -28,13 +29,9 @@ export default function Scene({ ...props }: React.ComponentProps<typeof Canvas>)
         toneMapping: THREE.NoToneMapping,
       }}
     >
-      <r3f.Out />
+      {children}
       <Preload all />
       {/* <RenderSVG /> */}
     </Canvas>
   )
-}
-
-export function AddToScene({ children }: { children: React.ReactNode }) {
-  return <r3f.In>{children}</r3f.In>
 }

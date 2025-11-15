@@ -25,22 +25,7 @@ export function rotateEdgeIndex(
 }
 
 export class Puzzle {
-  constructor(
-    public faces: [
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-      PuzzleFace,
-    ],
-  ) {}
+  constructor(public faces: PuzzleFaces) {}
 
   turn(turn: Turn): this {
     if (turn.times && turn.times > 1) {

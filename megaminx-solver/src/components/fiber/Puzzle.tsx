@@ -250,42 +250,14 @@ const cr = r - 1.7
 const dihedral_angle = Math.acos(Math.sqrt(5) / 5)
 export function StaticPuzzle({
   puzzle,
-  hiddenFace,
   onPointerDown,
 }: {
   puzzle: Puzzle
   hiddenFace?: number | null
   onPointerDown?: (face: number, edge?: number, isCorner?: boolean) => void
 }) {
-  // generate a plane to clip the hidden face
-  const clipPlane = useMemo(() => {
-    if (hiddenFace === null || hiddenFace === undefined) return null
-    if (hiddenFace == 0) {
-      return new Plane(new Vector3(0, 0, -1), cr)
-    } else if (hiddenFace < 6) {
-      let vector = new Vector3(0, 0, -1)
-      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), dihedral_angle)
-      vector = vector.applyAxisAngle(
-        new Vector3(0, 0, 1),
-        ((hiddenFace * 4 - 5) * Math.PI) / 10,
-      )
-
-      return new Plane(vector, cr)
-    } else if (hiddenFace < 11) {
-      let vector = new Vector3(0, 0, 1)
-      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), dihedral_angle)
-      vector = vector.applyAxisAngle(
-        new Vector3(0, 0, 1),
-        ((hiddenFace * 4 + 7) * Math.PI) / 10,
-      )
-      return new Plane(vector, cr)
-    } else {
-      return new Plane(new Vector3(0, 0, 1), cr)
-    }
-  }, [hiddenFace])
-
   return (
-    <Clip plane={clipPlane}>
+    <>
       <Face
         face={puzzle.faces[0]}
         position={[0, 0, r]}
@@ -320,8 +292,45 @@ export function StaticPuzzle({
           onPointerDown={(edge, isCorner) => onPointerDown?.(11, edge, isCorner)}
         />
       </group>
-    </Clip>
+    </>
   )
+}
+
+export function ClipFace({
+  children,
+  hiddenFace,
+}: {
+  children: ReactNode
+  hiddenFace?: number | null
+}) {
+  // generate a plane to clip the hidden face
+  const clipPlane = useMemo(() => {
+    if (hiddenFace === null || hiddenFace === undefined) return null
+    if (hiddenFace == 0) {
+      return new Plane(new Vector3(0, 0, -1), cr)
+    } else if (hiddenFace < 6) {
+      let vector = new Vector3(0, 0, -1)
+      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), dihedral_angle)
+      vector = vector.applyAxisAngle(
+        new Vector3(0, 0, 1),
+        ((hiddenFace * 4 - 5) * Math.PI) / 10,
+      )
+
+      return new Plane(vector, cr)
+    } else if (hiddenFace < 11) {
+      let vector = new Vector3(0, 0, 1)
+      vector = vector.applyAxisAngle(new Vector3(0, 1, 0), dihedral_angle)
+      vector = vector.applyAxisAngle(
+        new Vector3(0, 0, 1),
+        ((hiddenFace * 4 + 7) * Math.PI) / 10,
+      )
+      return new Plane(vector, cr)
+    } else {
+      return new Plane(new Vector3(0, 0, 1), cr)
+    }
+  }, [hiddenFace])
+
+  return <Clip plane={clipPlane}>{children}</Clip>
 }
 
 export function EdgedFace({
@@ -333,55 +342,51 @@ export function EdgedFace({
 }) {
   return (
     <>
-      <group position={[0, 0, 4.6]} rotation={[0, 0, (4 * Math.PI) / 5]}>
+      <group position={[0, 0, r]}>
         <Face face={face.face} />
         {arrowDirection !== undefined && <ArcArrow direction={arrowDirection} />}
       </group>
       {face.edges.map((edge, i) => (
-        <group key={i} rotation={[0, 0, ((i * 4 - 1) * Math.PI) / 10]}>
-          <group rotation={[0, (7 / 20) * Math.PI, 0]}>
-            <group rotation={[0, 0, -Math.PI / 10]}>
-              <group position={[0, 0, r]}>
-                {arrowDirection !== undefined && (
-                  <Arrow
-                    direction={arrowDirection}
-                    rotation={[0, 0, (1 / 10) * Math.PI]}
-                    position={[
-                      1.7 * Math.cos((11 / 10) * Math.PI),
-                      1.7 * Math.sin((11 / 10) * Math.PI),
-                      0,
-                    ]}
-                  />
-                )}
-                <Quadrilateral
-                  color={edge[0]}
-                  rotation={[0, 0, (12 / 10) * Math.PI]}
-                  position={[
-                    1.3 * Math.cos((9 / 10) * Math.PI),
-                    1.3 * Math.sin((9 / 10) * Math.PI),
-                    0,
-                  ]}
-                />
-                <Triangle
-                  color={edge[1]}
-                  rotation={[0, 0, (6 / 10) * Math.PI]}
-                  position={[
-                    1.825 * Math.cos((11 / 10) * Math.PI),
-                    1.825 * Math.sin((11 / 10) * Math.PI),
-                    0,
-                  ]}
-                />
-                <Quadrilateral
-                  color={edge[2]}
-                  rotation={[0, 0, (16 / 10) * Math.PI]}
-                  position={[
-                    1.3 * Math.cos((13 / 10) * Math.PI),
-                    1.3 * Math.sin((13 / 10) * Math.PI),
-                    0,
-                  ]}
-                />
-              </group>
-            </group>
+        <group key={i} rotation={[0, dihedral_angle, ((i * 4 - 9) * Math.PI) / 10, "ZYX"]}>
+          <group rotation={[0, 0, -Math.PI / 10]}>
+            {arrowDirection !== undefined && (
+              <Arrow
+                direction={arrowDirection}
+                rotation={[0, 0, (1 / 10) * Math.PI]}
+                position={[
+                  1.7 * Math.cos((11 / 10) * Math.PI),
+                  1.7 * Math.sin((11 / 10) * Math.PI),
+                  r,
+                ]}
+              />
+            )}
+            <Quadrilateral
+              color={edge[0]}
+              rotation={[0, 0, (12 / 10) * Math.PI]}
+              position={[
+                1.3 * Math.cos((9 / 10) * Math.PI),
+                1.3 * Math.sin((9 / 10) * Math.PI),
+                r,
+              ]}
+            />
+            <Triangle
+              color={edge[1]}
+              rotation={[0, 0, (6 / 10) * Math.PI]}
+              position={[
+                1.825 * Math.cos((11 / 10) * Math.PI),
+                1.825 * Math.sin((11 / 10) * Math.PI),
+                r,
+              ]}
+            />
+            <Quadrilateral
+              color={edge[2]}
+              rotation={[0, 0, (16 / 10) * Math.PI]}
+              position={[
+                1.3 * Math.cos((13 / 10) * Math.PI),
+                1.3 * Math.sin((13 / 10) * Math.PI),
+                r,
+              ]}
+            />
           </group>
         </group>
       ))}
@@ -416,60 +421,57 @@ export const animateTurn = (ref: RefObject<Group>, turn: Turn) =>
       .start()
   })
 
-export function RotateFace({ children, index }: { children: ReactNode; index: number }) {
+export function RotateFace({
+  children,
+  index,
+  ...props
+}: {
+  children: ReactNode
+  index: number
+} & ComponentProps<"group">) {
   // everything has the same number of groups, to ensure that when rerendering,
   // the same objects are just reused.
   if (index == 0) {
     return (
-      <group>
+      <group {...props}>
         <group>
-          <group>
-            <group>{children}</group>
-          </group>
+          <group>{children}</group>
         </group>
       </group>
     )
   }
   if (index < 6) {
     return (
-      <group rotation={[0, 0, ((index * 4 - 5) * Math.PI) / 10]}>
-        <group rotation={[0, (7 / 20) * Math.PI, 0]}>
-          <group rotation={[0, 0, -Math.PI / 10]}>
-            <group rotation={[0, 0, -(4 * Math.PI) / 5]}>{children}</group>
-          </group>
+      <group {...props}>
+        <group rotation={[0, dihedral_angle, ((index * 4 - 5) * Math.PI) / 10, "ZYX"]}>
+          <group rotation={[0, 0, -Math.PI / 10]}>{children}</group>
         </group>
       </group>
     )
   }
   if (index < 11) {
     return (
-      <group rotation={[0, Math.PI, Math.PI / 5]}>
-        <group rotation={[0, 0, ((-index * 4 + 11) * Math.PI) / 10]}>
-          <group rotation={[0, (7 / 20) * Math.PI, 0]}>
-            <group rotation={[0, 0, -(9 * Math.PI) / 10]}>{children}</group>
-          </group>
+      <group {...props} rotation={[0, Math.PI, Math.PI / 5]}>
+        <group rotation={[0, dihedral_angle, ((-index * 4 - 9) * Math.PI) / 10, "ZYX"]}>
+          <group rotation={[0, 0, -Math.PI / 10]}>{children}</group>
         </group>
       </group>
     )
   }
   if (index == 11) {
     return (
-      <group rotation={[0, Math.PI, Math.PI / 5]}>
-        <group rotation={[0, 0, (4 * Math.PI) / 5]}>
-          <group>
-            <group>{children}</group>
-          </group>
+      <group {...props} rotation={[0, Math.PI, Math.PI / 5]}>
+        <group>
+          <group rotation={[0, 0, (4 * Math.PI) / 5]}>{children}</group>
         </group>
       </group>
     )
   }
 
   return (
-    <group>
+    <group {...props}>
       <group>
-        <group>
-          <group>{children}</group>
-        </group>
+        <group>{children}</group>
       </group>
     </group>
   )

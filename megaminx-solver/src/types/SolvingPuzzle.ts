@@ -1,17 +1,18 @@
+import { TrackingPuzzle } from "./TrackingPuzzle"
 import { AdjacentEdges } from "~/constants/AdjacentEdges"
-import { Puzzle, rotateEdgeIndex } from "~/types/Puzzle"
+import { Puzzle, PuzzleFaces, rotateEdgeIndex } from "~/types/Puzzle"
 import { KnownPuzzleColor, PuzzleColor } from "~/types/PuzzleColor"
 import { ANTICLOCKWISE, CLOCKWISE } from "~/types/Turn"
 
-export class SolvingPuzzle extends Puzzle {
-  constructor(puzzle: Puzzle) {
+export class SolvingPuzzle extends TrackingPuzzle {
+  constructor(faces: PuzzleFaces) {
     // Faces are not copied, so this stays in sync with the original puzzle
-    super(puzzle.faces)
+    super(faces)
   }
 
   static from(puzzle: Puzzle) {
     if (puzzle instanceof SolvingPuzzle) return puzzle
-    return new SolvingPuzzle(puzzle)
+    return new SolvingPuzzle(puzzle.faces)
   }
 
   /**

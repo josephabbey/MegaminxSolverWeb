@@ -1,17 +1,17 @@
-import { Puzzle } from "~/types/Puzzle"
+import { Puzzle, PuzzleFaces } from "~/types/Puzzle"
 import { Turn, optimiseTurns } from "~/types/Turn"
 
 export class TrackingPuzzle extends Puzzle {
   turns: Turn[] = []
 
-  constructor(puzzle: Puzzle) {
+  constructor(faces: PuzzleFaces) {
     // Faces are not copied, so this stays in sync with the original puzzle
-    super(puzzle.faces)
+    super(faces)
   }
 
   static from(puzzle: Puzzle) {
     if (puzzle instanceof TrackingPuzzle) return puzzle
-    return new TrackingPuzzle(puzzle)
+    return new TrackingPuzzle(puzzle.faces)
   }
 
   turn(turn: Turn): this {
