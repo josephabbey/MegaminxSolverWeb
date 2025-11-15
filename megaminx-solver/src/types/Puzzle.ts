@@ -295,9 +295,9 @@ export class PuzzleFace<Color = PuzzleColor> {
     )
   }
 
-  static UnknownFace(color: PuzzleColor): PuzzleFace {
+  static UnknownFace(color?: PuzzleColor): PuzzleFace {
     const x = this.FilledFace<PuzzleColor>(PuzzleColor.UNKNOWN)
-    x.color = color
+    if (color) x.color = color
     return x
   }
 }
