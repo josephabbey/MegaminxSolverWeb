@@ -22,7 +22,6 @@ import { useLocalStorage } from "usehooks-ts"
 import Scene, { AddToScene } from "~/components/dom/Scene"
 import Common from "~/components/fiber/Common"
 import {
-  // DEBUG,
   EdgedFace,
   RotateFace,
   StaticPuzzle,
@@ -103,13 +102,11 @@ export default function Home() {
       times: 1,
     }
     setIsAnimating(true)
-    // if (!DEBUG)
     await animateFocusFace(camera, orbitPosition, controls, singleTurn.face as PuzzleColor)
     for (let i = 0; i < (turn.times ?? 1); i++) {
       setAnimateFace(puzzle.state.getEdgedFace(singleTurn.face))
       setTurn(singleTurn)
       invalidate()
-      // if (!DEBUG)
       await animateTurn(turningRef, singleTurn)
       puzzle.turn(singleTurn)
       setTurn(null)
@@ -163,30 +160,9 @@ export default function Home() {
       setIsInvalid(true)
       return
     }
-    // if (DEBUG)
-    // setSteps(p.turns)
-    // else
     setSteps(trackingPuzzle.getOptimisedTurns())
     setCurrentStep(-1)
   }, [puzzle.state, setCurrentStep, setSteps, setIsInvalid])
-
-  // const scramble = async () => {
-  //   const p = Puzzle.SolvedPuzzle().scramble()
-  //   // p.layer0()
-  //   // p.layer1()
-  //   setSteps([])
-  //   puzzle.setState(p)
-  //   setCurrentStep(-1)
-
-  //   // const randomTurn = () => ({
-  //   //   face: Math.floor(Math.random() * 12),
-  //   //   direction: Math.random() < 0.5 ? ANTICLOCKWISE : CLOCKWISE,
-  //   // })
-
-  //   // for (let i = 0; i < 100; i++) {
-  //   //   await doTurn(randomTurn())
-  //   // }
-  // }
 
   function updateContinuedCalibration() {
     if (rawPuzzle) {
@@ -230,22 +206,6 @@ export default function Home() {
       block: "nearest",
     })
   }, [currentStep])
-
-  useEffect(() => {
-    //@ts-expect-error dev code
-    window.setPuzzle = (x) => {
-      puzzle.setState(Puzzle.fromObject(x))
-      setSteps([])
-      setCurrentStep(-1)
-      setIsInvalid(false)
-      solve()
-      invalidate()
-    }
-    //@ts-expect-error dev code
-    window.getPuzzle = () => {
-      return puzzle.state.toObject()
-    }
-  }, [puzzle, solve, setCurrentStep, setSteps, setIsInvalid])
 
   return (
     <div className="flex h-dvh">
@@ -350,8 +310,6 @@ export default function Home() {
             <ChevronLeftIcon aria-label="Back" />
           </Button>
           <Progress
-            // value={currentStep + 1}
-            // max={steps.length == 0 ? 1 : steps.length}
             value={((currentStep + 1) / (steps.length == 0 ? 1 : steps.length)) * 100}
             className="grow"
           />
@@ -610,7 +568,6 @@ export default function Home() {
         onOpenChange={(isOpen) => {
           setCameraCalibrationDialogOpen(isOpen)
           if (!isOpen) {
-            // try {
             const [focusCorner, newRawPuzzle] = applyImage(
               cameraCalibration,
               cameraCalibrationImage[0],
@@ -619,9 +576,6 @@ export default function Home() {
             setRawPuzzle(newRawPuzzle)
             puzzle.redraw()
             animateFocusCorner(camera, orbitPosition, controls, focusCorner)
-            // } catch (e) {
-            //   alert("Error applying image:" + e.toString())
-            // }
           }
         }}
         cameraCalibrationImage={cameraCalibrationImage[1]}

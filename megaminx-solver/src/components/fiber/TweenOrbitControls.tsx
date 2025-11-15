@@ -53,8 +53,6 @@ export const animateFocus = async (
   position.current.updateFromCamera()
   controls.current.enabled = false
   end = { theta: end.theta, phi: end.phi }
-  // console.log(Date.now())
-  // console.log(position.current, end)
   let dtheta = end.theta - position.current.theta
   if (dtheta > Math.PI) {
     end.theta -= 2 * Math.PI
@@ -65,7 +63,6 @@ export const animateFocus = async (
   }
   const dphi = end.phi - position.current.phi
   const dist = Math.sqrt(dtheta * dtheta + dphi * dphi)
-  // console.log(dist)
   await new Promise<void>((resolve) => {
     new Tween(position.current, group)
       .to(end, dist * 250)

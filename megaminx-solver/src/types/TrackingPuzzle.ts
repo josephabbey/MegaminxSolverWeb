@@ -17,7 +17,7 @@ export class TrackingPuzzle extends Puzzle {
   turn(turn: Turn): this {
     super.turn(turn)
     this.turns.push(turn)
-    // console.log(turn, new Error())
+
     return this
   }
 

@@ -6,8 +6,6 @@ import { useLocalStorage } from "usehooks-ts"
 import { Button } from "~/components/ui/button"
 import { cn } from "~/lib/utils"
 
-// import { save } from "~/app/save"
-
 const videoConstraints: MediaTrackConstraints = {
   facingMode: "environment",
   backgroundBlur: false,
@@ -32,7 +30,6 @@ export default function Camera({
   onCapture?: (image: ImageData, url: string) => void
 } & ComponentProps<"div">) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  // const [frontCamera, setFrontCamera] = useState<boolean>(false)
 
   const [error, setError] = useState<string | null>(null)
 
@@ -49,17 +46,7 @@ export default function Camera({
         setError(null)
         cameraStream = stream
         videoTracks = stream.getVideoTracks()
-        // console.log("Got stream with constraints:", constraints)
-        // console.log(`Using video device: ${videoTracks[0].label}`)
         videoTracks[0].applyConstraints(constraints.video)
-        stream.onremovetrack = () => {
-          // console.log("Stream ended")
-        }
-        // console.log("Video Tracks:", videoTracks)
-        // console.log("Settings:", videoTracks[0].getSettings())
-        // console.log("Stream:", stream)
-        // console.log("Video:", videoRef.current)
-        // setFrontCamera(videoTracks[0].getSettings().facingMode === "user")
         if (!videoRef.current) return
         videoRef.current.srcObject = stream
         await videoRef.current.play()
@@ -139,31 +126,11 @@ export default function Camera({
               canvas.height = videoRef.current.videoHeight
               const ctx = canvas.getContext("2d")!
               ctx.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height)
-              // window.open(canvas.toDataURL())
-
-              // const blob = await new Promise<Blob | null>((resolve) =>
-              //   canvas.toBlob(resolve, "image/jpeg"),
-              // )
-              // if (blob) {
-              //   const data = new FormData()
-              //   data.append("image", blob)
-              //   save(data)
-              // }
 
               onCapture(
                 ctx.getImageData(0, 0, canvas.width, canvas.height),
                 canvas.toDataURL(),
               )
-
-              // const load = new Image()
-              // load.src = "/debug/scan/upload (1).png"
-              // await load.decode()
-              // const canvas = document.createElement("canvas")
-              // canvas.width = load.width
-              // canvas.height = load.height
-              // const ctx = canvas.getContext("2d")!
-              // ctx.drawImage(load, 0, 0, canvas.width, canvas.height)
-              // onCapture(ctx.getImageData(0, 0, canvas.width, canvas.height))
             }
           }}
         >

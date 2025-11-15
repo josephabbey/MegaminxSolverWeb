@@ -24,29 +24,6 @@ export function flip(direction: Anticlockwise) {
   return !direction as Anticlockwise
 }
 
-// export function collapseTurns(turns: Turn[]): Turn[] {
-//   const collapsed: Turn[] = []
-//   let currentTurn: Turn | null = null
-//   for (const turn of turns) {
-//     if (
-//       currentTurn &&
-//       currentTurn.face === turn.face &&
-//       currentTurn.direction === turn.direction
-//     ) {
-//       currentTurn.times = (currentTurn.times ?? 1) + (turn.times ?? 1)
-//     } else {
-//       if (currentTurn) {
-//         collapsed.push(currentTurn)
-//       }
-//       currentTurn = { ...turn }
-//     }
-//   }
-//   if (currentTurn) {
-//     collapsed.push(currentTurn)
-//   }
-//   return collapsed
-// }
-
 export function optimiseTurns(turns: Turn[]): Turn[] {
   const turnsWithDone: (Turn & { done: boolean })[] = turns.map((turn) => ({
     ...turn,

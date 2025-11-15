@@ -1,6 +1,5 @@
 "use client"
 
-// import { Text } from "@react-three/drei"
 import { Easing, Tween } from "@tweenjs/tween.js"
 import { useTheme } from "next-themes"
 import { ComponentProps, ReactNode, RefObject, useMemo } from "react"
@@ -17,8 +16,6 @@ import { PuzzleEdgedFace, Puzzle, PuzzleFace } from "~/types/Puzzle"
 import { PuzzleColor, PuzzleColorToHex } from "~/types/PuzzleColor"
 import { Turn, ANTICLOCKWISE, Anticlockwise } from "~/types/Turn"
 
-// export const DEBUG = false
-
 function TriangleShape() {
   const shape = new Shape()
   shape.moveTo(-0.5, -0.75)
@@ -31,21 +28,13 @@ function TriangleShape() {
 const triangleGeometry = new ShapeGeometry([TriangleShape()])
 
 function Triangle({
-  // index,
   color,
   ...props
 }: {
-  // index?: number
   color: PuzzleColor
 } & ComponentProps<"mesh">) {
   return (
     <mesh geometry={triangleGeometry} {...props}>
-      {/* {DEBUG && (
-        <Text position={[0, -0.3, 0.1]}>
-          {index}
-          <ClippingStandardMaterial color="black" />
-        </Text>
-      )} */}
       <ClippingStandardMaterial color={PuzzleColorToHex[color]} />
     </mesh>
   )
@@ -64,21 +53,13 @@ function QuadrilateralShape() {
 const quadrilateralGeometry = new ShapeGeometry([QuadrilateralShape()])
 
 function Quadrilateral({
-  // index,
   color,
   ...props
 }: {
-  // index?: number
   color: PuzzleColor
 } & ComponentProps<"mesh">) {
   return (
     <mesh geometry={quadrilateralGeometry} {...props}>
-      {/* {DEBUG && (
-        <Text position={[0.5, -0.5, 0.1]}>
-          {index}
-          <ClippingStandardMaterial color="black" />
-        </Text>
-      )} */}
       <ClippingStandardMaterial color={PuzzleColorToHex[color]} />
     </mesh>
   )
@@ -115,32 +96,8 @@ function Pentagon({
   )
 }
 
-// const ARROW_THICKNESS = 0.2
-// const HALF_ARROW_THICKNESS = ARROW_THICKNESS / 2
-// const ARROW_THICKNESS_45 = ARROW_THICKNESS * Math.SQRT1_2
-
 function AnticlockwiseArrowShape() {
   const shape = new Shape()
-  // shape.moveTo(HALF_ARROW_THICKNESS, -1)
-  // shape.lineTo(HALF_ARROW_THICKNESS, 1)
-  // shape.lineTo(0.4 + HALF_ARROW_THICKNESS, 0.6 + HALF_ARROW_THICKNESS)
-  // // shape.lineTo(
-  // //   0.4 + HALF_ARROW_THICKNESS + ARROW_THICKNESS_45,
-  // //   0.6 + HALF_ARROW_THICKNESS + ARROW_THICKNESS_45,
-  // // )
-  // shape.lineTo(0, 1 + 4 * ARROW_THICKNESS)
-  // // shape.lineTo(
-  // //   0,
-  // //   1 + 2 * ARROW_THICKNESS_45 + HALF_ARROW_THICKNESS + 2 * ARROW_THICKNESS,
-  // // )
-  // // shape.lineTo(
-  // //   -0.4 - HALF_ARROW_THICKNESS - ARROW_THICKNESS_45,
-  // //   0.6 + HALF_ARROW_THICKNESS + ARROW_THICKNESS_45,
-  // // )
-  // shape.lineTo(-0.4 - HALF_ARROW_THICKNESS, 0.6 + HALF_ARROW_THICKNESS)
-  // shape.lineTo(-HALF_ARROW_THICKNESS, 1)
-  // shape.lineTo(-HALF_ARROW_THICKNESS, -1)
-  // shape.lineTo(HALF_ARROW_THICKNESS, -1)
   shape.moveTo(0.1, -1.8)
   shape.lineTo(0.1, 1)
   shape.lineTo(0.5, 0.7)
@@ -154,7 +111,6 @@ function AnticlockwiseArrowShape() {
 
 const anticlockwiseArrowGeometry = new ExtrudeGeometry([AnticlockwiseArrowShape()], {
   bevelEnabled: false,
-  // depth: ARROW_THICKNESS,
   depth: 0.2,
 })
 
@@ -247,28 +203,19 @@ function ArcArrow({
 }
 
 function Face({
-  // index,
   face,
   onPointerDown,
   ...props
 }: {
-  // index?: number
   face: PuzzleFace
   onPointerDown?: (edge?: number, isCorner?: boolean) => void
 } & ComponentProps<"group">) {
   return (
     <group {...props}>
-      {/* {DEBUG && (
-        <Text position={[0, 0, 0.1]}>
-          {index}
-          <ClippingStandardMaterial color="black" />
-        </Text>
-      )} */}
       <Pentagon color={face.color} onPointerDown={() => onPointerDown?.()} />
       {face.edges.map((edge, i) => (
         <Triangle
           key={i}
-          // index={i}
           color={edge}
           rotation={[0, 0, ((i * 4 + 6) / 10) * Math.PI]}
           position={[
@@ -282,7 +229,6 @@ function Face({
       {face.corners.map((corner, i) => (
         <Quadrilateral
           key={i}
-          // index={i}
           color={corner}
           rotation={[0, 0, ((i * 4 + 12) / 10) * Math.PI]}
           position={[
@@ -341,7 +287,6 @@ export function StaticPuzzle({
   return (
     <Clip plane={clipPlane}>
       <Face
-        // index={0}
         face={puzzle.faces[0]}
         position={[0, 0, r]}
         rotation={[0, 0, (4 * Math.PI) / 5]}
@@ -350,7 +295,6 @@ export function StaticPuzzle({
       {puzzle.faces.slice(1, 6).map((face, i) => (
         <group key={i} rotation={[0, dihedral_angle, ((i * 4 - 1) * Math.PI) / 10, "ZYX"]}>
           <Face
-            // index={i + 1}
             face={face}
             position={[0, 0, r]}
             rotation={[0, 0, -Math.PI / 10]}
@@ -362,7 +306,6 @@ export function StaticPuzzle({
         {puzzle.faces.slice(6, 11).map((face, i) => (
           <group key={i} rotation={[0, dihedral_angle, ((-i * 4 + 7) * Math.PI) / 10, "ZYX"]}>
             <Face
-              // index={i + 6}
               face={face}
               position={[0, 0, r]}
               rotation={[0, 0, -Math.PI / 10]}
@@ -371,7 +314,6 @@ export function StaticPuzzle({
           </group>
         ))}
         <Face
-          // index={11}
           face={puzzle.faces[11]}
           position={[0, 0, r]}
           rotation={[0, 0, -(2 * Math.PI) / 5]}
@@ -454,13 +396,6 @@ export function Turning({
   children: ReactNode
   turningRef: RefObject<Group>
 }) {
-  // const anticlockwise = false
-  // const ref = useRef<Group>(null!)
-  // useFrame(({ clock }) => {
-  //   ref.current.rotation.z = anticlockwise
-  //     ? -clock.elapsedTime
-  //     : clock.elapsedTime
-  // })
   return <group ref={ref}>{children}</group>
 }
 

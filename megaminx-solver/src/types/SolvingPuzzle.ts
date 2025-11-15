@@ -346,14 +346,6 @@ export class SolvingPuzzle extends Puzzle {
       //   CLOCKWISE,
       // ) */ 0
       // const desiredTertiaryCornerIndex = 1
-      // console.log(
-      //   PuzzleColor.WHITE,
-      //   PuzzleColors[desiredSecondaryFaceIndex],
-      //   PuzzleColors[desiredTertiaryFaceIndex],
-      // )
-      // console.log(
-      //   `Desired: P ${0}, ${desiredPrimaryCornerIndex}, S ${desiredSecondaryFaceIndex}, ${desiredSecondaryCornerIndex}, T ${desiredTertiaryFaceIndex}, ${desiredTertiaryCornerIndex}`,
-      // )
       const [
         [primaryFaceIndex, primaryCornerIndex],
         [secondaryFaceIndex, secondaryCornerIndex],
@@ -363,10 +355,6 @@ export class SolvingPuzzle extends Puzzle {
         desiredSecondaryFaceIndex as KnownPuzzleColor,
         desiredTertiaryFaceIndex as KnownPuzzleColor,
       )!
-
-      // console.log(
-      //   `Found: P ${primaryFaceIndex}, ${primaryCornerIndex}, S ${secondaryFaceIndex}, ${secondaryCornerIndex}, T ${tertiaryFaceIndex}, ${tertiaryCornerIndex}`,
-      // )
 
       // Corner is in layer 1
       if (primaryFaceIndex === 0) {
@@ -955,7 +943,6 @@ export class SolvingPuzzle extends Puzzle {
       desiredPrimaryFaceIndex <= 5;
       desiredPrimaryFaceIndex++
     ) {
-      // console.log("\n\n\n")
       const [desiredSecondaryFaceIndex /* desiredSecondaryEdgeIndex */] =
         AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryEdgeIndex]
       let [[primaryFaceIndex, primaryEdgeIndex], [secondaryFaceIndex, secondaryEdgeIndex]] =
@@ -963,14 +950,6 @@ export class SolvingPuzzle extends Puzzle {
           desiredPrimaryFaceIndex as KnownPuzzleColor,
           desiredSecondaryFaceIndex as KnownPuzzleColor,
         )!
-      // console.log([
-      //   [primaryFaceIndex, primaryEdgeIndex],
-      //   [secondaryFaceIndex, secondaryEdgeIndex],
-      // ])
-      // console.log([
-      //   PuzzleColorToString[desiredPrimaryFaceIndex],
-      //   PuzzleColorToString[desiredSecondaryFaceIndex],
-      // ])
 
       // Move every edge onto layer 4
       // Move it to the correct face
@@ -1073,11 +1052,6 @@ export class SolvingPuzzle extends Puzzle {
         secondaryEdgeIndex = 1
       }
 
-      // console.log([
-      //   [primaryFaceIndex, primaryEdgeIndex],
-      //   [secondaryFaceIndex, secondaryEdgeIndex],
-      // ])
-
       // Edge is in layer 6 (should be all)
       // if (
       //   6 <= primaryFaceIndex &&
@@ -1086,12 +1060,11 @@ export class SolvingPuzzle extends Puzzle {
       //   secondaryFaceIndex <= 10
       // ) {
       const intermediateFaceIndex = AdjacentEdges[desiredPrimaryFaceIndex][2][0]
-      // console.log("Intermediate:", intermediateFaceIndex)
+
       if (primaryEdgeIndex === 1) {
         let x = intermediateFaceIndex - 6 - (primaryFaceIndex - 6)
         if (x <= -3) x += 5
         if (x >= 3) x -= 5
-        // console.log("X:", x)
 
         if (x === -2) {
           this.turn({
@@ -1131,7 +1104,6 @@ export class SolvingPuzzle extends Puzzle {
         let x = intermediateFaceIndex - 6 - (secondaryFaceIndex - 6)
         if (x <= -3) x += 5
         if (x >= 3) x -= 5
-        // console.log("X:", x)
 
         if (x === -2) {
           this.turn({
@@ -1168,11 +1140,6 @@ export class SolvingPuzzle extends Puzzle {
           primaryEdgeIndex = 1
         }
       }
-
-      // console.log([
-      //   [primaryFaceIndex, primaryEdgeIndex],
-      //   [secondaryFaceIndex, secondaryEdgeIndex],
-      // ])
 
       // Now the edge is on the intermediate face
       if (primaryEdgeIndex === 1) {
@@ -1223,18 +1190,6 @@ export class SolvingPuzzle extends Puzzle {
       const [desiredSecondaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][2]
       const [desiredTertiaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][3]
 
-      // console.log([
-      //   [desiredPrimaryFaceIndex, /* desiredPrimaryCornerIndex */ 3],
-      //   [desiredSecondaryFaceIndex, /* desiredSecondaryCornerIndex */ 2],
-      //   [desiredTertiaryFaceIndex, /* desiredTertiaryCornerIndex */ 4],
-      // ])
-
-      // console.log([
-      //   PuzzleColorToString[desiredPrimaryFaceIndex],
-      //   PuzzleColorToString[desiredSecondaryFaceIndex],
-      //   PuzzleColorToString[desiredTertiaryFaceIndex],
-      // ])
-
       let [
         [primaryFaceIndex, primaryCornerIndex],
         [secondaryFaceIndex, secondaryCornerIndex],
@@ -1244,12 +1199,6 @@ export class SolvingPuzzle extends Puzzle {
         desiredSecondaryFaceIndex as KnownPuzzleColor,
         desiredTertiaryFaceIndex as KnownPuzzleColor,
       )!
-
-      // console.log([
-      //   [primaryFaceIndex, primaryCornerIndex],
-      //   [secondaryFaceIndex, secondaryCornerIndex],
-      //   [tertiaryFaceIndex, tertiaryCornerIndex],
-      // ])
 
       // Move every corner into layer 7 (primary face != 11)
       // Rotate it to the correct face
@@ -1376,12 +1325,6 @@ export class SolvingPuzzle extends Puzzle {
         tertiaryCornerIndex = 0
       }
 
-      // console.log([
-      //   [primaryFaceIndex, primaryCornerIndex],
-      //   [secondaryFaceIndex, secondaryCornerIndex],
-      //   [tertiaryFaceIndex, tertiaryCornerIndex],
-      // ])
-
       // Corner is in layer 7 (all)
       if (primaryFaceIndex === 11) {
         const intermediateCornerIndex = AdjacentEdges[desiredPrimaryFaceIndex][0][1]
@@ -1441,26 +1384,11 @@ export class SolvingPuzzle extends Puzzle {
         const [desiredSecondaryFaceIndex, desiredSecondaryEdgeIndex] =
           AdjacentEdges[desiredPrimaryFaceIndex][desiredPrimaryEdgeIndex]
 
-        // console.log([
-        //   [desiredPrimaryFaceIndex, desiredPrimaryEdgeIndex],
-        //   [desiredSecondaryFaceIndex, desiredSecondaryEdgeIndex],
-        // ])
-
-        // console.log([
-        //   PuzzleColorToString[desiredPrimaryFaceIndex],
-        //   PuzzleColorToString[desiredSecondaryFaceIndex],
-        // ])
-
         let [[primaryFaceIndex, primaryEdgeIndex], [secondaryFaceIndex, secondaryEdgeIndex]] =
           this.findEdge(
             desiredPrimaryFaceIndex as KnownPuzzleColor,
             desiredSecondaryFaceIndex as KnownPuzzleColor,
           )!
-
-        // console.log([
-        //   [primaryFaceIndex, primaryEdgeIndex],
-        //   [secondaryFaceIndex, secondaryEdgeIndex],
-        // ])
 
         // Move every edge onto layer 8 (primary face != 11)
         // Rotate it to the correct face
@@ -1603,11 +1531,6 @@ export class SolvingPuzzle extends Puzzle {
           secondaryEdgeIndex = AdjacentEdges[primaryFaceIndex][0][1]
         }
 
-        // console.log([
-        //   [primaryFaceIndex, primaryEdgeIndex],
-        //   [secondaryFaceIndex, secondaryEdgeIndex],
-        // ])
-
         // Edge is in layer 8 (all)
         if (primaryFaceIndex === 11) {
           const intermediateEdgeIndex = AdjacentEdges[desiredPrimaryFaceIndex][0][1]
@@ -1719,18 +1642,6 @@ export class SolvingPuzzle extends Puzzle {
       const [desiredSecondaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][2]
       const [desiredTertiaryFaceIndex] = AdjacentEdges[desiredPrimaryFaceIndex][3]
 
-      // console.log([
-      //   [desiredPrimaryFaceIndex, desiredPrimaryCornerIndex],
-      //   [desiredSecondaryFaceIndex, desiredSecondaryCornerIndex],
-      //   [desiredTertiaryFaceIndex, desiredTertiaryCornerIndex],
-      // ])
-
-      // console.log([
-      //   PuzzleColorToString[desiredPrimaryFaceIndex],
-      //   PuzzleColorToString[desiredSecondaryFaceIndex],
-      //   PuzzleColorToString[desiredTertiaryFaceIndex],
-      // ])
-
       let [
         [primaryFaceIndex, primaryCornerIndex],
         [secondaryFaceIndex, secondaryCornerIndex],
@@ -1740,12 +1651,6 @@ export class SolvingPuzzle extends Puzzle {
         desiredSecondaryFaceIndex as KnownPuzzleColor,
         desiredTertiaryFaceIndex as KnownPuzzleColor,
       )!
-
-      // console.log([
-      //   [primaryFaceIndex, primaryCornerIndex],
-      //   [secondaryFaceIndex, secondaryCornerIndex],
-      //   [tertiaryFaceIndex, tertiaryCornerIndex],
-      // ])
 
       // Move every corner into layer 7 (primary face != 11)
       // Rotate it to the correct face
@@ -1825,25 +1730,11 @@ export class SolvingPuzzle extends Puzzle {
       const [desiredSecondaryFaceIndex /* desiredSecondaryEdgeIndex */] =
         AdjacentEdges[desiredPrimaryFaceIndex][4]
 
-      // console.log([
-      //   [desiredPrimaryFaceIndex, /* desiredPrimaryEdgeIndex */ 1],
-      //   [desiredSecondaryFaceIndex, /* desiredSecondaryEdgeIndex */ 4],
-      // ])
-      // console.log([
-      //   PuzzleColorToString[desiredPrimaryFaceIndex],
-      //   PuzzleColorToString[desiredSecondaryFaceIndex],
-      // ])
-
       let [[primaryFaceIndex, primaryEdgeIndex], [secondaryFaceIndex, secondaryEdgeIndex]] =
         this.findEdge(
           desiredPrimaryFaceIndex as KnownPuzzleColor,
           desiredSecondaryFaceIndex as KnownPuzzleColor,
         )!
-
-      // console.log([
-      //   [primaryFaceIndex, primaryEdgeIndex],
-      //   [secondaryFaceIndex, secondaryEdgeIndex],
-      // ])
 
       // Move every edge into layer 8
       // Rotate it to the correct face
@@ -2136,7 +2027,7 @@ export class SolvingPuzzle extends Puzzle {
 
       // Move corner clockwise from topCornerIndex to desiredPrimaryCornerIndex
       const diff = topCornerIndex - desiredPrimaryCornerIndex
-      // console.log(desiredPrimaryCornerIndex, diff)
+
       if (diff === 4) {
         // desiredPrimaryCornerIndex = 0
         // exception move one anticlockwise
