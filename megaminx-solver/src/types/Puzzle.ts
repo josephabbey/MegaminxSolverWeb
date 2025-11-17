@@ -2,7 +2,7 @@ import { type } from "arktype"
 import assert from "assert"
 import { AdjacentEdges } from "~/constants/AdjacentEdges"
 import { PuzzleSchema } from "~/schemas/Puzzle"
-import { PuzzleColor } from "~/types/PuzzleColor"
+import { PuzzleColor, PuzzleColorToString } from "~/types/PuzzleColor"
 import { Anticlockwise, ANTICLOCKWISE, CLOCKWISE, Turn } from "~/types/Turn"
 
 /**
@@ -22,6 +22,10 @@ export function rotateEdgeIndex(
   } else {
     return (index + times) % 5
   }
+}
+
+export class PieceNotFoundError extends Error {
+  name = "PieceNotFoundError"
 }
 
 export class Puzzle {
@@ -71,7 +75,7 @@ export class Puzzle {
   protected findEdge(
     primary: PuzzleColor,
     secondary: PuzzleColor,
-  ): [[number, number], [number, number]] | undefined {
+  ): [[number, number], [number, number]] {
     for (const [f1, face] of AdjacentEdges.entries()) {
       for (const [e1, [f2, e2]] of face.entries()) {
         const c1 = this.faces[f1].edges[e1]
@@ -90,7 +94,9 @@ export class Puzzle {
         }
       }
     }
-    return undefined
+    throw new PieceNotFoundError(
+      `Edge not found: ${PuzzleColorToString[primary]}-${PuzzleColorToString[secondary]}`,
+    )
   }
 
   /**
@@ -107,7 +113,7 @@ export class Puzzle {
     primary: PuzzleColor,
     secondary: PuzzleColor,
     tertiary: PuzzleColor,
-  ): [[number, number], [number, number], [number, number]] | undefined {
+  ): [[number, number], [number, number], [number, number]] {
     // Reduces number of modulo operations
     const pairs = [
       [4, 0],
@@ -148,7 +154,9 @@ export class Puzzle {
         }
       }
     }
-    return undefined
+    throw new PieceNotFoundError(
+      `Corner not found: ${PuzzleColorToString[primary]}-${PuzzleColorToString[secondary]}-${PuzzleColorToString[tertiary]}`,
+    )
   }
 
   static UnknownPuzzle() {

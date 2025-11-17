@@ -19,6 +19,7 @@ import { Group } from "three"
 import { PerspectiveCamera as PerspectiveCameraImpl } from "three"
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import { useLocalStorage } from "usehooks-ts"
+import Crosshair from "~/components/dom/Crosshair"
 import Scene from "~/components/dom/Scene"
 import Common from "~/components/fiber/Common"
 import {
@@ -35,6 +36,7 @@ import { CameraOrbitPosition } from "~/components/fiber/TweenOrbitControls"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
 import { Progress } from "~/components/ui/progress"
+import { toast, Toaster } from "~/components/ui/sonner"
 import Camera from "~/components/utils/Camera"
 import CameraCalibrationDialog from "~/components/utils/CameraCalibrationDialog"
 import ContinuedCameraCalibrationDialog from "~/components/utils/ContinuedCameraCalibrationDialog"
@@ -46,7 +48,7 @@ import { applyImage } from "~/lib/applyImage"
 import { cn } from "~/lib/utils"
 import { CameraCalibration } from "~/types/CameraCalibration"
 import { Mode } from "~/types/Layouts"
-import { Puzzle, PuzzleEdgedFace, PuzzleFace } from "~/types/Puzzle"
+import { PieceNotFoundError, Puzzle, PuzzleEdgedFace, PuzzleFace } from "~/types/Puzzle"
 import {
   PuzzleColor,
   PuzzleColorToHex,
@@ -54,7 +56,6 @@ import {
   KnownPuzzleColor,
 } from "~/types/PuzzleColor"
 import { SolvingPuzzle } from "~/types/SolvingPuzzle"
-import { TrackingPuzzle } from "~/types/TrackingPuzzle"
 import { ANTICLOCKWISE, CLOCKWISE, reverse, Turn } from "~/types/Turn"
 
 export default function Home() {
@@ -68,7 +69,7 @@ export default function Home() {
 
   const [mode, setMode] = useLocalStorage<Mode>("mode", Mode.SOLVE)
   const [paintColor, setPaintColor] = useState<KnownPuzzleColor>(PuzzleColor.WHITE)
-  const [isInvalid, setIsInvalid] = useLocalStorage("isInvalid", false)
+  const [error, setError] = useLocalStorage<null | string>("error", null)
   const [isPuzzleEdited, setIsPuzzleEdited] = useLocalStorage("isPuzzleEdited", false)
 
   const [
@@ -157,16 +158,20 @@ export default function Home() {
       console.error("Error solving puzzle:", e)
       setSteps([])
       setCurrentStep(-1)
-      setIsInvalid(true)
+      if (e instanceof PieceNotFoundError) {
+        setError(e.message)
+      } else {
+        setError("The current puzzle state is invalid. Please check the colors and try again.")
+      }
       return
     }
     if (p.isSolved()) {
       setSteps(p.getOptimisedTurns())
       setCurrentStep(-1)
     } else {
-      setIsInvalid(true)
+      setError("Puzzle cannot be solved.")
     }
-  }, [puzzle.state, setCurrentStep, setSteps, setIsInvalid])
+  }, [puzzle.state, setCurrentStep, setSteps, setError])
 
   function updateContinuedCalibration() {
     if (rawPuzzle) {
@@ -198,10 +203,15 @@ export default function Home() {
       setCameraCalibrationImage([image, url])
       setCameraCalibrationDialogOpen(true)
     } else {
-      const [focusCorner, newRawPuzzle] = applyImage(cameraCalibration, image, puzzle.state)
-      setRawPuzzle(newRawPuzzle)
-      puzzle.redraw()
-      animateFocusCorner(camera, orbitPosition, controls, focusCorner)
+      try {
+        const [focusCorner, newRawPuzzle] = applyImage(cameraCalibration, image, puzzle.state)
+        setRawPuzzle(newRawPuzzle)
+        puzzle.redraw()
+        animateFocusCorner(camera, orbitPosition, controls, focusCorner)
+      } catch (e) {
+        console.error(e)
+        toast.error("Try again.", { duration: 1000, dismissible: true })
+      }
     }
   }
 
@@ -284,7 +294,7 @@ export default function Home() {
               }
               setSteps([])
               setCurrentStep(-1)
-              setIsInvalid(false)
+              setError(null)
               invalidate()
             }}
             disabled={isAnimating}
@@ -302,7 +312,7 @@ export default function Home() {
             onMouseDown={() => {
               if (mode === Mode.PAINT) {
                 setMode(Mode.SOLVE)
-                setIsInvalid(false)
+                setError(null)
                 setIsPuzzleEdited(true)
                 solve() // Recalculate steps when exiting paint mode
               } else {
@@ -329,7 +339,7 @@ export default function Home() {
               if (mode === Mode.SCAN) {
                 updateContinuedCalibration()
                 setMode(Mode.SOLVE)
-                setIsInvalid(false)
+                setError(null)
                 setIsPuzzleEdited(true)
                 solve() // Recalculate steps when exiting scan mode
               } else {
@@ -411,57 +421,7 @@ export default function Home() {
                 <RotateCwIcon />
               </Button>
             </Camera>
-            <svg
-              className="pointer-events-none absolute inset-0 w-full aspect-square m-auto select-none"
-              viewBox="-1.5 -1.5 3 3"
-              vectorEffect="non-scaling-stroke"
-            >
-              <line x1={0} y1={0} x2={0} y2={-1} stroke="black" strokeWidth={0.02} />
-              <line
-                x1={0}
-                y1={0}
-                x2={-Math.sin((2 * Math.PI) / 3)}
-                y2={-Math.cos((2 * Math.PI) / 3)}
-                stroke="black"
-                strokeWidth={0.02}
-              />
-              <line
-                x1={0}
-                y1={0}
-                x2={-Math.sin((4 * Math.PI) / 3)}
-                y2={-Math.cos((4 * Math.PI) / 3)}
-                stroke="black"
-                strokeWidth={0.02}
-              />
-
-              <line
-                x1={0}
-                y1={0}
-                x2={0}
-                y2={1}
-                stroke="black"
-                strokeWidth={0.02}
-                strokeDasharray="5%"
-              />
-              <line
-                x1={0}
-                y1={0}
-                x2={-Math.sin((2 * Math.PI) / 3)}
-                y2={Math.cos((2 * Math.PI) / 3)}
-                stroke="black"
-                strokeWidth={0.02}
-                strokeDasharray="5%"
-              />
-              <line
-                x1={0}
-                y1={0}
-                x2={-Math.sin((4 * Math.PI) / 3)}
-                y2={Math.cos((4 * Math.PI) / 3)}
-                stroke="black"
-                strokeWidth={0.02}
-                strokeDasharray="5%"
-              />
-            </svg>
+            <Crosshair />
           </div>
         </div>
       )}
@@ -535,14 +495,12 @@ export default function Home() {
                 </CardContent>
               </Card>
             ))}
-            {isInvalid && (
+            {error && (
               <Card className="bg-destructive/30 flex-1">
                 <CardHeader>
                   <CardTitle>Invalid Puzzle</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  The current puzzle state is invalid. Please check the colors and try again.
-                </CardContent>
+                <CardContent>{error}</CardContent>
               </Card>
             )}
           </div>
@@ -578,6 +536,8 @@ export default function Home() {
         rawPuzzle={rawPuzzle}
         puzzle={puzzle}
       />
+
+      <Toaster />
     </div>
   )
 }

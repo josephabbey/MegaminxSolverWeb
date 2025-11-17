@@ -35,6 +35,7 @@
     "react-dom": "^19.1.0",
     "react-image-color-picker": "^1.3.4",
     "server-only": "^0.0.1",
+    "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
     "three": "^0.181.0",
     "tunnel-rat": "^0.1.2",
