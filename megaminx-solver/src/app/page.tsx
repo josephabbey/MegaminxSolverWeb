@@ -470,20 +470,6 @@ export default function Home() {
       {mode === Mode.SOLVE && (
         <div className="mt-auto ml-0 h-1/2 w-full overflow-y-scroll scroll-smooth p-4 md:mt-0 md:ml-auto md:h-full md:w-1/2 md:max-w-xl">
           <div role="radiogroup" className="flex flex-col gap-4">
-            {/* <Button
-              variant="outline"
-              className="cursor-pointer"
-              onMouseDown={() => scramble()}
-            >
-              Scramble
-            </Button>
-            <Button
-              variant="outline"
-              className="cursor-pointer"
-              onMouseDown={() => solve()}
-            >
-              Solve
-            </Button> */}
             {steps.length > 0 && (
               <Button
                 id="step--1"
