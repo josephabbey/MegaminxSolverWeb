@@ -1,3 +1,4 @@
+// Credit: @shadcn/ui
 "use client"
 
 import * as DialogPrimitive from "@radix-ui/react-dialog"

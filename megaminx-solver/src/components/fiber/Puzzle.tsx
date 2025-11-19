@@ -437,7 +437,7 @@ export function RotateFace({
     return (
       <group {...props}>
         <group>
-          <group>{children}</group>
+          <group rotation={[0, 0, (4 * Math.PI) / 5]}>{children}</group>
         </group>
       </group>
     )
@@ -464,7 +464,7 @@ export function RotateFace({
     return (
       <group {...props} rotation={[0, Math.PI, Math.PI / 5]}>
         <group>
-          <group rotation={[0, 0, (4 * Math.PI) / 5]}>{children}</group>
+          <group rotation={[0, 0, (-2 * Math.PI) / 5]}>{children}</group>
         </group>
       </group>
     )

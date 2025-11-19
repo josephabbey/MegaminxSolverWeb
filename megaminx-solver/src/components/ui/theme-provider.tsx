@@ -1,3 +1,4 @@
+// Credit: @shadcn/ui
 "use client"
 
 import { ThemeProvider as NextThemesProvider } from "next-themes"

@@ -60,7 +60,7 @@ export class Puzzle {
 
   getEdgedFace(index: number): PuzzleEdgedFace {
     assert(index >= 0 && index < this.faces.length, "Index out of bounds")
-    const face = this.faces[index]
+    const face = this.faces[index].copy()
     const edges = AdjacentEdges[index].map(([f, e]) => this.faces[f].getEdgeCorners(e))
     return new PuzzleEdgedFace(face, edges as PuzzleEdgedFace["edges"])
   }
@@ -219,9 +219,7 @@ export class Puzzle {
 
   copy(): Puzzle {
     return new Puzzle(
-      this.faces.map(
-        (face) => new PuzzleFace(face.color, [...face.edges], [...face.corners]),
-      ) as ConstructorParameters<typeof Puzzle>[0],
+      this.faces.map((face) => face.copy()) as ConstructorParameters<typeof Puzzle>[0],
     )
   }
 
@@ -307,6 +305,10 @@ export class PuzzleFace<Color = PuzzleColor> {
     const x = this.FilledFace<PuzzleColor>(PuzzleColor.UNKNOWN)
     if (color) x.color = color
     return x
+  }
+
+  copy(): PuzzleFace<Color> {
+    return new PuzzleFace(this.color, [...this.edges], [...this.corners])
   }
 }
 

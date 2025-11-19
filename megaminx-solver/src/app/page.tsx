@@ -14,7 +14,7 @@ import {
   RotateCwIcon,
   XIcon,
 } from "lucide-react"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { StrictMode, useCallback, useEffect, useRef, useState } from "react"
 import { Group } from "three"
 import { PerspectiveCamera as PerspectiveCameraImpl } from "three"
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
@@ -45,7 +45,7 @@ import { useCameraCalibration } from "~/hooks/useCameraCalibration"
 import { useKeyPress } from "~/hooks/useKeyPress"
 import usePuzzle from "~/hooks/usePuzzle"
 import { applyImage } from "~/lib/applyImage"
-import { cn } from "~/lib/utils"
+import { cn, sleep } from "~/lib/utils"
 import { CameraCalibration } from "~/types/CameraCalibration"
 import { Mode } from "~/types/Layouts"
 import { PieceNotFoundError, Puzzle, PuzzleEdgedFace, PuzzleFace } from "~/types/Puzzle"
@@ -108,10 +108,12 @@ export default function Home() {
     for (let i = 0; i < (turn.times ?? 1); i++) {
       setAnimateFace(puzzle.state.getEdgedFace(singleTurn.face))
       setTurn(singleTurn)
+      // The edged face is already captured, so a turn will not affect the UI yet
+      puzzle.turn(singleTurn)
       invalidate()
       await animateTurn(turningRef, singleTurn)
-      puzzle.turn(singleTurn)
       setTurn(null)
+      await sleep(100)
     }
     setIsAnimating(false)
   }
@@ -225,60 +227,62 @@ export default function Home() {
     <div className="flex h-dvh">
       {/* Canvas Section (Left/top) */}
       <div className="shadow-background fixed h-1/2 w-full shadow-lg md:mr-(--container-xl) md:h-full md:w-[calc(100%-min(50%,var(--container-xl)))] md:shadow-none">
-        <Scene>
-          <OrbitControls
-            ref={controls}
-            // enableDamping={true}
-            enableZoom={false}
-            enablePan={false}
-            minDistance={radius}
-            makeDefault
-          />
-          <PerspectiveCamera
-            ref={(cam) => {
-              if (cam) {
-                if (cam === camera.current) return
-                camera.current = cam
-                orbitPosition.current.camera = cam
-                orbitPosition.current.theta = Math.PI / 2
-                orbitPosition.current.phi = Math.PI / 2
-              }
-            }}
-            makeDefault
-          />
-          <Common />
-          <ClipFace hiddenFace={turn?.face}>
-            <StaticPuzzle
-              onPointerDown={(face, edge, isCorner) => {
-                if (edge !== null && edge !== undefined) {
-                  switch (mode) {
-                    case Mode.PAINT:
-                      puzzle.setPieceColor(paintColor, face, edge, isCorner)
-                      break
-                    case Mode.SCAN:
-                      if (
-                        rawPuzzle &&
-                        ((isCorner && rawPuzzle[face].corners[edge] !== null) ||
-                          rawPuzzle[face].edges[edge] !== null)
-                      ) {
-                        setContinuedCameraCalibrationCoordinates([face, edge, !!isCorner])
-                        setContinuedCameraCalibrationDialogOpen(true)
-                      }
-                      break
-                  }
+        <StrictMode>
+          <Scene>
+            <OrbitControls
+              ref={controls}
+              // enableDamping={true}
+              enableZoom={false}
+              enablePan={false}
+              minDistance={radius}
+              makeDefault
+            />
+            <PerspectiveCamera
+              ref={(cam) => {
+                if (cam) {
+                  if (cam === camera.current) return
+                  camera.current = cam
+                  orbitPosition.current.camera = cam
+                  orbitPosition.current.theta = Math.PI / 2
+                  orbitPosition.current.phi = Math.PI / 2
                 }
               }}
-              puzzle={puzzle.state}
+              makeDefault
             />
-          </ClipFace>
-          <RotateFace index={turn?.face ?? -1} visible={turn !== null}>
-            <Turning turningRef={turningRef}>
-              {animateFace && (
-                <EdgedFace face={animateFace} arrowDirection={turn?.direction} />
-              )}
-            </Turning>
-          </RotateFace>
-        </Scene>
+            <Common />
+            <ClipFace hiddenFace={turn?.face}>
+              <StaticPuzzle
+                onPointerDown={(face, edge, isCorner) => {
+                  if (edge !== null && edge !== undefined) {
+                    switch (mode) {
+                      case Mode.PAINT:
+                        puzzle.setPieceColor(paintColor, face, edge, isCorner)
+                        break
+                      case Mode.SCAN:
+                        if (
+                          rawPuzzle &&
+                          ((isCorner && rawPuzzle[face].corners[edge] !== null) ||
+                            rawPuzzle[face].edges[edge] !== null)
+                        ) {
+                          setContinuedCameraCalibrationCoordinates([face, edge, !!isCorner])
+                          setContinuedCameraCalibrationDialogOpen(true)
+                        }
+                        break
+                    }
+                  }
+                }}
+                puzzle={puzzle.state}
+              />
+            </ClipFace>
+            <RotateFace index={turn?.face ?? -1} visible={turn !== null}>
+              <Turning turningRef={turningRef}>
+                {animateFace && (
+                  <EdgedFace face={animateFace} arrowDirection={turn?.direction} />
+                )}
+              </Turning>
+            </RotateFace>
+          </Scene>
+        </StrictMode>
         <div className="absolute top-0 right-0 m-4 flex gap-2 transition-all">
           {/* Reset Button */}
           <Button

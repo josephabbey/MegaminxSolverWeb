@@ -1,4 +1,3 @@
-import except from "./except"
 import Color from "colorjs.io"
 import { AdjacentEdges } from "~/constants/AdjacentEdges"
 import {
@@ -7,6 +6,7 @@ import {
   approximateTriangleColors,
   approximateTwoTriangleColors,
 } from "~/lib/approximateColor"
+import except from "~/lib/utils"
 import { CameraCalibration } from "~/types/CameraCalibration"
 import { Puzzle, PuzzleFace } from "~/types/Puzzle"
 import { PuzzleColor } from "~/types/PuzzleColor"
