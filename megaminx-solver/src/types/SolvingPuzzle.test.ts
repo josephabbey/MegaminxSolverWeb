@@ -210,7 +210,7 @@ function testGroup10(puzzle: Puzzle) {
   expect(puzzle.faces[PuzzleColor.BEIGE].corners[0]).toBe(PuzzleColor.BEIGE)
 }
 
-describe("Puzzle", () => {
+describe("SolvingPuzzle", () => {
   const puzzles = Array.from({ length: 50 }, () => {
     const puzzle = SolvingPuzzle.from(Puzzle.ScrambledPuzzle())
     return [puzzle] as const

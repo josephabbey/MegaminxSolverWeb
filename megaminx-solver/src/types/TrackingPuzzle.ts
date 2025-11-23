@@ -1,5 +1,6 @@
 import { Puzzle, PuzzleFaces } from "~/types/Puzzle"
-import { Turn, optimiseTurns } from "~/types/Turn"
+import { Turn } from "~/types/Turn"
+import { optimiseTurns } from "~/lib/optimiseTurns"
 
 export class TrackingPuzzle extends Puzzle {
   turns: Turn[] = []
