@@ -56,7 +56,7 @@
     "@types/parse-json": "^4.0.2",
     "cross-env": "^10.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.0.1",
+    "eslint-config-next": "16.0.7",
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
     "jest": "^30.0.5",
     "prettier": "^3.6.2",
