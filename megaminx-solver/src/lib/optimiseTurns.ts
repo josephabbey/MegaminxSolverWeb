@@ -1,3 +1,6 @@
+import { AdjacentEdges } from '~/constants/AdjacentEdges'
+import { Turn, flip } from '~/types/Turn';
+
 export function optimiseTurns(turns: Turn[]): Turn[] {
   const turnsWithDone: (Turn & { done: boolean })[] = turns.map((turn) => ({
     ...turn,
@@ -21,12 +24,8 @@ export function optimiseTurns(turns: Turn[]): Turn[] {
       // if current.face and next.face are adjacent
       if (AdjacentEdges[current.face].some((x) => x[0] === next.face)) break
     }
-    if (current.times !== 0) optimised.push(current)
-  }
-  const reoptimised: Turn[] = []
-  for (const turn of optimised) {
-    let times = turn.times ?? 1
-    let direction = turn.direction
+    let times = current.times ?? 1
+    let direction = current.direction
     if (times < 0) {
       times = -times
       direction = flip(direction)
@@ -37,8 +36,8 @@ export function optimiseTurns(turns: Turn[]): Turn[] {
       direction = flip(direction)
     }
     if (times !== 0) {
-      reoptimised.push({ ...turn, times, direction })
+      optimised.push({ ...current, times, direction })
     }
   }
-  return reoptimised
+  return optimised
 }
