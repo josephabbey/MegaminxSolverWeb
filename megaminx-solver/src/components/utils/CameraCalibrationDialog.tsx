@@ -2,8 +2,9 @@
 
 import { Button } from "../ui/button"
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog"
-import { Drawer, DrawerContent, DrawerTitle } from "../ui/drawer"
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "../ui/drawer"
 import { PuzzleColorPicker } from "./PuzzleColorPicker"
+import { DialogDescription } from "@radix-ui/react-dialog"
 import Color from "colorjs.io"
 import { X } from "lucide-react"
 import { useState } from "react"
@@ -35,6 +36,10 @@ export default function CameraCalibrationDialog({
       <Dialog modal open={open} onOpenChange={onOpenChange}>
         <DialogContent showCloseButton>
           <DialogTitle>Calibrate Camera</DialogTitle>
+          <DialogDescription className="text-muted-foreground">
+            Select a color in the color picker, then tap on an example of that color in the
+            image. This will improve the scanning accuracy.
+          </DialogDescription>
           <div className="m-2 overflow-hidden rounded">
             <ImageColorPicker
               imgSrc={cameraCalibrationImage}
@@ -54,7 +59,7 @@ export default function CameraCalibrationDialog({
               />
             </div>
             <div className="grid grid-cols-4 items-center justify-items-center gap-2">
-              {cameraCalibration.map((c, i) => (
+              {cameraCalibration.slice(0, 12).map((c, i) => (
                 <div
                   key={i}
                   className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-black *:opacity-0 hover:*:opacity-100"
@@ -78,9 +83,10 @@ export default function CameraCalibrationDialog({
     <Drawer modal open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="m-2">
         <DrawerTitle className="mt-2 text-center">Calibrate Camera</DrawerTitle>
-        {/* <pre className="text-sm overflow-y-scroll max-h-40">
-          {JSON.stringify(cameraCalibration, null, 2)}
-        </pre> */}
+        <DrawerDescription>
+          Select a color in the color picker, then tap on an example of that color in the
+          image. This will improve the scanning accuracy.
+        </DrawerDescription>
         <div className="my-2 w-full overflow-hidden rounded">
           <ImageColorPicker
             imgSrc={cameraCalibrationImage}
@@ -100,7 +106,7 @@ export default function CameraCalibrationDialog({
             />
           </div>
           <div className="grid grid-cols-4 items-center justify-items-center gap-2">
-            {cameraCalibration.map((c, i) => (
+            {cameraCalibration.slice(0, 12).map((c, i) => (
               <div
                 key={i}
                 className="flex aspect-square w-full cursor-pointer items-center justify-center rounded-sm text-black *:opacity-0 hover:*:opacity-100"

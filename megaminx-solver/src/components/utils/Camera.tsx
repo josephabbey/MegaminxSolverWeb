@@ -115,36 +115,40 @@ export default function Camera({
           Please allow access to your camera.
         </div>
       )}
-      {onCapture && (
-        <Button
-          size="lg"
-          className="absolute bottom-4 left-1/2 -translate-x-1/2"
-          onClick={async () => {
-            if (videoRef.current) {
-              const canvas = document.createElement("canvas")
-              canvas.width = videoRef.current.videoWidth
-              canvas.height = videoRef.current.videoHeight
-              const ctx = canvas.getContext("2d")!
-              ctx.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height)
+      {!isAwaitingPermission && !error && (
+        <>
+          {onCapture && (
+            <Button
+              size="lg"
+              className="absolute bottom-4 left-1/2 -translate-x-1/2"
+              onClick={async () => {
+                if (videoRef.current) {
+                  const canvas = document.createElement("canvas")
+                  canvas.width = videoRef.current.videoWidth
+                  canvas.height = videoRef.current.videoHeight
+                  const ctx = canvas.getContext("2d")!
+                  ctx.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height)
 
-              onCapture(
-                ctx.getImageData(0, 0, canvas.width, canvas.height),
-                canvas.toDataURL(),
-              )
-            }
-          }}
-        >
-          <CameraIcon />
-        </Button>
+                  onCapture(
+                    ctx.getImageData(0, 0, canvas.width, canvas.height),
+                    canvas.toDataURL(),
+                  )
+                }
+              }}
+            >
+              <CameraIcon />
+            </Button>
+          )}
+          <Button
+            size="icon"
+            className="absolute bottom-4 left-1/2 ml-2 translate-x-1/2"
+            onClick={() => setFlipCamera(!flipCamera)}
+          >
+            <FlipHorizontal2Icon />
+          </Button>
+          {children}
+        </>
       )}
-      <Button
-        size="icon"
-        className="absolute bottom-4 left-1/2 ml-2 translate-x-1/2"
-        onClick={() => setFlipCamera(!flipCamera)}
-      >
-        <FlipHorizontal2Icon />
-      </Button>
-      {children}
     </div>
   )
 }

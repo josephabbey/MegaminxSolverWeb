@@ -5,7 +5,7 @@ import Color from "colorjs.io"
 export class CameraCalibration extends Array<Color[]> {
   constructor(...colors: Array<Color[]>) {
     if (colors.length != 0) super(...colors)
-    else super([], [], [], [], [], [], [], [], [], [], [], [])
+    else super([], [], [], [], [], [], [], [], [], [], [], [], [])
   }
 
   /** Only a shallow copy because colors should never be mutated */

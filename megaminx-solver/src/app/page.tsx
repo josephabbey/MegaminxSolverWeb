@@ -41,9 +41,13 @@ import Camera from "~/components/utils/Camera"
 import CameraCalibrationDialog from "~/components/utils/CameraCalibrationDialog"
 import ContinuedCameraCalibrationDialog from "~/components/utils/ContinuedCameraCalibrationDialog"
 import { PuzzleColorPicker } from "~/components/utils/PuzzleColorPicker"
+import ShowOnceInfoDialog from "~/components/utils/ShowOnceInfoDialog"
+import { ThemedImage } from "~/components/utils/ThemedImage"
 import { useCameraCalibration } from "~/hooks/useCameraCalibration"
 import { useKeyPress } from "~/hooks/useKeyPress"
 import usePuzzle from "~/hooks/usePuzzle"
+import ScanningCrosshairDark from "~/images/dialogs/scanning-crosshair-dark.png"
+import ScanningCrosshairLight from "~/images/dialogs/scanning-crosshair-light.png"
 import { applyImage } from "~/lib/applyImage"
 import { cn, sleep } from "~/lib/utils"
 import { CameraCalibration } from "~/types/CameraCalibration"
@@ -181,18 +185,12 @@ export default function Home() {
         if (rawPuzzle[i].color)
           pushColorCameraCalibration(puzzle.state.faces[i].color, rawPuzzle[i].color!)
         for (let j = 0; j < 5; j++) {
-          if (
-            rawPuzzle[i].corners[j] &&
-            puzzle.state.faces[i].corners[j] !== PuzzleColor.UNKNOWN
-          )
+          if (rawPuzzle[i].corners[j])
             pushColorCameraCalibration(
               puzzle.state.faces[i].corners[j],
               rawPuzzle[i].corners[j]!,
             )
-          if (
-            rawPuzzle[i].edges[j] &&
-            puzzle.state.faces[i].corners[j] !== PuzzleColor.UNKNOWN
-          )
+          if (rawPuzzle[i].edges[j])
             pushColorCameraCalibration(puzzle.state.faces[i].edges[j], rawPuzzle[i].edges[j]!)
         }
       }
@@ -424,8 +422,8 @@ export default function Home() {
               >
                 <RotateCwIcon />
               </Button>
+              <Crosshair />
             </Camera>
-            <Crosshair />
           </div>
         </div>
       )}
@@ -539,6 +537,37 @@ export default function Home() {
         coordinates={continuedCameraCalibrationCoordinates}
         rawPuzzle={rawPuzzle}
         puzzle={puzzle}
+      />
+
+      <ShowOnceInfoDialog
+        title="Getting Started"
+        description="Welcome to the Megaminx Solver! To get started, you can either paint the puzzle to match your physical Megaminx or use the camera to scan it (these functions are available through buttons at the top of the screen). Once the puzzle state is set, the solver will provide you with step-by-step instructions to solve it."
+      />
+
+      <ShowOnceInfoDialog
+        show={mode === Mode.PAINT}
+        title="Painting"
+        description="Select a color from the color picker and click on the puzzle to paint that piece."
+      />
+
+      <ShowOnceInfoDialog
+        show={mode === Mode.SCAN}
+        title="Scanning"
+        description="Use your camera to take pictures of the puzzle. Align the crosshair with a corner and tap the shutter button."
+        content={
+          <ThemedImage
+            className="w-full rounded"
+            alt="Scanning Crosshair"
+            src={ScanningCrosshairLight}
+            darkSrc={ScanningCrosshairDark}
+          />
+        }
+      />
+
+      <ShowOnceInfoDialog
+        show={rawPuzzle !== null}
+        title="Continued Calibration"
+        description="To improve scanning accuracy, it is important to check results of the first few scans. After each scan, look for incorrectly identified pieces and correct them by tapping on them. You will be shown the color that was extracted from the image, if you cannot tell what it should have been, please select unknown."
       />
 
       <Toaster />

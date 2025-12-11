@@ -9,4 +9,4 @@ export const CameraCalibrationSchema = type({
   .pipe((x) => new Color(x))
   .array()
   .array()
-  .exactlyLength(12)
+  .exactlyLength(13)
