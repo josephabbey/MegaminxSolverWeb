@@ -553,7 +553,7 @@ export default function Home() {
       <ShowOnceInfoDialog
         show={mode === Mode.SCAN}
         title="Scanning"
-        description="Use your camera to take pictures of the puzzle. Align the crosshair with a corner and tap the shutter button."
+        description="Use your camera to take pictures of the puzzle. Align the crosshair with a corner and tap the shutter button. Turn off the lights in the room and use a black background."
         content={
           <ThemedImage
             className="w-full rounded"
