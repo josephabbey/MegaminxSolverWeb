@@ -303,7 +303,7 @@ export class PuzzleFace<Color = PuzzleColor> {
 
   static UnknownFace(color?: PuzzleColor): PuzzleFace {
     const x = this.FilledFace<PuzzleColor>(PuzzleColor.UNKNOWN)
-    if (color === undefined) x.color = color
+    if (typeof color !== "undefined") x.color = color
     return x
   }
 
