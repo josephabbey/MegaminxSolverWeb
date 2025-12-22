@@ -51,7 +51,7 @@
     "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.181.0",
+    "@types/three": "^0.182.0",
     "@types/minimist": "^1.2.5",
     "@types/parse-json": "^4.0.2",
     "cross-env": "^10.0.0",
